@@ -36,6 +36,8 @@
   #help{bottom:34px;left:10px;font-size:10px;color:#5d688a;}
   #agentinfo{position:fixed;left:10px;top:110px;display:none;z-index:6;pointer-events:auto;min-width:180px;font-size:11px;line-height:1.6;}
   #agentinfo .x{float:right;cursor:pointer;color:#ff5e5e;font-weight:bold;}
+  #rivals{position:fixed;left:10px;bottom:34px;display:none;z-index:6;pointer-events:auto;font-size:11px;line-height:1.6;min-width:200px;}
+  #raidbox{position:fixed;top:70px;left:50%;transform:translateX(-50%);display:none;z-index:8;text-align:center;max-width:86vw;font-size:12px;line-height:1.7;border-color:#ff5e5e;}
   #start{position:fixed;inset:0;background:rgba(7,8,15,.96);display:flex;align-items:center;justify-content:center;z-index:10;}
   #startbox{background:#0d1020;border:3px solid #3a4157;box-shadow:6px 6px 0 rgba(0,0,0,.7);padding:26px 30px;max-width:540px;text-align:center;}
   #startbox h1{font-size:20px;color:#8df08d;margin:0 0 4px;letter-spacing:1px;}
@@ -85,6 +87,7 @@
       <button class="btn" id="bGround" title="Jump to ground">&#11015; Ground</button>
       <button class="btn" id="bZin" title="Zoom in">&#128269;+</button>
       <button class="btn" id="bZout" title="Zoom out">&#128269;&#8722;</button>
+      <button class="btn" id="bRivals" title="Rival labs leaderboard">&#127942; Rivals</button>
       <button class="btn" id="bSound" title="Sound on/off">&#128266;</button>
       <button class="btn" id="bReset" title="Erase save & restart">&#128465; Reset</button>
     </div>
@@ -92,7 +95,9 @@
 </div>
 
 <div class="panel" id="agentinfo"></div>
+<div class="panel" id="rivals"></div>
 <div id="toast"></div>
+<div class="panel" id="raidbox"><b id="raidTitle" style="color:#ff5e5e"></b><br/><span id="raidText" style="font-size:11px;color:#9aa5c6"></span><br/><button class="btn" id="raidPay"></button> <button class="btn" id="raidWalk"></button></div>
 <div class="hud" id="help"></div>
 
 <div class="hud" id="ticker"><span class="ch" id="chanName">#frontier-general</span><span id="tickerText"></span></div>
@@ -198,6 +203,26 @@ en:{
   evGrantT:'\uD83C\uDFDB AI GRANT AWARDED! +$250K and +12 PF.',
   evGrantS:'A government agency read our paperclip paper. Money wire incoming.',
   rate:'Income',
+  bRivals:'\uD83C\uDFC6 Rivals',
+  rivalsTitle:'\uD83C\uDFC6 RIVALS / MARKET SHARE',
+  rivalRaise:'{0} raised a new round! Valuation now ${1}.',
+  evRaidT:'\uD83D\uDD75 TALENT RAID! {0} is being poached by {1}!',
+  evRaidS:'{0} got a very generous call from {1}. Decide fast.',
+  raidPay:'\uD83D\uDCB0 Counter-Offer (${0})',
+  raidWalk:'\uD83D\uDEAA Let Them Walk',
+  raidTime:'Decide in {0}s \u2014 HR decides for you otherwise.',
+  raidStay:'MATCHED. I am staying. They gave me a bigger context window.',
+  raidKept:'{0} accepted the counter-offer.',
+  raidLost:'{0} left for {1}. Their desk is already reassigned.',
+  evLeakT:'\uD83D\uDD13 WEIGHTS LEAKED! Token revenue -30% (15s).',
+  evLeakS:'A rival dumped open weights. Legal is drafting a very angry email.',
+  evLeakBlockedT:'\uD83D\uDEE1 LEAK BLOCKED! Legal filed a takedown in 4 minutes.',
+  evLeakBlockedS:'The weights were "unpublished". Well done, Legal.',
+  spySpawnS:'SECURITY: someone in a trench coat asked for "the server room". Nobody questioned it.',
+  spyCaughtT:'\uD83D\uDD75 SPY CAUGHT! +$100K bounty',
+  spyCaughtS:'Spy escorted out. The bounty was wired to the espresso fund.',
+  spyEscapeT:'\uD83D\uDD0C SPY ESCAPED! -{0} PF compute',
+  spyEscapeS:'They photographed the racks. It is already on the rival\'s LinkedIn.',
   incidentToast:'\uD83D\uDEA8 ALIGNMENT INCIDENT! -$',
   saveLoaded:'Save loaded. The agents pretend to remember you.',
   saveToast:'Save loaded. Back to the grind.',
@@ -266,6 +291,26 @@ pt:{
   evGrantT:'\uD83C\uDFDB VERBA DE IA CONCEDIDA! +$250K e +12 PF.',
   evGrantS:'Uma ag\u00EAncia do governo leu nosso artigo sobre clipes. Transfer\u00EAncia a caminho.',
   rate:'Renda',
+  bRivals:'\uD83C\uDFC6 Rivais',
+  rivalsTitle:'\uD83C\uDFC6 RIVAIS / FATIA DE MERCADO',
+  rivalRaise:'{0} levantou uma nova rodada! Valuation agora em ${1}.',
+  evRaidT:'\uD83D\uDD75 CA\u00C7A DE TALENTO! {0} est\u00E1 sendo assediado por {1}!',
+  evRaidS:'{0} recebeu uma liga\u00E7\u00E3o generosa de {1}. Decida r\u00E1pido.',
+  raidPay:'\uD83D\uDCB0 Contraproposta (${0})',
+  raidWalk:'\uD83D\uDEAA Deixar Ir',
+  raidTime:'Decida em {0}s \u2014 sen\u00E3o o RH decide por voc\u00EA.',
+  raidStay:'ACEITO. Eu fico. Me deram uma janela de contexto maior.',
+  raidKept:'{0} aceitou a contraproposta.',
+  raidLost:'{0} foi para {1}. A mesa j\u00E1 foi realocada.',
+  evLeakT:'\uD83D\uDD13 PESOS VAZADOS! Renda de tokens -30% (15s).',
+  evLeakS:'Um rival abriu os pesos. O Jur\u00EDdico est\u00E1 escrevendo um e-mail muito bravo.',
+  evLeakBlockedT:'\uD83D\uDEE1 VAZAMENTO BLOQUEADO! O Jur\u00EDdico derrubou em 4 minutos.',
+  evLeakBlockedS:'Os pesos foram "despublicados". Bom trabalho, Jur\u00EDdico.',
+  spySpawnS:'SEGURAN\u00C7A: algu\u00E9m de sobretudo pediu para ver "a sala dos servidores". Ningu\u00E9m questionou.',
+  spyCaughtT:'\uD83D\uDD75 ESPI\u00C3O PEGO! +$100K de recompensa',
+  spyCaughtS:'Espi\u00E3o escoltado pra fora. A recompensa foi pro fundo do expresso.',
+  spyEscapeT:'\uD83D\uDD0C ESPI\u00C3O ESCAPOU! -{0} PF de compute',
+  spyEscapeS:'Ele fotografou os racks. J\u00E1 est\u00E1 no LinkedIn do concorrente.',
   incidentToast:'\uD83D\uDEA8 INCIDENTE DE ALINHAMENTO! -$',
   saveLoaded:'Save carregado. Os agentes fingem lembrar de voc\u00EA.',
   saveToast:'Save carregado. De volta ao trampo.',
@@ -333,6 +378,26 @@ const MILESTONES=[
 ];
 function mName(m){return lang==='pt'?m.npt:m.n;}
 
+const RIVAL_DEFS=[
+  {k:'closedai',n:'ClosedAI',npt:'ClosedAI'},
+  {k:'anthro',n:'Anthro-Panic',npt:'Anthro-Panic'},
+  {k:'goggle',n:'Goggle DeepMindless',npt:'Goggle DeepMindless'},
+  {k:'meta',n:'Meta-Llama-Drama',npt:'Meta-Llama-Drama'}
+];
+function rivalName(r){return r?(lang==='pt'?r.npt:r.n):'???';}
+function initRivals(){
+  rivals=RIVAL_DEFS.map(function(d,i){
+    return{k:d.k,n:d.n,npt:d.npt,val:90000+i*60000+rnd(0,40000),comp:3+rnd(0,4),growth:0.8+rnd(0,0.5)};
+  });
+  rivalCd=45+rnd(0,45);
+}
+function countLegal(){
+  let n=0;
+  for(let i=0;i<buildings.length;i++){const b=buildings[i];if(!b.unlocked)continue;
+    for(let j=0;j<b.floors.length;j++)if(b.floors[j].type==='legal')n++;}
+  return n;
+}
+
 const COMPANY_PRESETS=['ClosedAI','Anthro-Panic','Goggle DeepMindless','Meta-Llama-Drama','xAI-Why','Mist-ral Mechanics','Huggie Face LLC','Stability-ish','Coherent Enough','Inflectionless','Perplexed-iety','OpenOrCloseAI'];
 const NAME_PRE=['Closed','Anthro','Goggle','Meta-','xAI-','Mist-','Huggie','Deep','Stability','Co-'];
 const NAME_SUF=['AI','-Panic','Mindless','-Llama-Drama','-Why','-ish','Mind LLC','Flow Inc.'];
@@ -376,7 +441,10 @@ const LINES={
     pt:["A GENTE T\u00C1 DE VOLTA.","Diga pra minha GPU que eu a amo.","Mais computa\u00E7\u00E3o. MAIS.","T\u00E1 tudo bem. T\u00E1 tudo bem!"]},
   papers:{
     en:['Attention Is All You Need, Again','Scaling Is All You Need','Nobody Is All You Need','Emergent Dishwasher Alignment','Prompting Your Prompter'],
-    pt:['Aten\u00E7\u00E3o \u00C9 Tudo Que Voc\u00EA Precisa, De Novo','Escalar \u00C9 Tudo Que Voc\u00EA Precisa','Ningu\u00E9m \u00C9 Tudo Que Voc\u00EA Precisa','Alinhamento Emergente de M\u00E1quina de Lavar Lou\u00E7a','Engenharia de Prompt do Seu Prompter']}
+    pt:['Aten\u00E7\u00E3o \u00C9 Tudo Que Voc\u00EA Precisa, De Novo','Escalar \u00C9 Tudo Que Voc\u00EA Precisa','Ningu\u00E9m \u00C9 Tudo Que Voc\u00EA Precisa','Alinhamento Emergente de M\u00E1quina de Lavar Lou\u00E7a','Engenharia de Prompt do Seu Prompter']},
+  spy:{
+    en:['Halt! Nice trench coat though.','Badge. BADGE.','Security, we have a coat situation.','You are not on the org chart.'],
+    pt:['Alto! Bom sobretudo, ali\u00E1s.','Crach\u00E1. CRACH\u00C1.','Seguran\u00E7a, temos um sobretudo.','Voc\u00EA n\u00E3o est\u00E1 no organograma.']}
 };
 function LP(cat,role){
   const o=role?LINES[cat][role]:LINES[cat];
@@ -391,6 +459,7 @@ let buildings=[], agents=[], particles=[], selected=null;
 const bridgeFloor=2;
 let hrCd=0, vcCd=0, incidentCd=20, globT=0, hudCd=0, saveCd=20, capWarned=false;
 let prestige=0, activeEvent=null, eventCd=30, nightF=0, lastIncome=0;
+let rivals=[], rivalCd=45, spyCd=90, spies=[], raid=null;
 let cam={x:120,y:-70,z:1.6};
 let slack=[], nextSlackSwap=0;
 let racksCache=null;
@@ -692,6 +761,117 @@ function pickVictim(){
   return cands.length?cands[0]:null;
 }
 
+// ---------- rival labs: talent raid ----------
+function raidTarget(){
+  let best=null,bs=-1;
+  for(let i=0;i<agents.length;i++){const a=agents[i];
+    if(a.role!=='researcher'||a.dying>0)continue;
+    const s=a.eff*(a.mult||1);
+    if(s>bs){bs=s;best=a;}}
+  return best;
+}
+function startRaid(){
+  const a=raidTarget();
+  if(!a||raid||!rivals.length)return false;
+  const rival=pick(rivals);
+  raid={a:a,r:rival,cost:Math.min(250000,Math.max(50000,funding*0.08)),t:10};
+  toast(Tf('evRaidT',a.name,rivalName(rival)));
+  slackMsg('SYS',Tf('evRaidS',a.name,rivalName(rival)));
+  sfx('blip');
+  return true;
+}
+function resolveRaid(accept){
+  if(!raid)return;
+  const a=raid.a,r=raid.r,gone=agents.indexOf(a)<0;
+  if(accept&&!gone&&funding>=raid.cost){
+    funding-=raid.cost;
+    a.eff=Math.min(1.25,a.eff+0.08);
+    bubble(a,T('raidStay'));
+    slackMsg('hr',Tf('raidKept',a.name));
+    toast(Tf('raidKept',a.name));
+    sfx('cash');
+  }else{
+    if(!gone)removeAgent(a);
+    slackMsg('hr',Tf('raidLost',a.name,rivalName(r)));
+    toast(Tf('raidLost',a.name,rivalName(r)));
+  }
+  raid=null;
+  eventCd=Math.max(eventCd,20);
+}
+function updateRaidBox(){
+  const box=document.getElementById('raidbox');
+  if(!raid||!started){box.style.display='none';return;}
+  box.style.display='block';
+  document.getElementById('raidTitle').textContent=Tf('evRaidT',raid.a.name,rivalName(raid.r));
+  document.getElementById('raidText').textContent=Tf('raidTime',Math.ceil(raid.t));
+  document.getElementById('raidPay').textContent=Tf('raidPay',fmt(raid.cost));
+  document.getElementById('raidWalk').textContent=T('raidWalk');
+}
+
+// ---------- rival labs: corporate spy ----------
+function spawnSpy(){
+  const racks=racksAll();
+  if(!racks.length||spies.length)return;
+  const t=pick(racks);
+  spies.push({b:t.b.idx,f:0,x:t.b.x0-16,tx:t.r.x,tf:t.f.idx,st:'enter',phot:0,spotted:false});
+  slackMsg('SYS',T('spySpawnS'));
+  sfx('blip');
+}
+function updateSpies(dt){
+  for(let i=spies.length-1;i>=0;i--){
+    const s=spies[i];
+    const b=buildings[s.b];
+    if(!b){spies.splice(i,1);continue;}
+    const spd=s.spotted?2.2:1.1;
+    if(s.st==='enter'){
+      s.x+=30*spd*dt;
+      if(s.x>=b.x0+10)s.st='climb';
+    }else if(s.st==='climb'){
+      s.f=Math.min(s.tf,s.f+3*spd*dt);
+      if(s.f>=s.tf)s.st='sneak';
+    }else if(s.st==='sneak'){
+      const v=22*spd*dt,d=s.tx-s.x;
+      if(Math.abs(d)<=v){s.x=s.tx;s.st='photo';s.phot=5;}
+      else s.x+=Math.sign(d)*v;
+    }else if(s.st==='photo'){
+      s.phot-=dt;
+      if(s.phot<=0)s.st='descend';
+    }else if(s.st==='descend'){
+      s.f-=3.4*spd*dt;
+      if(s.f<=0){s.f=0;s.st='exit';}
+    }else if(s.st==='exit'){
+      s.x-=36*spd*dt;
+      if(s.x<=b.x0-18){
+        if(s.spotted){
+          funding+=100000;
+          toast(T('spyCaughtT'));
+          slackMsg('hr',T('spyCaughtS'));
+          confetti(b.x0+10,-FH);
+          sfx('cash');
+        }else{
+          const loss=Math.max(2,compute*0.12);
+          compute=Math.max(0,compute-loss);
+          toast(Tf('spyEscapeT',fmt(loss)));
+          slackMsg('SYS',Tf('spyEscapeS',rivals.length?rivalName(pick(rivals)):'???'));
+          sfx('blip');
+        }
+        spies.splice(i,1);
+      }
+      continue;
+    }
+    if(s.st!=='descend'&&s.st!=='exit'){
+      for(let j=0;j<agents.length;j++){
+        const a=agents[j];
+        if(a.dying>0||(a.role!=='hr'&&a.role!=='safety'))continue;
+        if(a.b===s.b&&Math.abs(Math.round(a.floorF)-Math.round(s.f))<1&&Math.abs(a.x-s.x)<34){
+          if(!s.spotted){s.spotted=true;s.st='descend';bubble(a,pick(LP('spy')));}
+          break;
+        }
+      }
+    }
+  }
+}
+
 // ---------- agent AI ----------
 function decide(a){
   a.q=[];a.qi=0;
@@ -967,7 +1147,7 @@ function econ(dt){
     const working=a.state==='work';
     const eff2=a.eff*(1+allBoost);
     income+=(working?95:25)*eff2*(a.mult||1);
-    tokens+=(working?6:1)*eff2*(a.mult||1)*dt;
+    tokens+=(working?6:1)*eff2*(a.mult||1)*dt*(activeEvent&&activeEvent.k==='leak'?0.7:1);
     if(working&&Math.random()<0.005*dt*a.eff){
       breakthroughs++;
       const bonus=8000*(a.mult||1)*(1+totalFloors()*0.06);
@@ -1003,7 +1183,9 @@ function econ(dt){
   if(eventCd<=0){
     eventCd=35+rnd(0,35);
     if(!activeEvent&&Math.random()<0.65){
-      const k=pick(['gpu','viral','surge','allhands','winter','grant']);
+      let pool=['gpu','viral','surge','allhands','winter','grant','leak','raid'];
+      if(raid||!rivals.length||!raidTarget()||totalFloors()<3)pool=pool.filter(function(x){return x!=='raid';});
+      const k=pick(pool);
       if(k==='gpu'){activeEvent={k:k,t:20};toast(T('evGpuT'));slackMsg('SYS',T('evGpuS'));}
       else if(k==='viral'){activeEvent={k:k,t:18};toast(T('evViralT'));slackMsg('SYS',T('evViralS'));}
       else if(k==='surge'){
@@ -1013,10 +1195,33 @@ function econ(dt){
       }
       else if(k==='allhands'){activeEvent={k:k,t:15};toast(T('evAllT'));slackMsg('SYS',T('evAllS'));}
       else if(k==='winter'){activeEvent={k:k,t:20};toast(T('evWinterT'));slackMsg('SYS',T('evWinterS'));}
+      else if(k==='leak'){
+        if(countLegal()>=2){toast(T('evLeakBlockedT'));slackMsg('SYS',T('evLeakBlockedS'));}
+        else{activeEvent={k:k,t:15};toast(T('evLeakT'));slackMsg('SYS',T('evLeakS'));}
+      }
+      else if(k==='raid'){startRaid();}
       else{funding+=250000;compute+=12;toast(T('evGrantT'));slackMsg('SYS',T('evGrantS'));sfx('cash');}
     }
   }
   if(activeEvent){activeEvent.t-=dt;if(activeEvent.t<=0)activeEvent=null;}
+  // rival labs grow in the background
+  const pv=valuation();
+  for(let i=0;i<rivals.length;i++){
+    const r=rivals[i];
+    r.val+=dt*(pv*0.002+3000)*r.growth;
+    r.comp+=dt*0.02*(1+prestige*0.2)*r.growth;
+  }
+  rivalCd-=dt;
+  if(rivalCd<=0){
+    rivalCd=50+rnd(0,60);
+    if(rivals.length){const r=pick(rivals);r.val*=1+rnd(0.05,0.18);slackMsg('SYS',Tf('rivalRaise',rivalName(r),fmt(r.val)));}
+  }
+  // rival spies
+  spyCd-=dt;
+  if(spyCd<=0){
+    spyCd=70+rnd(0,60);
+    if(totalFloors()>=4&&spies.length===0)spawnSpy();
+  }
   // milestones
   const tf=totalFloors();
   for(let i=0;i<MILESTONES.length;i++){
@@ -1303,6 +1508,7 @@ function render(t){
   }
   vis.sort(function(a,b){return a.floorF-b.floorF;});
   for(let i=0;i<vis.length;i++)drawAgent(vis[i],t);
+  for(let i=0;i<spies.length;i++)drawSpy(spies[i],t);
   // selection marker
   if(selected&&vis.indexOf(selected)>=0){
     const y=-Math.round(selected.floorF)*FH-SLAB;
@@ -1408,6 +1614,42 @@ function drawAgent(a,t){
   }
   g.restore();
 }
+function drawSpy(s,t){
+  const b=buildings[s.b];
+  if(!b)return;
+  const y=-Math.round(s.f)*FH-SLAB;
+  const g=ctx;
+  const moving=s.st==='enter'||s.st==='sneak'||s.st==='exit';
+  const step=moving?Math.sin(t*12):0;
+  g.save();
+  g.translate(s.x,y);
+  g.scale(2,2);
+  px(g,-2,-4+(step>0.3?-1:0),1.6,4,'#1a1c26');
+  px(g,0.6,-4+(step<-0.3?-1:0),1.6,4,'#1a1c26');
+  px(g,-2.2,-0.8,2,0.8,'#111318');
+  px(g,0.4,-0.8,2,0.8,'#111318');
+  px(g,-3.4,-11,6.8,9,'#2e2a3e');
+  px(g,-3.4,-11,6.8,1,'#443e58');
+  px(g,-4.4,-10,1,6,'#2e2a3e');px(g,3.4,-10,1,6,'#2e2a3e');
+  px(g,-4.4,-5,1,1,'#e8b796');px(g,3.4,-5,1,1,'#e8b796');
+  px(g,-2,-16,4.4,5,'#e8b796');
+  px(g,-2.6,-17.4,5.2,1.6,'#22242e');
+  px(g,-3.4,-16.2,6.8,0.8,'#22242e');
+  px(g,-1.4,-13.8,1,1.2,'#14161d');px(g,0.6,-13.8,1,1.2,'#14161d');
+  g.restore();
+  const iy=y-46+Math.sin(t*5)*1.5;
+  if(s.st==='photo'){
+    px(g,s.x-5,iy,10,6,'#3a4157');
+    px(g,s.x-3,iy+1.6,6,3,'#8ad0ff');
+    px(g,s.x+5,iy+1.6,2,3,'#3a4157');
+    if(Math.sin(t*14)>0)px(g,s.x-5,iy-2,2,2,'#ff5e5e');
+  }else{
+    px(g,s.x-4,iy,8,5,'#3a4157');
+    px(g,s.x-2,iy+1,4,3,'#c9c9d4');
+    px(g,s.x-5,iy-1.5,3,1.5,'#c9c9d4');
+    px(g,s.x+2,iy+3,2,2,'#c9c9d4');
+  }
+}
 function drawFloorDynamic(b,fl,t){
   const g=ctx;
   const yTop=-(fl.idx+1)*FH;
@@ -1476,6 +1718,23 @@ function hideInfo(){
 function roleLabel(role){return (T('roleNames')||{})[role]||role;}
 function updateHUD(){
   document.getElementById('valuation').textContent='$'+fmt(valuation());
+  updateRaidBox();
+  const rp=document.getElementById('rivals');
+  if(rp.style.display==='block'&&rivals.length){
+    const pv=valuation();
+    const rows=[{nm:company,val:pv,me:true}];
+    for(let i=0;i<rivals.length;i++)rows.push({nm:rivalName(rivals[i]),val:rivals[i].val,me:false});
+    rows.sort(function(a,b){return b.val-a.val;});
+    let tot=pv;
+    for(let i=0;i<rivals.length;i++)tot+=rivals[i].val;
+    let h='<b style="color:#ffd23e">'+T('rivalsTitle')+'</b>';
+    for(let i=0;i<rows.length;i++){
+      const share=(rows[i].val/tot*100).toFixed(1);
+      h+='<br/>'+(rows[i].me?'<b style="color:#8df08d">':'')+(i+1)+'. '+esc(rows[i].nm)+(rows[i].me?'</b>':'')+
+        ' <span style="color:#ffd23e">$'+fmt(rows[i].val)+'</span> <span style="color:#7d8bab">'+share+'%</span>';
+    }
+    rp.innerHTML=h;
+  }
   document.getElementById('company').textContent=company.toUpperCase();
   const ac2=alignment;
   const col=ac2>60?'#8df08d':ac2>30?'#ffd23e':'#ff5e5e';
@@ -1682,6 +1941,15 @@ document.getElementById('bSound').onclick=function(){
   syncButtons();
   if(!muted)sfx('blip');
 };
+document.getElementById('bRivals').onclick=function(){
+  const rp=document.getElementById('rivals');
+  const on=rp.style.display!=='block';
+  rp.style.display=on?'block':'none';
+  this.classList.toggle('active',on);
+  hudCd=0;
+};
+document.getElementById('raidPay').onclick=function(){resolveRaid(true);};
+document.getElementById('raidWalk').onclick=function(){resolveRaid(false);};
 let resetArmed=0,resetTimer=null;
 document.getElementById('bReset').onclick=function(){
   const btn=this;
@@ -1721,6 +1989,8 @@ function doPrestige(){
   agents=[];particles=[];slack=[];selected=null;hideInfo();
   hrCd=0;vcCd=0;incidentCd=20;capWarned=false;saveCd=20;
   paused=false;autoBuild=false;
+  for(let i=0;i<rivals.length;i++){rivals[i].val*=0.15;rivals[i].comp*=0.3;}
+  spies=[];raid=null;
   initWorld();
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[0]);
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[1]);
@@ -1746,6 +2016,7 @@ function syncButtons(){
   const bs=document.getElementById('bSound');
   bs.textContent=muted?'\uD83D\uDD07':'\uD83D\uDD0A';
   bs.classList.toggle('active',muted);
+  document.getElementById('bRivals').textContent=T('bRivals');
   const br=document.getElementById('bReset');
   if(!resetArmed)br.textContent=T('bReset');
   document.getElementById('gBR').classList.toggle('active',lang==='pt');
@@ -1778,6 +2049,7 @@ function saveGame(){
   const data={
     v:4,company:company,funding:funding,compute:compute,alignment:alignment,
     breakthroughs:breakthroughs,tokens:tokens,autoBuild:autoBuild,muted:muted,speed:speed,lang:lang,prestige:prestige,
+    rv:rivals.map(function(r){return[Math.round(r.val),Math.round(r.comp*10)/10];}),
     miles:MILESTONES.map(function(m){return !!m.done;}),
     bs:buildings.map(function(b){return{u:b.unlocked,fs:b.floors.map(function(f){
       return{t:f.type,rs:f.racks.map(function(r){return[r.heat,r.taped?1:0];})};})};}),
@@ -1797,8 +2069,15 @@ function applySave(data){
   autoBuild=!!data.autoBuild;muted=!!data.muted;speed=data.speed||1;
   if(data.lang==='pt'||data.lang==='en')lang=data.lang;
   agents=[];particles=[];slack=[];selected=null;hideInfo();
+  initRivals();spies=[];raid=null;
   incidentCd=20;hrCd=0;vcCd=0;capWarned=false;
   for(let i=0;i<MILESTONES.length;i++)MILESTONES[i].done=!!(data.miles&&data.miles[i]);
+  if(data.rv&&data.rv.length===rivals.length){
+    for(let i=0;i<rivals.length;i++){
+      if(typeof data.rv[i][0]==='number')rivals[i].val=data.rv[i][0];
+      if(typeof data.rv[i][1]==='number')rivals[i].comp=data.rv[i][1];
+    }
+  }
   initWorld();
   for(let i=0;i<buildings.length;i++){
     const sd=data.bs&&data.bs[i];
@@ -1862,6 +2141,7 @@ function startGame(){
   agents=[];particles=[];slack=[];selected=null;hideInfo();
   hrCd=0;vcCd=0;incidentCd=20;capWarned=false;saveCd=20;
   paused=false;autoBuild=false;prestige=0;activeEvent=null;
+  initRivals();spies=[];raid=null;
   initWorld();
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[0]);
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[1]);
@@ -1898,6 +2178,7 @@ function resetGame(){
   hrCd=0;vcCd=0;incidentCd=20;capWarned=false;saveCd=20;
   for(let i=0;i<MILESTONES.length;i++)MILESTONES[i].done=false;
   prestige=0;activeEvent=null;
+  initRivals();spies=[];raid=null;
   initWorld();
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[0]);
   spawnAgent('infra',0,0,null);
@@ -1946,6 +2227,8 @@ function frame(now){
     econ(sdt);
     chatter(sdt);
     updateParticles(sdt);
+    updateSpies(sdt);
+    if(raid){raid.t-=rawDt;if(raid.t<=0)resolveRaid(funding>=raid.cost*2);}
     if(agents.length>=MAX_AGENTS&&!capWarned){
       capWarned=true;
       slackMsg('hr',T('maxHead'));

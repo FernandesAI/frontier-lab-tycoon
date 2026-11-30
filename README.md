@@ -30,6 +30,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 | **Milestones (8)** | Seed Round → Series A–D → Mega-Campus Era → IPO Day → The Singularity |
 | **Prestige** | Spin Off at 35 floors: reset the tower, keep a permanent +25% hype multiplier per spin-off |
 | **Research tree** | Spend 💡 breakthroughs on 5 permanent upgrades (max Lv 5 each, cost ladder 4→20): **RAG Hallucination Suppressant** (−40% hallucination chance/lvl), **Aggressive Term Sheets** (+25% VC injection/lvl), **Espresso Overclocking** (+25% buff duration/lvl), **Compute Scheduler** (+15% compute output/lvl), **PR Ambassador Network** (+4 alignment/lvl). Upgrades persist through spin-offs |
+| **Achievements (10)** | Lifetime absurd-stat tracker: 🏆 panel with unlock toasts, confetti & milestone SFX — **First Blood HR** (fire an agent), **Efficiency Enthusiast** (25 fires), **Revolving Door** (100 hires), **Paperclip Maximizer** (500 paperclips ordered in one incident), **AGI (Citation Needed)** (50 papers), **Token Printer Go Brrr** (1M tokens), **Serial Spinner** (spin-off), **Counter-Intel Unit** (3 spies caught), **Incident Survivor** (5 alignment incidents), **Unicorn Ranch** ($10M valuation). Lifetime stats survive spin-offs |
 | **Alignment incidents** | Below 15% alignment, incidents burn 10% of funding per hit—mitigated by Legal/Compliance floors |
 | **HUD** | Live funding, **income/s readout**, compute, alignment bar, headcount, floors, breakthroughs, tokens, hype |
 | **Agent inspection** | Click any agent: status, efficiency %, hallucination count, espresso buff, personal drone |
@@ -43,7 +44,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 - **Scroll / pinch:** Zoom in / out
 - **Click agent:** Inspect
 - **Space:** Pause · **B:** Build menu
-- **HUD:** Simulation speed (`1x`–`10x`), auto-build toggle, VC funding injection, HR agent spawn, rivals widget, research panel, sound, language, reset, spin-off
+- **HUD:** Simulation speed (`1x`–`10x`), auto-build toggle, VC funding injection, HR agent spawn, rivals widget, research panel, achievements panel, sound, language, reset, spin-off
 
 ### Stack
 `HTML5 Canvas` · `Vanilla JS` · `State-Machine AI` · `Vibes`
@@ -64,7 +65,7 @@ Ideas under consideration, roughly in priority order:
 
 - ~~Rival labs~~ ✅ **Shipped** — 4 parody rivals, market-share leaderboard, talent raids, weights leaks, trench-coat spies
 - ~~Research/upgrade tree~~ ✅ **Shipped** — spend breakthroughs on 5 permanent multipliers (persist through spin-offs)
-- **Achievements panel** — track absurd stats (total agents fired, paperclips ordered)
+- ~~Achievements panel~~ ✅ **Shipped** — 10 achievements tracking absurd lifetime stats (agents fired, hires, paperclips ordered, papers published, tokens, spies caught, incidents survived, peak valuation)
 - **Offline progress** — agents keep grinding while the tab is closed, with a catch-up report
 - **Save export/import** — copy-paste save codes for sharing runs
 - **More languages** — the i18n layer is ready for a third locale

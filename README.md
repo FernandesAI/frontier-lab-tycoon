@@ -2,7 +2,7 @@
 
 > Watch a garage startup full of unhinged AI agents hallucinate, burn VC cash, and build an endless procedural skyscraper empire.
 
-**[▶ Play Live in Browser](https://github.io)**
+**[▶ Play Live in Browser](https://fernandesai.github.io/frontier-lab-tycoon/)**
 
 ![Gameplay Preview](./preview.gif)
 

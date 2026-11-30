@@ -38,6 +38,8 @@
   #agentinfo .x{float:right;cursor:pointer;color:#ff5e5e;font-weight:bold;}
   #rivals{position:fixed;left:10px;bottom:34px;display:none;z-index:6;pointer-events:auto;font-size:11px;line-height:1.6;min-width:200px;}
   #raidbox{position:fixed;top:70px;left:50%;transform:translateX(-50%);display:none;z-index:8;text-align:center;max-width:86vw;font-size:12px;line-height:1.7;border-color:#ff5e5e;}
+  #research{position:fixed;left:10px;bottom:34px;display:none;z-index:6;pointer-events:auto;font-size:11px;line-height:1.6;min-width:240px;}
+  #research .btn{width:100%;text-align:left;font-size:10px;margin-top:4px;}
   #start{position:fixed;inset:0;background:rgba(7,8,15,.96);display:flex;align-items:center;justify-content:center;z-index:10;}
   #startbox{background:#0d1020;border:3px solid #3a4157;box-shadow:6px 6px 0 rgba(0,0,0,.7);padding:26px 30px;max-width:540px;text-align:center;}
   #startbox h1{font-size:20px;color:#8df08d;margin:0 0 4px;letter-spacing:1px;}
@@ -88,6 +90,7 @@
       <button class="btn" id="bZin" title="Zoom in">&#128269;+</button>
       <button class="btn" id="bZout" title="Zoom out">&#128269;&#8722;</button>
       <button class="btn" id="bRivals" title="Rival labs leaderboard">&#127942; Rivals</button>
+      <button class="btn" id="bResearch" title="Research division: spend breakthroughs">&#128300; Research</button>
       <button class="btn" id="bSound" title="Sound on/off">&#128266;</button>
       <button class="btn" id="bReset" title="Erase save & restart">&#128465; Reset</button>
     </div>
@@ -96,6 +99,7 @@
 
 <div class="panel" id="agentinfo"></div>
 <div class="panel" id="rivals"></div>
+<div class="panel" id="research"></div>
 <div id="toast"></div>
 <div class="panel" id="raidbox"><b id="raidTitle" style="color:#ff5e5e"></b><br/><span id="raidText" style="font-size:11px;color:#9aa5c6"></span><br/><button class="btn" id="raidPay"></button> <button class="btn" id="raidWalk"></button></div>
 <div class="hud" id="help"></div>
@@ -223,6 +227,22 @@ en:{
   spyCaughtS:'Spy escorted out. The bounty was wired to the espresso fund.',
   spyEscapeT:'\uD83D\uDD0C SPY ESCAPED! -{0} PF compute',
   spyEscapeS:'They photographed the racks. It is already on the rival\'s LinkedIn.',
+  bResearch:'\uD83D\uDD2C Research',
+  researchTitle:'\uD83D\uDD2C RESEARCH DIVISION',
+  maxed:'MAX',
+  lvShort:'Lv {0}/{1}',
+  upBought:'{0} upgraded to level {1}.',
+  noBt:'Not enough breakthroughs',
+  uRag:'RAG Hallucination Suppressant',
+  uRagD:'-40% hallucination chance per level',
+  uTerms:'Aggressive Term Sheets',
+  uTermsD:'+25% VC injection per level',
+  uBarista:'Espresso Overclocking',
+  uBaristaD:'+25% espresso buff duration per level',
+  uSched:'Compute Scheduler',
+  uSchedD:'+15% compute output per level',
+  uAmb:'PR Ambassador Network',
+  uAmbD:'+4 alignment per level',
   incidentToast:'\uD83D\uDEA8 ALIGNMENT INCIDENT! -$',
   saveLoaded:'Save loaded. The agents pretend to remember you.',
   saveToast:'Save loaded. Back to the grind.',
@@ -311,6 +331,22 @@ pt:{
   spyCaughtS:'Espi\u00E3o escoltado pra fora. A recompensa foi pro fundo do expresso.',
   spyEscapeT:'\uD83D\uDD0C ESPI\u00C3O ESCAPOU! -{0} PF de compute',
   spyEscapeS:'Ele fotografou os racks. J\u00E1 est\u00E1 no LinkedIn do concorrente.',
+  bResearch:'\uD83D\uDD2C Pesquisa',
+  researchTitle:'\uD83D\uDD2C DIVIS\u00C3O DE PESQUISA',
+  maxed:'M\u00C1X',
+  lvShort:'Nv {0}/{1}',
+  upBought:'{0} atualizado para o n\u00EDvel {1}.',
+  noBt:'Descobertas insuficientes',
+  uRag:'Supressor de Alucina\u00E7\u00F5es RAG',
+  uRagD:'-40% de chance de alucina\u00E7\u00E3o por n\u00EDvel',
+  uTerms:'Term Sheets Agressivos',
+  uTermsD:'+25% de verba de VC por n\u00EDvel',
+  uBarista:'Overclock de Expresso',
+  uBaristaD:'+25% de dura\u00E7\u00E3o do buff por n\u00EDvel',
+  uSched:'Escalonador de Compute',
+  uSchedD:'+15% de compute por n\u00EDvel',
+  uAmb:'Rede de Embaixadores de PR',
+  uAmbD:'+4 de alinhamento por n\u00EDvel',
   incidentToast:'\uD83D\uDEA8 INCIDENTE DE ALINHAMENTO! -$',
   saveLoaded:'Save carregado. Os agentes fingem lembrar de voc\u00EA.',
   saveToast:'Save carregado. De volta ao trampo.',
@@ -398,6 +434,37 @@ function countLegal(){
   return n;
 }
 
+// ---------- research division: permanent upgrades ----------
+const UPGRADES=[
+  {k:'rag',n:'uRag',d:'uRagD',max:5},
+  {k:'terms',n:'uTerms',d:'uTermsD',max:5},
+  {k:'barista',n:'uBarista',d:'uBaristaD',max:5},
+  {k:'sched',n:'uSched',d:'uSchedD',max:5},
+  {k:'amb',n:'uAmb',d:'uAmbD',max:5}
+];
+function upLvl(k){return upgrades[k]||0;}
+function upCost(lvl){return 4+4*lvl;}
+function resetUpgrades(){
+  const keys=Object.keys(upgrades);
+  for(let i=0;i<keys.length;i++)upgrades[keys[i]]=0;
+  researchSig='';
+}
+function buyUpgrade(k){
+  if(!started)return;
+  const u=UPGRADES.filter(function(x){return x.k===k;})[0];
+  if(!u)return;
+  const lvl=upLvl(k);
+  if(lvl>=u.max){toast(T('maxed'));return;}
+  const c=upCost(lvl);
+  if(breakthroughs<c){toast(T('noBt'));return;}
+  breakthroughs-=c;
+  upgrades[k]=lvl+1;
+  toast(Tf('upBought',T(u.n),lvl+1));
+  slackMsg('research',Tf('upBought',T(u.n),lvl+1));
+  sfx('build');
+  hudCd=0;
+}
+
 const COMPANY_PRESETS=['ClosedAI','Anthro-Panic','Goggle DeepMindless','Meta-Llama-Drama','xAI-Why','Mist-ral Mechanics','Huggie Face LLC','Stability-ish','Coherent Enough','Inflectionless','Perplexed-iety','OpenOrCloseAI'];
 const NAME_PRE=['Closed','Anthro','Goggle','Meta-','xAI-','Mist-','Huggie','Deep','Stability','Co-'];
 const NAME_SUF=['AI','-Panic','Mindless','-Llama-Drama','-Why','-ish','Mind LLC','Flow Inc.'];
@@ -460,6 +527,7 @@ const bridgeFloor=2;
 let hrCd=0, vcCd=0, incidentCd=20, globT=0, hudCd=0, saveCd=20, capWarned=false;
 let prestige=0, activeEvent=null, eventCd=30, nightF=0, lastIncome=0;
 let rivals=[], rivalCd=45, spyCd=90, spies=[], raid=null;
+let upgrades={rag:0,terms:0,barista:0,sched:0,amb:0}, researchSig='';
 let cam={x:120,y:-70,z:1.6};
 let slack=[], nextSlackSwap=0;
 let racksCache=null;
@@ -1024,11 +1092,11 @@ function updateAgent(a,dt){
     case 'queue':stepQueue(a,dt);break;
     case 'work':{
       a.workT-=dt;a.moving=false;
-      if(a.workKind==='type'&&Math.random()<0.02*dt){
+      if(a.workKind==='type'&&Math.random()<0.02*dt*Math.pow(0.6,upLvl('rag'))){
         a.hallu++;bubble(a,pick(LP('hallu')));
       }
       if(a.workT<=0){
-        if(a.workKind==='sip'){a.buffT=30;bubble(a,T('espresso'));}
+        if(a.workKind==='sip'){a.buffT=30*(1+0.25*upLvl('barista'));bubble(a,T('espresso'));}
         a.state='idle';
       }
       break;}
@@ -1135,7 +1203,7 @@ function econ(dt){
     r.heat=clamp(r.heat,0,120);
     const isHot=r.heat>90;
     if(isHot){hot++;if(Math.random()<0.25)spawnParticle('smoke',r.x+rnd(-3,3),-(racks[i].f.idx)*FH-SLAB-24);}
-    compOut+=1.3*(isHot?0.25:1)*racks[i].b.def.compMult;
+    compOut+=1.3*(isHot?0.25:1)*racks[i].b.def.compMult*(1+0.15*upLvl('sched'));
   }
   if(activeEvent&&activeEvent.k==='gpu')compOut*=0.5;
   compute+=compOut*dt;
@@ -1164,7 +1232,7 @@ function econ(dt){
   funding+=income*dt;
   // alignment
   const safety=countRole('safety');
-  const targetA=clamp(52+safety*6-racks.length*0.55-hot*9+penthouse*3+prF*5+legalF*2+(coolingF>0?5:0),2,100);
+  const targetA=clamp(52+safety*6-racks.length*0.55-hot*9+penthouse*3+prF*5+legalF*2+upLvl('amb')*4+(coolingF>0?5:0),2,100);
   alignment+=(targetA-alignment)*0.05*dt;
   alignment-=hot*0.15*dt;
   alignment=clamp(alignment,0,100);
@@ -1735,6 +1803,22 @@ function updateHUD(){
     }
     rp.innerHTML=h;
   }
+  const rs=document.getElementById('research');
+  if(rs.style.display==='block'&&started){
+    const sig=breakthroughs+'|'+upLvl('rag')+upLvl('terms')+upLvl('barista')+upLvl('sched')+upLvl('amb')+'|'+lang;
+    if(sig!==researchSig){
+      researchSig=sig;
+      let h='<b style="color:#8df08d">'+T('researchTitle')+'</b> <span style="color:#ffd23e">\uD83D\uDCA1'+breakthroughs+'</span>';
+      for(let i=0;i<UPGRADES.length;i++){
+        const u=UPGRADES[i],lvl=upLvl(u.k),maxed=lvl>=u.max,c=upCost(lvl);
+        const afford=!maxed&&breakthroughs>=c;
+        h+='<br/><button class="btn" style="'+(maxed?'border-color:#8df08d;':(afford?'':'opacity:.55;'))+'" onclick="buyUpgrade(\''+u.k+'\')">'+
+          esc(T(u.n))+' <span style="color:#ffd23e">'+(maxed?T('maxed'):Tf('lvShort',lvl+1,u.max)+' \u00B7 \uD83D\uDCA1'+c)+'</span><br/>'+
+          '<span style="color:#7d8bab;font-size:9px">'+esc(T(u.d))+'</span></button>';
+      }
+      rs.innerHTML=h;
+    }
+  }
   document.getElementById('company').textContent=company.toUpperCase();
   const ac2=alignment;
   const col=ac2>60?'#8df08d':ac2>30?'#ffd23e':'#ff5e5e';
@@ -1911,7 +1995,7 @@ document.getElementById('bVC').onclick=function(){
   let boardF=0;
   for(let i=0;i<buildings.length;i++){const b=buildings[i];if(!b.unlocked)continue;
     for(let j=0;j<b.floors.length;j++)if(b.floors[j].type==='boardroom')boardF++;}
-  funding+=300000*(1+0.4*boardF);vcCd=12/(1+0.25*boardF);alignment=Math.max(0,alignment-3);
+  funding+=300000*(1+0.4*boardF)*(1+0.25*upLvl('terms'));vcCd=12/(1+0.25*boardF);alignment=Math.max(0,alignment-3);
   toast(T('toastVC'));
   slackMsg('SYS',pick(TA('vcMsgs')));
   for(let i=0;i<agents.length;i++)if(agents[i].role==='researcher'){bubble(agents[i],pick(TA('vcBubbles')));break;}
@@ -1942,9 +2026,23 @@ document.getElementById('bSound').onclick=function(){
   if(!muted)sfx('blip');
 };
 document.getElementById('bRivals').onclick=function(){
+  const rs=document.getElementById('research');
+  rs.style.display='none';
+  document.getElementById('bResearch').classList.remove('active');
   const rp=document.getElementById('rivals');
   const on=rp.style.display!=='block';
   rp.style.display=on?'block':'none';
+  this.classList.toggle('active',on);
+  hudCd=0;
+};
+document.getElementById('bResearch').onclick=function(){
+  const rp=document.getElementById('rivals');
+  rp.style.display='none';
+  document.getElementById('bRivals').classList.remove('active');
+  const rs=document.getElementById('research');
+  const on=rs.style.display!=='block';
+  rs.style.display=on?'block':'none';
+  researchSig='';
   this.classList.toggle('active',on);
   hudCd=0;
 };
@@ -2017,6 +2115,7 @@ function syncButtons(){
   bs.textContent=muted?'\uD83D\uDD07':'\uD83D\uDD0A';
   bs.classList.toggle('active',muted);
   document.getElementById('bRivals').textContent=T('bRivals');
+  document.getElementById('bResearch').textContent=T('bResearch');
   const br=document.getElementById('bReset');
   if(!resetArmed)br.textContent=T('bReset');
   document.getElementById('gBR').classList.toggle('active',lang==='pt');
@@ -2050,6 +2149,7 @@ function saveGame(){
     v:4,company:company,funding:funding,compute:compute,alignment:alignment,
     breakthroughs:breakthroughs,tokens:tokens,autoBuild:autoBuild,muted:muted,speed:speed,lang:lang,prestige:prestige,
     rv:rivals.map(function(r){return[Math.round(r.val),Math.round(r.comp*10)/10];}),
+    up:JSON.parse(JSON.stringify(upgrades)),
     miles:MILESTONES.map(function(m){return !!m.done;}),
     bs:buildings.map(function(b){return{u:b.unlocked,fs:b.floors.map(function(f){
       return{t:f.type,rs:f.racks.map(function(r){return[r.heat,r.taped?1:0];})};})};}),
@@ -2077,6 +2177,10 @@ function applySave(data){
       if(typeof data.rv[i][0]==='number')rivals[i].val=data.rv[i][0];
       if(typeof data.rv[i][1]==='number')rivals[i].comp=data.rv[i][1];
     }
+  }
+  if(data.up){
+    const ks=Object.keys(upgrades);
+    for(let i=0;i<ks.length;i++)if(typeof data.up[ks[i]]==='number')upgrades[ks[i]]=clamp(Math.floor(data.up[ks[i]]),0,5);
   }
   initWorld();
   for(let i=0;i<buildings.length;i++){
@@ -2141,7 +2245,7 @@ function startGame(){
   agents=[];particles=[];slack=[];selected=null;hideInfo();
   hrCd=0;vcCd=0;incidentCd=20;capWarned=false;saveCd=20;
   paused=false;autoBuild=false;prestige=0;activeEvent=null;
-  initRivals();spies=[];raid=null;
+  initRivals();spies=[];raid=null;resetUpgrades();
   initWorld();
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[0]);
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[1]);
@@ -2178,7 +2282,7 @@ function resetGame(){
   hrCd=0;vcCd=0;incidentCd=20;capWarned=false;saveCd=20;
   for(let i=0;i<MILESTONES.length;i++)MILESTONES[i].done=false;
   prestige=0;activeEvent=null;
-  initRivals();spies=[];raid=null;
+  initRivals();spies=[];raid=null;resetUpgrades();
   initWorld();
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[0]);
   spawnAgent('infra',0,0,null);

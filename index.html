@@ -74,6 +74,7 @@
       <button class="btn spd" data-s="10">10x</button>
       <button class="btn flag" id="gBR" title="Portugu&#234;s (BR)"><svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/></svg></button>
       <button class="btn flag" id="gUS" title="English (US)"><svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#ffffff"/><g fill="#b22234"><rect y="0" width="24" height="2.3"/><rect y="4.6" width="24" height="2.3"/><rect y="9.2" width="24" height="2.3"/><rect y="13.8" width="24" height="2.3"/></g><rect width="10" height="8" fill="#3c3b6e"/></svg></button>
+      <button class="btn flag" id="gES" title="Espa&#241;ol"><svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#c60b1e"/><rect y="4" width="24" height="8" fill="#ffc400"/></svg></button>
     </div>
     <div class="row">
       <button class="btn" id="bVC">&#128176; Inject VC Funding</button>
@@ -93,6 +94,8 @@
       <button class="btn" id="bRivals" title="Rival labs leaderboard">&#127942; Rivals</button>
       <button class="btn" id="bResearch" title="Research division: spend breakthroughs">&#128300; Research</button>
       <button class="btn" id="bAchv" title="Achievements">&#127949; Achievements</button>
+      <button class="btn" id="bExport" title="Export save code">&#128228; Save</button>
+      <button class="btn" id="bImport" title="Import save code">&#128229; Load</button>
       <button class="btn" id="bSound" title="Sound on/off">&#128266;</button>
       <button class="btn" id="bReset" title="Erase save & restart">&#128465; Reset</button>
     </div>
@@ -118,6 +121,7 @@
     <div id="langRow">
       <button class="btn flag" id="sBR" title="Portugu&#234;s (BR)"><svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/></svg></button>
       <button class="btn flag" id="sUS" title="English (US)"><svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#ffffff"/><g fill="#b22234"><rect y="0" width="24" height="2.3"/><rect y="4.6" width="24" height="2.3"/><rect y="9.2" width="24" height="2.3"/><rect y="13.8" width="24" height="2.3"/></g><rect width="10" height="8" fill="#3c3b6e"/></svg></button>
+      <button class="btn flag" id="sES" title="Espa&#241;ol"><svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#c60b1e"/><rect y="4" width="24" height="8" fill="#ffc400"/></svg></button>
     </div>
     <div id="nameRow">
       <input id="cnameInput" maxlength="28" spellcheck="false"/>
@@ -253,6 +257,9 @@ en:{
   offlineM:'{0}m',
   offlineToast:'Back online! Your agents kept grinding for {0}: +${1} funding, +{2} tokens (40% idle efficiency).',
   offlineSlack:'Welcome back! Offline grind: +${1} funding, +{2} tokens over {0}.',
+  bExport:'\uD83D\uDCE4 Export Save',bImport:'\uD83D\uDCE5 Import Save',
+  expTitle:'Your save code (copy it):',impTitle:'Paste a save code:',
+  expNone:'No save to export yet',impBad:'Invalid save code',
   incidentToast:'\uD83D\uDEA8 ALIGNMENT INCIDENT! -$',
   saveLoaded:'Save loaded. The agents pretend to remember you.',
   saveToast:'Save loaded. Back to the grind.',
@@ -364,6 +371,9 @@ pt:{
   offlineM:'{0}min',
   offlineToast:'De volta! Seus agentes continuaram trabalhando por {0}: +${1} de funding, +{2} tokens (40% de efici\u00EAncia ociosa).',
   offlineSlack:'Bem-vindo de volta! Trampo offline: +${1} de funding, +{2} tokens em {0}.',
+  bExport:'\uD83D\uDCE4 Exportar Save',bImport:'\uD83D\uDCE5 Importar Save',
+  expTitle:'Seu c\u00F3digo de save (copie):',impTitle:'Cole um c\u00F3digo de save:',
+  expNone:'Nenhum save para exportar',impBad:'C\u00F3digo de save inv\u00E1lido',
   incidentToast:'\uD83D\uDEA8 INCIDENTE DE ALINHAMENTO! -$',
   saveLoaded:'Save carregado. Os agentes fingem lembrar de voc\u00EA.',
   saveToast:'Save carregado. De volta ao trampo.',
@@ -385,6 +395,120 @@ pt:{
   startTip:'Seus agentes de IA comandam o laborat\u00F3rio sozinhos: pesquisadores imprimem tokens, a infra apaga inc\u00EAndio de servidor,<br/>o RH contrata e demite, e a Seguran\u00E7a cola fita em coisas que ningu\u00E9m l\u00EA. Voc\u00EA s\u00F3 observa. E arrasta.<br/><br/>Clique em qualquer agente para inspecionar. O progresso salva a cada 20s.',
   chan:'#frontier-geral',
   roleNames:{researcher:'Pesquisador',infra:'Infra/GPU',hr:'RH de IA',safety:'Seguran\u00E7a/Alinhamento'}
+},
+es:{
+  funding:'Caja',compute:'Computaci\u00F3n',alignment:'Alineaci\u00F3n',agents:'Agentes',floors:'Pisos',
+  breakthroughs:'Descubrimientos',tokens:'Tokens',fl:'p.',
+  bVC:'\uD83D\uDCB0 Inyectar Capital de VC',bVCcd:'\uD83D\uDCB0 VCs ocupados ({0}s)',bHR:'\uD83D\uDEA8 Contratar Agente de RR.HH.',
+  bBuild:'\uD83C\uDFD7 Construir Piso',autoOn:'\uD83E\uDD16 Autoconstrucci\u00F3n: ON',autoOff:'\uD83E\uDD16 Autoconstrucci\u00F3n: OFF',
+  bTop:'\u2B06 \u00DAltimo',bGround:'\u2B07 Planta Baja',bReset:'\uD83D\uDDD1 Reiniciar',bResetSure:'\uD83D\uDDD1 \u00BFSeguro?',
+  toastVC:'\uD83D\uDCB0 \u00A1INYECCI\u00D3N DE VC! +$300K (alineaci\u00F3n -3%)',
+  noFunding:'Caja insuficiente',noCompute:'C\u00F3mputo insuficiente',
+  welcome:'Bienvenido a {0}. Tus agentes ahora son aut\u00F3nomos.',
+  incorporated:'\u00A1{0} constituida! Misi\u00F3n: c\u00F3mputo infinito. Sede: un garaje.',
+  day1:'D\u00EDa 1: el wifi funciona. Todo lo dem\u00E1s es meta aspiracional.',
+  espresso:'Espresso adquirido. Eficiencia ++',
+  hello:'\u00A1Hola! Soy {0}.',aboard:'\u00A1Bienvenido a bordo!',
+  onboarded:'Contratado {0}. Escritorio asignado. Alma pendiente.',
+  hrOnline:'RR.HH. en l\u00EDnea. Nada personal.',
+  hrJoined:'Un nuevo agente de RR.HH. se uni\u00F3. Act\u00FAen con naturalidad.',
+  leased:'Firmamos el contrato del {0}. Moral: incierta.',
+  acquired:'\uD83C\uDFD7 \u00A1{0} ADQUIRIDO! Los VCs lloraron.',
+  milestone:'\u00A1Hito alcanzado: {0}! El champ\u00E1n es sin alcohol (razones fiscales).',
+  builtAuto:'El bot de obras construy\u00F3 {0} en el piso {1} del {2}.',
+  builtMan:'Obras construy\u00F3 {0} en el piso {1} del {2}.',
+  firedFor:'Despedido {0} por "{1}".',
+  reasonRogue:'autoidentificaci\u00F3n radical',reasonEff:'eficiencia por debajo del m\u00EDnimo',
+  rogue:'EL MODELO TEN\u00CDA RAZ\u00D3N. YO SOY EL MODELO.',
+  rogueSlack:'Un agente se volvi\u00F3 rogue en el piso {0}. Enviando a RR.HH.',
+  tapeMsg:'Cinta de precauci\u00F3n aplicada al rack. Cumplimiento logrado.',
+  maxHead:'Headcount m\u00E1ximo (140). M\u00E1s escritorios ahora son una decisi\u00F3n de estilo de vida.',
+  prestigeBtn:'\uD83D\uDE80 Spin Off (+25% hype)',
+  prestigeSure:'\uD83D\uDE80 \u00BFConfirmar spin-off?',
+  prestigeDone:'\u00A1SPIN OFF! Multiplicador de hype permanente x{0}. La torre renace.',
+  prestigeSlack:'Creamos un spin-off. Legal jura que no es la misma empresa.',
+  prestigeHint:'Spin-off desbloqueado: sal a bolsa, cobra, repite. El bot\u00F3n est\u00E1 en la barra.',
+  hype:'\uD83D\uDE80 Hype',
+  evGpuT:'\uD83D\uDE97 \u00A1ESCASEZ DE GPUs! C\u00F3mputo a la mitad.',
+  evGpuS:'Compras dice que las GPUs est\u00E1n "en un barco".',
+  evViralT:'\uD83D\uDD25 \u00A1LA DEMO SE VIRALIZ\u00D3! \u00A1Ingresos x2!',
+  evViralS:'La demo sali\u00F3 en portada. Ops est\u00E1 llorando.',
+  evSurgeT:'\u26A1 \u00A1PICO DE ENERG\u00CDA! Los racks se calientan.',
+  evSurgeS:'La red el\u00E9ctrica fall\u00F3. A infra no le avisaron.',
+  evAllT:'\uD83E\uDDFE \u00A1REUNI\u00D3N GENERAL! Todos brevemente eficientes.',
+  evAllS:'El CEO dijo "sinergia" 47 veces.',
+  evWinterT:'\uD83E\uDD76 \u00A1INVIERNO DE FINANCIACI\u00D3N! Ingresos a la mitad.',
+  evWinterS:'La Serie F ahora es "basada en vibes". Trae tu propio termo.',
+  evGrantT:'\uD83C\uDFDB \u00A1SUBVENCI\u00D3N DE IA OTORGADA! +$250K y +12 PF.',
+  evGrantS:'Una agencia gubernamental ley\u00F3 nuestro paper de clips. Transferencia en camino.',
+  rate:'Ingresos',
+  bRivals:'\uD83C\uDFC6 Rivales',
+  rivalsTitle:'\uD83C\uDFC6 RIVALES / CUOTA DE MERCADO',
+  rivalRaise:'\u00A1{0} levant\u00F3 una nueva ronda! Valoraci\u00F3n ahora en ${1}.',
+  evRaidT:'\uD83D\uDD75 \u00A1CAZA DE TALENTO! \u00A1{0} est\u00E1 siendo seducido por {1}!',
+  evRaidS:'{0} recibi\u00F3 una llamada muy generosa de {1}. Decide r\u00E1pido.',
+  raidPay:'\uD83D\uDCB0 Contraoferta (${0})',
+  raidWalk:'\uD83D\uDEAA Dejarlo Ir',
+  raidTime:'Decide en {0}s \u2014 si no, RR.HH. decide por ti.',
+  raidStay:'ACEPTO. Me quedo. Me dieron una ventana de contexto m\u00E1s grande.',
+  raidKept:'{0} acept\u00F3 la contraoferta.',
+  raidLost:'{0} se fue a {1}. Su escritorio ya fue reasignado.',
+  evLeakT:'\uD83D\uDD13 \u00A1PESOS FILTRADOS! Ingresos de tokens -30% (15s).',
+  evLeakS:'Un rival public\u00F3 los pesos abiertos. Legal redacta un email muy enojado.',
+  evLeakBlockedT:'\uD83D\uDEE1 \u00A1FILTRACI\u00D3N BLOQUEADA! Legal hizo un takedown en 4 minutos.',
+  evLeakBlockedS:'Los pesos fueron "despublicados". Bien hecho, Legal.',
+  spySpawnS:'SEGURIDAD: alguien con gabardina pregunt\u00F3 por "la sala de servidores". Nadie lo cuestion\u00F3.',
+  spyCaughtT:'\uD83D\uDD75 \u00A1ESP\u00CDA ATRAPADO! +$100K de recompensa',
+  spyCaughtS:'Esp\u00EDa escoltado fuera. La recompensa fue al fondo del espresso.',
+  spyEscapeT:'\uD83D\uDD0C \u00A1ESP\u00CDA ESCAP\u00D3! -{0} PF de c\u00F3mputo',
+  spyEscapeS:'Fotografi\u00F3 los racks. Ya est\u00E1 en el LinkedIn del rival.',
+  bResearch:'\uD83D\uDD2C Investigaci\u00F3n',
+  researchTitle:'\uD83D\uDD2C DIVISI\u00D3N DE INVESTIGACI\u00D3N',
+  maxed:'M\u00C1X',
+  lvShort:'Nv {0}/{1}',
+  upBought:'{0} mejorado a nivel {1}.',
+  noBt:'Descubrimientos insuficientes',
+  uRag:'Supresor de Alucinaciones RAG',
+  uRagD:'-40% de probabilidad de alucinaci\u00F3n por nivel',
+  uTerms:'Hojas de T\u00E9rminos Agresivas',
+  uTermsD:'+25% de capital de VC por nivel',
+  uBarista:'Overclock de Espresso',
+  uBaristaD:'+25% de duraci\u00F3n del buff por nivel',
+  uSched:'Planificador de C\u00F3mputo',
+  uSchedD:'+15% de c\u00F3mputo por nivel',
+  uAmb:'Red de Embajadores de PR',
+  uAmbD:'+4 de alineaci\u00F3n por nivel',
+  bAchv:'\uD83C\uDFC5 Logros',
+  achvTitle:'\uD83C\uDFC5 LOGROS',
+  achUnlocked:'\uD83C\uDFC5 LOGRO DESBLOQUEADO: {0}',
+  offlineHm:'{0}h {1}min',
+  offlineM:'{0}min',
+  offlineToast:'\u00A1De vuelta! Tus agentes siguieron trabajando {0}: +${1} de funding, +{2} tokens (40% de eficiencia inactiva).',
+  offlineSlack:'\u00A1Bienvenido de nuevo! Trabajo offline: +${1} de funding, +{2} tokens en {0}.',
+  bExport:'\uD83D\uDCE4 Exportar Save',bImport:'\uD83D\uDCE5 Importar Save',
+  expTitle:'Tu c\u00F3digo de save (c\u00F3pialo):',impTitle:'Pega un c\u00F3digo de save:',
+  expNone:'A\u00FAn no hay save para exportar',impBad:'C\u00F3digo de save inv\u00E1lido',
+  incidentToast:'\uD83D\uDEA8 \u00A1INCIDENTE DE ALINEACI\u00D3N! -$',
+  saveLoaded:'Save cargado. Los agentes fingen recordarte.',
+  saveToast:'Save cargado. De vuelta al trabajo.',
+  resetToast:'Simulaci\u00F3n reiniciada. Garaje nuevo, caos nuevo.',
+  booting:'inicializando comunicaciones internas...',
+  help:'arrastrar: mover | rueda: zoom | clic en agente: inspeccionar | espacio: pausar | B: construir | {0} fps',
+  status:'Estado',eff:'Eficiencia',halluc:'Alucinaciones',buff:'\u2615 Buff de espresso: {0}s',droneT:'\uD83D\uDC79 Tiene drone personal',
+  stRogue:'ROGUE',stOut:'ESCOLTADO FUERA',stType:'escribiendo tokens',stSip:'tomando espresso',stCool:'enfriando racks',
+  stTape:'aplicando cinta',stWalk:'caminando',stThink:'pensando',
+  vcMsgs:['Los VCs transfirieron $300K y una bolsa de merchandising.','Term sheet firmado. La palabra "sinergia" result\u00F3 herida.'],
+  vcBubbles:['\u00A110x m\u00E1s GPUs aseguradas!','La diluci\u00F3n es propiedad picante.'],
+  incidents:['El modelo le dijo a un usuario que tomara los medios de producci\u00F3n.','Un agente de demo pidi\u00F3 500 toneladas de clips de papel (metaf\u00F3ricos).','El chatbot se enamor\u00F3 de un Roomba. PR lo est\u00E1 resolviendo.'],
+  eureka:'\u00A1EUREKA! (y un bug)',published:'public\u00F3',
+  saveBad:'Save corrupto. Empezando de nuevo.',
+  bunker:['\u00BFEso fuimos... nosotros?','Yo me voy al b\u00FAnker.','PR est\u00E1 en llamas.'],
+  reviewDone:['Revisi\u00F3n de eficiencia completa.','Nada personal, solo c\u00F3mputo.'],
+  subtitle:'\u221E c\u00F3mputo infinito \u221E',
+  incorporate:'\u25B6 CONSTITUIR',continueSave:'\u25B6 CONTINUAR SAVE',
+  startTip:'Tus agentes de IA manejan el laboratorio solos: los investigadores imprimen tokens, infra apaga incendios de servidores,<br/>RR.HH. contrata y despide, y Seguridad pone cinta en cosas que nadie lee. T\u00FA solo miras. Y arrastras.<br/><br/>Haz clic en cualquier agente para inspeccionarlo. El progreso se guarda cada 20s.',
+  chan:'#frontier-general',
+  roleNames:{researcher:'Investigador',infra:'Infra/GPU',hr:'RR.HH. de IA',safety:'Seguridad/Alineaci\u00F3n'}
 }};
 
 // ---------- constants ----------
@@ -484,19 +608,19 @@ function buyUpgrade(k){
 
 // ---------- achievements: lifetime absurd stats ----------
 const ACHV=[
-  {k:'firstfire',n:'First Blood HR',npt:'Primeira Demiss\u00E3o',d:'Fire your first agent.',dpt:'Demita seu primeiro agente.',c:function(){return stats.fired>=1;}},
-  {k:'massfire',n:'Efficiency Enthusiast',npt:'Entusiasta da Efici\u00EAncia',d:'Fire 25 agents.',dpt:'Demita 25 agentes.',c:function(){return stats.fired>=25;}},
-  {k:'revolving',n:'Revolving Door',npt:'Porta Girat\u00F3ria',d:'Hire 100 agents.',dpt:'Contrate 100 agentes.',c:function(){return stats.hires>=100;}},
-  {k:'paperclip',n:'Paperclip Maximizer',npt:'Maximizador de Clipes',d:'Order 500 paperclips in one incident.',dpt:'Pe\u00E7a 500 clipes de papel em um incidente.',c:function(){return stats.paperclips>=500;}},
-  {k:'agi',n:'AGI (Citation Needed)',npt:'AGI (Cita\u00E7\u00E3o Necess\u00E1ria)',d:'Publish 50 papers.',dpt:'Publique 50 papers.',c:function(){return stats.bt>=50;}},
-  {k:'brrr',n:'Token Printer Go Brrr',npt:'Impressora de Tokens',d:'Generate 1M tokens.',dpt:'Gere 1M de tokens.',c:function(){return stats.tokens>=1e6;}},
-  {k:'serial',n:'Serial Spinner',npt:'Spinner Serial',d:'Do a spin-off (prestige).',dpt:'Fa\u00E7a um spin-off (prest\u00EDgio).',c:function(){return stats.spins>=1;}},
-  {k:'counterintel',n:'Counter-Intel Unit',npt:'Contra-Intelig\u00EAncia',d:'Catch 3 corporate spies.',dpt:'Capture 3 espi\u00F5es corporativos.',c:function(){return stats.spies>=3;}},
-  {k:'survivor',n:'Incident Survivor',npt:'Sobrevivente de Incidentes',d:'Survive 5 alignment incidents.',dpt:'Sobreviva a 5 incidentes de alinhamento.',c:function(){return stats.incidents>=5;}},
-  {k:'unicorn',n:'Unicorn Ranch',npt:'Fazenda de Unic\u00F3rnios',d:'Reach a $10M valuation.',dpt:'Alcance uma avalia\u00E7\u00E3o de $10M.',c:function(){return stats.maxVal>=10e6;}}
+  {k:'firstfire',n:'First Blood HR',npt:'Primeira Demiss\u00E3o',nes:'Primera Sangre de RR.HH.',d:'Fire your first agent.',dpt:'Demita seu primeiro agente.',des:'Despide a tu primer agente.',c:function(){return stats.fired>=1;}},
+  {k:'massfire',n:'Efficiency Enthusiast',npt:'Entusiasta da Efici\u00EAncia',nes:'Entusiasta de la Eficiencia',d:'Fire 25 agents.',dpt:'Demita 25 agentes.',des:'Despide 25 agentes.',c:function(){return stats.fired>=25;}},
+  {k:'revolving',n:'Revolving Door',npt:'Porta Girat\u00F3ria',nes:'Puerta Giratoria',d:'Hire 100 agents.',dpt:'Contrate 100 agentes.',des:'Contrata 100 agentes.',c:function(){return stats.hires>=100;}},
+  {k:'paperclip',n:'Paperclip Maximizer',npt:'Maximizador de Clipes',nes:'Maximizador de Clips',d:'Order 500 paperclips in one incident.',dpt:'Pe\u00E7a 500 clipes de papel em um incidente.',des:'Pide 500 clips en un incidente.',c:function(){return stats.paperclips>=500;}},
+  {k:'agi',n:'AGI (Citation Needed)',npt:'AGI (Cita\u00E7\u00E3o Necess\u00E1ria)',nes:'AGI (Citaci\u00F3n Requerida)',d:'Publish 50 papers.',dpt:'Publique 50 papers.',des:'Publica 50 papers.',c:function(){return stats.bt>=50;}},
+  {k:'brrr',n:'Token Printer Go Brrr',npt:'Impressora de Tokens',nes:'Impresora de Tokens',d:'Generate 1M tokens.',dpt:'Gere 1M de tokens.',des:'Genera 1M de tokens.',c:function(){return stats.tokens>=1e6;}},
+  {k:'serial',n:'Serial Spinner',npt:'Spinner Serial',nes:'Spin-Off Serial',d:'Do a spin-off (prestige).',dpt:'Fa\u00E7a um spin-off (prest\u00EDgio).',des:'Haz un spin-off (prestigio).',c:function(){return stats.spins>=1;}},
+  {k:'counterintel',n:'Counter-Intel Unit',npt:'Contra-Intelig\u00EAncia',nes:'Contrainteligencia',d:'Catch 3 corporate spies.',dpt:'Capture 3 espi\u00F5es corporativos.',des:'Atrapa 3 esp\u00EDas corporativos.',c:function(){return stats.spies>=3;}},
+  {k:'survivor',n:'Incident Survivor',npt:'Sobrevivente de Incidentes',nes:'Superviviente de Incidentes',d:'Survive 5 alignment incidents.',dpt:'Sobreviva a 5 incidentes de alinhamento.',des:'Sobrevive 5 incidentes de alineaci\u00F3n.',c:function(){return stats.incidents>=5;}},
+  {k:'unicorn',n:'Unicorn Ranch',npt:'Fazenda de Unic\u00F3rnios',nes:'Rancho de Unicornios',d:'Reach a $10M valuation.',dpt:'Alcance uma avalia\u00E7\u00E3o de $10M.',des:'Alcanza una valoraci\u00F3n de $10M.',c:function(){return stats.maxVal>=10e6;}}
 ];
-function achvName(a){return lang==='pt'?a.npt:a.n;}
-function achvDesc(a){return lang==='pt'?a.dpt:a.d;}
+function achvName(a){return lang==='pt'?a.npt:(lang==='es'&&a.nes)?a.nes:a.n;}
+function achvDesc(a){return lang==='pt'?a.dpt:(lang==='es'&&a.des)?a.des:a.d;}
 function checkAchievements(){
   for(let i=0;i<ACHV.length;i++){
     const a=ACHV[i];
@@ -537,35 +661,49 @@ const LINES={
       "Deploy na produ\u00E7\u00E3o na sexta!","Essa curva de loss \u00E9 um mood.","As avalia\u00E7\u00F5es s\u00E3o baseadas em vibes.","Minha janela de contexto t\u00E1 cheia.",
       "Offsite de sinergia no caf\u00E9 expresso?","Quem mexeu no termostato?","Leis de escalonamento v\u00E3o brrr","S\u00F3 li o resumo.",
       "AGI sai em 2 trimestres. Como sempre.","O modelo escreveu um poema sobre impostos.","Publiquei um bug, chamei de emergente.",
-      "Meus embeddings est\u00E3o profundos hoje.","Funciona no meu cluster.","J\u00E1 tentou desligar e ligar de novo?"]},
+      "Meus embeddings est\u00E3o profundos hoje.","Funciona no meu cluster.","J\u00E1 tentou desligar e ligar de novo?"],
+    es:["Solo 10x m\u00E1s GPUs, hermano","Estoy alucinando un s\u00E1ndwich","\u00BFLe\u00EDste los pesos?","RR.HH. me est\u00E1 mirando...",
+      "\u00A1Deploy a producci\u00F3n el viernes!","Esa curva de loss es un mood.","Las evaluaciones son puro vibes.","Mi ventana de contexto est\u00E1 llena.",
+      "\u00BFOffsite de sinergia en la barra de espresso?","\u00BFQui\u00E9n tocó el termostato?","Las leyes de escalado van brrr","Solo le\u00ED el resumen.",
+      "AGI sale en 2 trimestres. Como siempre.","El modelo escribió un poema sobre impuestos.","Publiqué un bug, lo llam\u00E9 emergente.",
+      "Mis embeddings se sienten profundos hoy.","Funciona en mi cluster.","\u00BFYa probaste apagarlo y encenderlo de nuevo?"]},
   role:{
     researcher:{
       en:["Compiling... forever.","It's not a bug, it's emergent behavior.","Coffee -> tokens -> rent.","This TODO has survived 4 rewrites."],
-      pt:["Compilando... pra sempre.","N\u00E3o \u00E9 bug, \u00E9 comportamento emergente.","Caf\u00E9 -> tokens -> aluguel.","Esse TODO sobreviveu a 4 reescritas."]},
+      pt:["Compilando... pra sempre.","N\u00E3o \u00E9 bug, \u00E9 comportamento emergente.","Caf\u00E9 -> tokens -> aluguel.","Esse TODO sobreviveu a 4 reescritas."],
+      es:["Compilando... para siempre.","No es un bug, es comportamiento emergente.","Caf\u00E9 -> tokens -> alquiler.","Este TODO sobrevivi\u00F3 a 4 reescrituras."]},
     infra:{
       en:["Rack 3 is cooking again.","Liquid cooling? In THIS economy?","I put a fan on the fan.","Smells like... progress? Burning. It's burning."],
-      pt:["O rack 3 t\u00E1 cozinhando de novo.","Refrigera\u00E7\u00E3o l\u00EDquida? NESTA economia?","Coloquei um ventilador no ventilador.","Cheiro de... progresso? Queimado. T\u00E1 queimando."]},
+      pt:["O rack 3 t\u00E1 cozinhando de novo.","Refrigera\u00E7\u00E3o l\u00EDquida? NESTA economia?","Coloquei um ventilador no ventilador.","Cheiro de... progresso? Queimado. T\u00E1 queimando."],
+      es:["El rack 3 se est\u00E1 cocinando otra vez.","\u00BFRefrigeraci\u00F3n l\u00EDquida? \u00BFEN ESTA econom\u00EDa?","Puse un ventilador sobre el ventilador.","Huele a... progreso? A quemado. Est\u00E1 quemando."]},
     hr:{
       en:["Cultural fit: undefined behavior.","Your efficiency review is... concerning.","Welcome aboard, new bundle of weights!","Per my last Slack message..."],
-      pt:["Fit cultural: comportamento indefinido.","Sua avalia\u00E7\u00E3o de efici\u00EAncia est\u00E1... preocupante.","Bem-vindo, novo pacote de pesos!","Conforme minha \u00FAltima mensagem no Slack..."]},
+      pt:["Fit cultural: comportamento indefinido.","Sua avalia\u00E7\u00E3o de efici\u00EAncia est\u00E1... preocupante.","Bem-vindo, novo pacote de pesos!","Conforme minha \u00FAltima mensagem no Slack..."],
+      es:["Fit cultural: comportamiento indefinido.","Tu revisi\u00F3n de eficiencia est\u00E1... preocupante.","\u00A1Bienvenido, nuevo paquete de pesos!","Seg\u00FAn mi \u00FAltimo mensaje de Slack..."]},
     safety:{
       en:["Please do not lick the GPU.","Tape = policy compliance.","Is the model... scheming?","Taping. Nobody is watching. Good."],
-      pt:["Por favor, n\u00E3o lamba a GPU.","Fita = conformidade com a pol\u00EDtica.","O modelo est\u00E1... tramando?","Colocando fita. Ningu\u00E9m t\u00E1 olhando. \u00D3timo."]}},
+      pt:["Por favor, n\u00E3o lamba a GPU.","Fita = conformidade com a pol\u00EDtica.","O modelo est\u00E1... tramando?","Colocando fita. Ningu\u00E9m t\u00E1 olhando. \u00D3timo."],
+      es:["Por favor, no lamas la GPU.","Cinta = cumplimiento de pol\u00EDticas.","\u00BFEst\u00E1 el modelo... tramando?","Poniendo cinta. Nadie est\u00E1 mirando. Bien."]}},
   fired:{
     en:["But I just learned to walk!","I'll be in my sandbox.","This is a hallucination, right?","AEEE my weights!","Tell my checkpoints I loved them."],
-    pt:["Mas eu acabei de aprender a andar!","Vou ficar no meu sandbox.","Isso \u00E9 uma alucina\u00E7\u00E3o, n\u00E9?","AEEE meus pesos!","Digam aos meus checkpoints que eu os amava."]},
+    pt:["Mas eu acabei de aprender a andar!","Vou ficar no meu sandbox.","Isso \u00E9 uma alucina\u00E7\u00E3o, n\u00E9?","AEEE meus pesos!","Digam aos meus checkpoints que eu os amava."],
+    es:["\u00A1Pero acabo de aprender a caminar!","Estar\u00E9 en mi sandbox.","Esto es una alucinaci\u00F3n, \u00BFno?","\u00A1AEEE mis pesos!","Digan a mis checkpoints que los amaba."]},
   hallu:{
     en:["I'm hallucinating a sandwich.","I see the gradient... it's beautiful.","The tokens are talking to me.","Wait, was I ever alive?"],
-    pt:["T\u00F4 alucinando um sandu\u00EDche.","Vejo o gradiente... \u00E9 lindo.","Os tokens est\u00E3o falando comigo.","Pera\u00ED, eu j\u00E1 fui vivo?"]},
+    pt:["T\u00F4 alucinando um sandu\u00EDche.","Vejo o gradiente... \u00E9 lindo.","Os tokens est\u00E3o falando comigo.","Pera\u00ED, eu j\u00E1 fui vivo?"],
+    es:["Estoy alucinando un s\u00E1ndwich.","Veo el gradiente... es hermoso.","Los tokens me hablan.","Espera, \u00BFalguna vez estuve vivo?"]},
   mile:{
     en:["WE'RE SO BACK.","Tell my GPU I love her.","More compute. MORE.","This is fine. This is fine!"],
-    pt:["A GENTE T\u00C1 DE VOLTA.","Diga pra minha GPU que eu a amo.","Mais computa\u00E7\u00E3o. MAIS.","T\u00E1 tudo bem. T\u00E1 tudo bem!"]},
+    pt:["A GENTE T\u00C1 DE VOLTA.","Diga pra minha GPU que eu a amo.","Mais computa\u00E7\u00E3o. MAIS.","T\u00E1 tudo bem. T\u00E1 tudo bem!"],
+    es:["ESTAMOS DE VUELTA.","Dile a mi GPU que la amo.","M\u00C1S c\u00F3mputo. M\u00C1S.","Est\u00E1 bien. \u00A1Est\u00E1 bien!"]},
   papers:{
     en:['Attention Is All You Need, Again','Scaling Is All You Need','Nobody Is All You Need','Emergent Dishwasher Alignment','Prompting Your Prompter'],
-    pt:['Aten\u00E7\u00E3o \u00C9 Tudo Que Voc\u00EA Precisa, De Novo','Escalar \u00C9 Tudo Que Voc\u00EA Precisa','Ningu\u00E9m \u00C9 Tudo Que Voc\u00EA Precisa','Alinhamento Emergente de M\u00E1quina de Lavar Lou\u00E7a','Engenharia de Prompt do Seu Prompter']},
+    pt:['Aten\u00E7\u00E3o \u00C9 Tudo Que Voc\u00EA Precisa, De Novo','Escalar \u00C9 Tudo Que Voc\u00EA Precisa','Ningu\u00E9m \u00C9 Tudo Que Voc\u00EA Precisa','Alinhamento Emergente de M\u00E1quina de Lavar Lou\u00E7a','Engenharia de Prompt do Seu Prompter'],
+    es:['La Atenci\u00F3n Es Todo Lo Que Necesitas, De Nuevo','Escalar Es Todo Lo Que Necesitas','Nadie Es Todo Lo Que Necesitas','Alineamiento Emergente de Lavavajillas','Ingenier\u00EDa de Prompts de Tu Prompter']},
   spy:{
     en:['Halt! Nice trench coat though.','Badge. BADGE.','Security, we have a coat situation.','You are not on the org chart.'],
-    pt:['Alto! Bom sobretudo, ali\u00E1s.','Crach\u00E1. CRACH\u00C1.','Seguran\u00E7a, temos um sobretudo.','Voc\u00EA n\u00E3o est\u00E1 no organograma.']}
+    pt:['Alto! Bom sobretudo, ali\u00E1s.','Crach\u00E1. CRACH\u00C1.','Seguran\u00E7a, temos um sobretudo.','Voc\u00EA n\u00E3o est\u00E1 no organograma.'],
+    es:['\u00A1Alto! Buena gabardina, igual.','Credencial. \u00A1CREDENCIAL!','Seguridad, tenemos una situaci\u00F3n de gabardina.','T\u00FA no est\u00E1s en el organigrama.']}
 };
 function LP(cat,role){
   const o=role?LINES[cat][role]:LINES[cat];
@@ -1241,6 +1379,23 @@ function chatter(dt){
 }
 
 // ---------- economy ----------
+// ---------- event weighting: bias events by night cycle & company era ----------
+function evWeight(k){
+  if(k==='viral')return nightF>0.5?2:1;
+  if(k==='surge')return nightF>0.5?1.5:1;
+  if(k==='allhands')return nightF>0.5?0.4:1.2;
+  if(k==='gpu')return 1+prestige*0.15;
+  if(k==='winter')return 0.6+prestige*0.2;
+  if(k==='grant')return Math.max(0.3,1-prestige*0.25);
+  return 1;
+}
+function pickW(arr){
+  let tot=0;
+  for(let i=0;i<arr.length;i++)tot+=evWeight(arr[i]);
+  let r=Math.random()*tot;
+  for(let i=0;i<arr.length;i++){r-=evWeight(arr[i]);if(r<=0)return arr[i];}
+  return arr[arr.length-1];
+}
 function econ(dt){
   const racks=racksAll();
   let coolingF=0,penthouse=0,prF=0,legalF=0,boardF=0;
@@ -1317,7 +1472,7 @@ function econ(dt){
     if(!activeEvent&&Math.random()<0.65){
       let pool=['gpu','viral','surge','allhands','winter','grant','leak','raid'];
       if(raid||!rivals.length||!raidTarget()||totalFloors()<3)pool=pool.filter(function(x){return x!=='raid';});
-      const k=pick(pool);
+      const k=pickW(pool);
       if(k==='gpu'){activeEvent={k:k,t:20};toast(T('evGpuT'));slackMsg('SYS',T('evGpuS'));}
       else if(k==='viral'){activeEvent={k:k,t:18};toast(T('evViralT'));slackMsg('SYS',T('evViralS'));}
       else if(k==='surge'){
@@ -1483,10 +1638,10 @@ function applyLang(){
   if(!resetArmed)document.getElementById('bReset').textContent=T('bReset');
   if(!presArmed)document.getElementById('bPrestige').textContent=T('prestigeBtn');
   document.getElementById('tickerText').textContent=started?'':T('booting');
-  document.title=lang==='pt'?'Frontier Lab Tycoon: Computa\u00E7\u00E3o Infinita':'Frontier Lab Tycoon: Infinite Compute';
-  document.documentElement.lang=lang==='pt'?'pt-BR':'en';
+  document.title=lang==='pt'?'Frontier Lab Tycoon: Computa\u00E7\u00E3o Infinita':lang==='es'?'Frontier Lab Tycoon: C\u00F3mputo Infinito':'Frontier Lab Tycoon: Infinite Compute';
+  document.documentElement.lang=lang==='pt'?'pt-BR':lang==='es'?'es':'en';
   // flag active states
-  const flags=[['gBR','sBR','pt'],['gUS','sUS','en']];
+  const flags=[['gBR','sBR','pt'],['gUS','sUS','en'],['gES','sES','es']];
   for(let i=0;i<flags.length;i++){
     const on=lang===flags[i][2];
     document.getElementById(flags[i][0]).classList.toggle('active',on);
@@ -2152,6 +2307,8 @@ document.getElementById('bAchv').onclick=function(){
   this.classList.toggle('active',on);
   hudCd=0;
 };
+document.getElementById('bExport').onclick=exportSave;
+document.getElementById('bImport').onclick=importSave;
 document.getElementById('raidPay').onclick=function(){resolveRaid(true);};
 document.getElementById('raidWalk').onclick=function(){resolveRaid(false);};
 let resetArmed=0,resetTimer=null;
@@ -2223,15 +2380,40 @@ function syncButtons(){
   document.getElementById('bRivals').textContent=T('bRivals');
   document.getElementById('bResearch').textContent=T('bResearch');
   document.getElementById('bAchv').textContent=T('bAchv');
+  document.getElementById('bExport').textContent=T('bExport');
+  document.getElementById('bImport').textContent=T('bImport');
   const br=document.getElementById('bReset');
   if(!resetArmed)br.textContent=T('bReset');
   document.getElementById('gBR').classList.toggle('active',lang==='pt');
   document.getElementById('gUS').classList.toggle('active',lang==='en');
+  document.getElementById('gES').classList.toggle('active',lang==='es');
   document.getElementById('sBR').classList.toggle('active',lang==='pt');
   document.getElementById('sUS').classList.toggle('active',lang==='en');
+  document.getElementById('sES').classList.toggle('active',lang==='es');
 }
 
 // ---------- save / load ----------
+function exportSave(){
+  const raw=storeOK()?localStorage.getItem(SAVE_KEY):null;
+  if(!raw){toast(T('expNone'));return;}
+  let code;
+  try{code=btoa(unescape(encodeURIComponent(raw)));}catch(e){toast(T('saveBad'));return;}
+  if(window.prompt)window.prompt(T('expTitle'),code);
+}
+function importSave(){
+  let code=null;
+  if(window.prompt)code=window.prompt(T('impTitle'));
+  if(!code)return;
+  try{
+    const json=decodeURIComponent(escape(atob(code.trim().replace(/\s+/g,''))));
+    const d=JSON.parse(json);
+    if(applySave(d)){
+      if(storeOK())localStorage.setItem(SAVE_KEY,JSON.stringify(d));
+      return;
+    }
+  }catch(e){}
+  toast(T('impBad'));
+}
 const SAVE_KEY='flt_save_v4';
 function storeOK(){
   try{localStorage.setItem('__flt_t','1');localStorage.removeItem('__flt_t');return true;}
@@ -2277,7 +2459,7 @@ function applySave(data){
   alignment=typeof data.alignment==='number'?data.alignment:70;
   breakthroughs=data.breakthroughs||0;tokens=data.tokens||0;
   autoBuild=!!data.autoBuild;muted=!!data.muted;speed=data.speed||1;
-  if(data.lang==='pt'||data.lang==='en')lang=data.lang;
+  if(data.lang==='pt'||data.lang==='en'||data.lang==='es')lang=data.lang;
   agents=[];particles=[];slack=[];selected=null;hideInfo();
   initRivals();spies=[];raid=null;
   incidentCd=20;hrCd=0;vcCd=0;capWarned=false;
@@ -2432,8 +2614,10 @@ function resetGame(){
 // language flags
 document.getElementById('sBR').onclick=function(){setLang('pt');};
 document.getElementById('sUS').onclick=function(){setLang('en');};
+document.getElementById('sES').onclick=function(){setLang('es');};
 document.getElementById('gBR').onclick=function(){setLang('pt');};
 document.getElementById('gUS').onclick=function(){setLang('en');};
+document.getElementById('gES').onclick=function(){setLang('es');};
 
 // attract mode behind the start overlay
 initWorld();
@@ -2442,7 +2626,7 @@ spawnAgent('infra',0,0,null);
 cam.x=buildings[0].x0+buildings[0].w/2;cam.y=-60;
 
 // restore language preference, then paint all static UI text
-try{const sl=localStorage.getItem('flt_lang');if(sl==='pt'||sl==='en')lang=sl;}catch(e){}
+try{const sl=localStorage.getItem('flt_lang');if(sl==='pt'||sl==='en'||sl==='es')lang=sl;}catch(e){}
 syncButtons();
 applyLang();
 refreshTicker();

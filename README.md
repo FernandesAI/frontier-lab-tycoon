@@ -25,7 +25,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 | **Agent roles** | Researcher (tokens & breakthroughs), Infra/GPU (rack cooling), AI HR (hires & fires), Safety/Alignment (rack taping) |
 | **Floor types (9 buildable)** | Open Office, Server Farm, Prompt Engineering Pit (1.8x tokens), Deep Research Lab (2.6x tokens), Espresso Bar (efficiency buff), Cooling Tower, PR/Hype Dept, **Legal/Compliance** (cuts incident damage 40% per floor, +alignment), **Investor Boardroom** (VC injections pay +40%, 25% faster cooldown), Executive Penthouse |
 | **Buildings (4 tiers)** | HQ Tower → Data Center (2.4x compute) → Quantum Lab (4.5x) → Mega-Campus (8x) |
-| **World events (8)** | GPU shortage, viral demo, power surge, all-hands, **funding winter** (income halved), **government AI grant** (+$250K, +12 PF), **talent raid** (10s counter-offer choice on your best researcher), **weights leak** (token revenue -30%, blocked by 2+ Legal floors) |
+| **World events (8, weighted)** | GPU shortage, viral demo, power surge, all-hands, **funding winter** (income halved), **government AI grant** (+$250K, +12 PF), **talent raid** (10s counter-offer choice on your best researcher), **weights leak** (token revenue -30%, blocked by 2+ Legal floors). Event odds are **weighted by the day/night cycle and your company era**: viral demos spike at night, all-hands by day; mature labs (post-spin-off) face more GPU shortages and funding winters, while AI grants favor young labs |
 | **Rival labs & espionage** | 4 parody rivals (ClosedAI, Anthro-Panic, Goggle DeepMindless, Meta-Llama-Drama) grow compute & valuation in the background; toggleable **Rivals / Market Share** leaderboard; rival **spies** in trench coats sneak onto server floors—HR/Safety escorts award a $100K bounty, successful spies siphon compute |
 | **Milestones (8)** | Seed Round → Series A–D → Mega-Campus Era → IPO Day → The Singularity |
 | **Prestige** | Spin Off at 35 floors: reset the tower, keep a permanent +25% hype multiplier per spin-off |
@@ -34,9 +34,9 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 | **Alignment incidents** | Below 15% alignment, incidents burn 10% of funding per hit—mitigated by Legal/Compliance floors |
 | **HUD** | Live funding, **income/s readout**, compute, alignment bar, headcount, floors, breakthroughs, tokens, hype |
 | **Agent inspection** | Click any agent: status, efficiency %, hallucination count, espresso buff, personal drone |
-| **Localization** | Full **EN / PT-BR** toggle (start screen + HUD flags) |
+| **Localization** | Full **EN / PT-BR / ES** toggle (start screen + HUD flags), including agent chatter and achievement names |
 | **Audio** | Procedural WebAudio SFX (build, cash, milestone, blip), mute toggle |
-| **Saving** | Autosaves to `localStorage` every 20s; Continue button on the title screen |
+| **Saving** | Autosaves to `localStorage` every 20s; Continue button on the title screen; **⬆ Export / ⬇ Import base64 save codes** to back up or share runs with friends |
 | **Offline progress** | Agents keep grinding while the tab is closed: on load you earn **40% of your live income & token rates** for the time away, capped at **8 hours**. Catch-up toast + Slack report show exactly what your lab produced while you were gone (short absences <1 min earn nothing) |
 | **Agent cap** | 140 agents |
 
@@ -45,7 +45,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 - **Scroll / pinch:** Zoom in / out
 - **Click agent:** Inspect
 - **Space:** Pause · **B:** Build menu
-- **HUD:** Simulation speed (`1x`–`10x`), auto-build toggle, VC funding injection, HR agent spawn, rivals widget, research panel, achievements panel, sound, language, reset, spin-off
+- **HUD:** Simulation speed (`1x`–`10x`), auto-build toggle, VC funding injection, HR agent spawn, rivals widget, research panel, achievements panel, save export/import, sound, language, reset, spin-off
 
 ### Stack
 `HTML5 Canvas` · `Vanilla JS` · `State-Machine AI` · `Vibes`
@@ -61,16 +61,41 @@ open index.html
 
 ---
 
-### Roadmap (brainstorm)
-Ideas under consideration, roughly in priority order:
+### Development Roadmap
 
-- ~~Rival labs~~ ✅ **Shipped** — 4 parody rivals, market-share leaderboard, talent raids, weights leaks, trench-coat spies
-- ~~Research/upgrade tree~~ ✅ **Shipped** — spend breakthroughs on 5 permanent multipliers (persist through spin-offs)
-- ~~Achievements panel~~ ✅ **Shipped** — 10 achievements tracking absurd lifetime stats (agents fired, hires, paperclips ordered, papers published, tokens, spies caught, incidents survived, peak valuation)
-- ~~Offline progress~~ ✅ **Shipped** — agents grind at 40% efficiency while the tab is closed (8h cap), with a catch-up toast + Slack report on return
-- **Save export/import** — copy-paste save codes for sharing runs
-- **More languages** — the i18n layer is ready for a third locale
-- **Event weighting** — bias world events by day/night cycle and company era
+A phased plan modeled on the proven retention loops of top tycoon/sim titles — **Planet Coaster 2** & **Theme Park Tycoon 2** (creative building), **Two Point Museum** & **Jurassic World Evolution 3** (expeditions & crisis management), **Big Ambitions** & **Game Dev Tycoon** (rags-to-empire progression), **Factorio** & **Retail Tycoon 2** (supply-chain logistics), **Planet Zoo** & **RollerCoaster Tycoon Classic** (agent needs & review feedback), **Idle Miner Tycoon** (prestige & offline hooks), and Roblox tycoons (social & replayability hooks).
+
+#### Phase 1 — Core Loop Prototype ✅ **COMPLETE (current build)**
+| | |
+|---|---|
+| **Core Mechanics** | Autonomous agent sandbox (4 roles with state-machine AI), buildable floors & 4 building tiers, funding/compute/token economy, milestones, prestige spin-offs, world events, offline progress, save export/import |
+| **Content Deliverables** | 9 floor types, 4 parody rival labs with espionage, 8 weighted world events, 5-track research tree, 10 achievements, EN/PT-BR/ES localization |
+| **UI/UX Priorities** | Single-canvas HUD with toggleable panels (Rivals / Research / Achievements), one-click actions, live Slack ticker, agent inspection |
+| **Retention Goals** | Autosave + offline earnings = zero-friction return hook; lifetime achievements survive prestige for long-horizon goals |
+
+#### Phase 2 — Depth & Systems (Early Access)
+| | |
+|---|---|
+| **Core Mechanics** | **Agent Needs 2.0** (Planet Zoo/RCT Classic): per-archetype visible needs (coffee, rest, alignment therapy) with mood bubbles & productivity loss. **Supply Chain Lite** (Factorio/Retail Tycoon 2): GPU shipments & espresso beans as physical resource flows — dock → storage → racks, where bottlenecks become mid-game optimization puzzles. **Investor & Press Tours**: visitor archetypes (VC, journalist, regulator, superfan) rate your campus on layout, cleanliness (tape!), and espresso coverage |
+| **Content Deliverables** | 6+ new floor types (Shipping Dock, Warehouse, Server Hotel, Agent Daycare…), 4 visitor archetypes, throughput overlay data |
+| **UI/UX Priorities** | Floor-level logistics overlay, agent needs panel, post-tour review popups, pricing/quality feedback loops |
+| **Retention Goals** | Second optimization layer for veterans; tour scheduling gives a reason to check in daily |
+
+#### Phase 3 — Polish & Endgame (1.0 Launch)
+| | |
+|---|---|
+| **Core Mechanics** | **Expeditions** (Two Point Museum/JWE3): send researcher squads on high-risk, high-reward missions (checkpoint recovery, data heists) with timed outcomes. **Crisis Chains**: multi-stage emergent crises (PR blowups, grid blackouts, rogue-model containment) that cascade across systems. **Era Progression** (Big Ambitions/Game Dev Tycoon): garage → startup → public corp → megacorp, each era with its own event deck & visuals |
+| **Content Deliverables** | Expedition map (6–8 regions), 3 crisis chains, era-specific decoration sets, endgame "Infinite Compute" mega-goal |
+| **UI/UX Priorities** | Financial dashboard overhaul (graphs, synergy bonuses), crisis alert center, era transition cinematics-lite |
+| **Retention Goals** | Completion meta (achievement tier II) and a 1.0 rebuild-from-knowledge run — the Factorio "now I know what to do" effect |
+
+#### Phase 4 — Live-Ops & Community (Post-Launch)
+| | |
+|---|---|
+| **Core Mechanics** | **Blueprint Sharing**: export/import floor & campus layouts as codes (extends the save-code system). **Async Social** (Roblox tycoons): visit friends' lab snapshots, weekly valuation leaderboards. **Seasonal Decks**: themed events (holiday GPU shortage) and rotating rival rosters |
+| **Content Deliverables** | Quarterly content packs (building themes, rival packs), challenge seeds, workshop integration if greenlit to Steam |
+| **UI/UX Priorities** | In-game news feed, challenge browser, blueprint gallery with one-tap import |
+| **Retention Goals** | Appointment mechanics (weekly challenges) + creator loop (blueprints) for long-tail UGC and word-of-mouth growth |
 
 ---
 

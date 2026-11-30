@@ -193,6 +193,11 @@ en:{
   evSurgeS:'The grid hiccuped. Infra was not notified.',
   evAllT:'\uD83E\uDDFE ALL-HANDS! Everyone is briefly efficient.',
   evAllS:'The CEO said "synergy" 47 times.',
+  evWinterT:'\uD83E\uDD76 FUNDING WINTER! Income halved.',
+  evWinterS:'Series F is now "vibes-based". Bring your own thermal mug.',
+  evGrantT:'\uD83C\uDFDB AI GRANT AWARDED! +$250K and +12 PF.',
+  evGrantS:'A government agency read our paperclip paper. Money wire incoming.',
+  rate:'Income',
   incidentToast:'\uD83D\uDEA8 ALIGNMENT INCIDENT! -$',
   saveLoaded:'Save loaded. The agents pretend to remember you.',
   saveToast:'Save loaded. Back to the grind.',
@@ -256,6 +261,11 @@ pt:{
   evSurgeS:'A rede el\u00E9trica falhou. A infra n\u00E3o foi avisada.',
   evAllT:'\uD83E\uDDFE REUNI\u00C3O GERAL! Todo mundo brevemente eficiente.',
   evAllS:'O CEO disse "sinergia" 47 vezes.',
+  evWinterT:'\uD83E\uDD76 INVERNO DE FINANCIAMENTO! Renda pela metade.',
+  evWinterS:'A Series F agora \u00E9 "baseada em vibes". Cada um com sua caneca t\u00E9rmica.',
+  evGrantT:'\uD83C\uDFDB VERBA DE IA CONCEDIDA! +$250K e +12 PF.',
+  evGrantS:'Uma ag\u00EAncia do governo leu nosso artigo sobre clipes. Transfer\u00EAncia a caminho.',
+  rate:'Renda',
   incidentToast:'\uD83D\uDEA8 INCIDENTE DE ALINHAMENTO! -$',
   saveLoaded:'Save carregado. Os agentes fingem lembrar de voc\u00EA.',
   saveToast:'Save carregado. De volta ao trampo.',
@@ -295,9 +305,11 @@ const FT={
   espresso: {name:'Espresso Bar',namept:'Caf\u00E9 Expresso',wall:'#322630',desks:0,racks:0,costM:1.1, desc:'agents get an efficiency buff',descpt:'agentes ganham buff de efici\u00EAncia'},
   cooling:  {name:'Cooling Tower',namept:'Torre de Resfriamento',wall:'#1e2a33',desks:0,racks:0,costM:1.3, desc:'cools all server racks',descpt:'resfria todos os racks'},
   pr:       {name:'PR / Hype Dept',namept:'Dept. de PR / Hype',wall:'#2c2333',desks:2,racks:0,costM:1.5, hype:1,  desc:'+hype income & alignment',descpt:'+renda de hype e alinhamento'},
+  legal:    {name:'Legal / Compliance',namept:'Jur\u00EDdico / Compliance',wall:'#232a2a',desks:2,racks:0,costM:1.55, desc:'shrinks incident damage, +alignment',descpt:'reduz danos de incidentes, +alinhamento'},
+  boardroom:{name:'Investor Boardroom',namept:'Sala de Investidores',wall:'#2e2a22',desks:2,racks:0,costM:1.9, desc:'VC injections pay +40%, faster cooldown',descpt:'inje\u00E7\u00F5es de VC pagam +40%, recarga mais r\u00E1pida'},
   penthouse:{name:'Executive Penthouse',namept:'Cobertura Executiva',wall:'#34302a',desks:1,racks:0,costM:2.2, desc:'+alignment, pure vibes',descpt:'+alinhamento, puro vibes'}
 };
-const BUILD_KEYS=['office','server','pit','lab','espresso','cooling','pr','penthouse'];
+const BUILD_KEYS=['office','server','pit','lab','espresso','cooling','pr','legal','boardroom','penthouse'];
 function ftN(d){return lang==='pt'?d.namept:d.name;}
 function ftD(d){return lang==='pt'?d.descpt:d.desc;}
 
@@ -378,7 +390,7 @@ let funding=25e3, compute=5, alignment=70, breakthroughs=0, tokens=0;
 let buildings=[], agents=[], particles=[], selected=null;
 const bridgeFloor=2;
 let hrCd=0, vcCd=0, incidentCd=20, globT=0, hudCd=0, saveCd=20, capWarned=false;
-let prestige=0, activeEvent=null, eventCd=30, nightF=0;
+let prestige=0, activeEvent=null, eventCd=30, nightF=0, lastIncome=0;
 let cam={x:120,y:-70,z:1.6};
 let slack=[], nextSlackSwap=0;
 let racksCache=null;
@@ -924,12 +936,14 @@ function chatter(dt){
 // ---------- economy ----------
 function econ(dt){
   const racks=racksAll();
-  let coolingF=0,penthouse=0,prF=0;
+  let coolingF=0,penthouse=0,prF=0,legalF=0,boardF=0;
   for(let i=0;i<buildings.length;i++){const b=buildings[i];if(!b.unlocked)continue;
     for(let j=0;j<b.floors.length;j++){
       if(b.floors[j].type==='cooling')coolingF++;
       else if(b.floors[j].type==='penthouse')penthouse++;
       else if(b.floors[j].type==='pr')prF++;
+      else if(b.floors[j].type==='legal')legalF++;
+      else if(b.floors[j].type==='boardroom')boardF++;
     }}
   const researchers=countRole('researcher');
   let compOut=0,hot=0;
@@ -965,10 +979,12 @@ function econ(dt){
     }
   }
   if(activeEvent&&activeEvent.k==='viral')income*=2;
+  if(activeEvent&&activeEvent.k==='winter')income*=0.5;
+  lastIncome=income;
   funding+=income*dt;
   // alignment
   const safety=countRole('safety');
-  const targetA=clamp(52+safety*6-racks.length*0.55-hot*9+penthouse*3+prF*5+(coolingF>0?5:0),2,100);
+  const targetA=clamp(52+safety*6-racks.length*0.55-hot*9+penthouse*3+prF*5+legalF*2+(coolingF>0?5:0),2,100);
   alignment+=(targetA-alignment)*0.05*dt;
   alignment-=hot*0.15*dt;
   alignment=clamp(alignment,0,100);
@@ -976,7 +992,7 @@ function econ(dt){
   incidentCd-=dt;
   if(alignment<15&&incidentCd<=0){
     incidentCd=25;
-    const loss=funding*0.1;funding-=loss;
+    const loss=funding*0.1*Math.pow(0.6,Math.min(legalF,4));funding-=loss;
     toast(T('incidentToast')+fmt(loss));
     slackMsg('alignment-incidents',pick(TA('incidents')));
     for(let i=0;i<agents.length;i++)if(Math.random()<0.3)bubble(agents[i],pick(TA('bunker')));
@@ -987,7 +1003,7 @@ function econ(dt){
   if(eventCd<=0){
     eventCd=35+rnd(0,35);
     if(!activeEvent&&Math.random()<0.65){
-      const k=pick(['gpu','viral','surge','allhands']);
+      const k=pick(['gpu','viral','surge','allhands','winter','grant']);
       if(k==='gpu'){activeEvent={k:k,t:20};toast(T('evGpuT'));slackMsg('SYS',T('evGpuS'));}
       else if(k==='viral'){activeEvent={k:k,t:18};toast(T('evViralT'));slackMsg('SYS',T('evViralS'));}
       else if(k==='surge'){
@@ -995,7 +1011,9 @@ function econ(dt){
         for(let i=0;i<rs.length;i++)rs[i].r.heat=Math.min(120,rs[i].r.heat+30);
         toast(T('evSurgeT'));slackMsg('SYS',T('evSurgeS'));
       }
-      else{activeEvent={k:'allhands',t:15};toast(T('evAllT'));slackMsg('SYS',T('evAllS'));}
+      else if(k==='allhands'){activeEvent={k:k,t:15};toast(T('evAllT'));slackMsg('SYS',T('evAllS'));}
+      else if(k==='winter'){activeEvent={k:k,t:20};toast(T('evWinterT'));slackMsg('SYS',T('evWinterS'));}
+      else{funding+=250000;compute+=12;toast(T('evGrantT'));slackMsg('SYS',T('evGrantS'));sfx('cash');}
     }
   }
   if(activeEvent){activeEvent.t-=dt;if(activeEvent.t<=0)activeEvent=null;}
@@ -1034,6 +1052,8 @@ function tryAutoBuild(){
   else if(!have('cooling')&&hotRack)type='cooling';
   else if(!have('pr')&&totalFloors()>8&&Math.random()<0.2)type='pr';
   else if(!have('lab')&&totalFloors()>10&&Math.random()<0.25)type='lab';
+  else if(!have('legal')&&alignment<30&&Math.random()<0.3)type='legal';
+  else if(!have('boardroom')&&totalFloors()>15&&Math.random()<0.15)type='boardroom';
   else type=pick(['office','server','pit','lab','office','server']);
   if(!have('penthouse')&&totalFloors()>0&&totalFloors()%12===0)type='penthouse';
   buildFloor(type,true);
@@ -1460,7 +1480,8 @@ function updateHUD(){
   const ac2=alignment;
   const col=ac2>60?'#8df08d':ac2>30?'#ffd23e':'#ff5e5e';
   document.getElementById('resPanel').innerHTML=
-    '\uD83D\uDCB0 '+T('funding')+': <b>$'+fmt(funding)+'</b><br/>'+
+    '\uD83D\uDCB0 '+T('funding')+': <b>$'+fmt(funding)+'</b>'+
+    (started?' &nbsp; \uD83D\uDCB8 '+T('rate')+': <b>$'+fmt(lastIncome)+'/s</b>':'')+'<br/>'+
     '\u26A1 '+T('compute')+': <b>'+fmt(compute)+' PF</b><br/>'+
     '\uD83E\uDD1D '+T('alignment')+': <b style="color:'+col+'">'+ac2.toFixed(0)+'%</b>'+
     '<div class="abar"><div style="width:'+ac2+'%;background:'+col+'"></div></div>'+
@@ -1628,7 +1649,10 @@ for(let i=0;i<spdBtns.length;i++){
 }
 document.getElementById('bVC').onclick=function(){
   if(vcCd>0||!started)return;
-  funding+=300000;vcCd=12;alignment=Math.max(0,alignment-3);
+  let boardF=0;
+  for(let i=0;i<buildings.length;i++){const b=buildings[i];if(!b.unlocked)continue;
+    for(let j=0;j<b.floors.length;j++)if(b.floors[j].type==='boardroom')boardF++;}
+  funding+=300000*(1+0.4*boardF);vcCd=12/(1+0.25*boardF);alignment=Math.max(0,alignment-3);
   toast(T('toastVC'));
   slackMsg('SYS',pick(TA('vcMsgs')));
   for(let i=0;i<agents.length;i++)if(agents[i].role==='researcher'){bubble(agents[i],pick(TA('vcBubbles')));break;}

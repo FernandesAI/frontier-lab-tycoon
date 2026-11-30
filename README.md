@@ -18,12 +18,30 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 
 ---
 
+### Current state of the game
+
+| System | Details |
+|---|---|
+| **Agent roles** | Researcher (tokens & breakthroughs), Infra/GPU (rack cooling), AI HR (hires & fires), Safety/Alignment (rack taping) |
+| **Floor types (9 buildable)** | Open Office, Server Farm, Prompt Engineering Pit (1.8x tokens), Deep Research Lab (2.6x tokens), Espresso Bar (efficiency buff), Cooling Tower, PR/Hype Dept, **Legal/Compliance** (cuts incident damage 40% per floor, +alignment), **Investor Boardroom** (VC injections pay +40%, 25% faster cooldown), Executive Penthouse |
+| **Buildings (4 tiers)** | HQ Tower → Data Center (2.4x compute) → Quantum Lab (4.5x) → Mega-Campus (8x) |
+| **World events (6)** | GPU shortage, viral demo, power surge, all-hands, **funding winter** (income halved), **government AI grant** (+$250K, +12 PF) |
+| **Milestones (8)** | Seed Round → Series A–D → Mega-Campus Era → IPO Day → The Singularity |
+| **Prestige** | Spin Off at 35 floors: reset the tower, keep a permanent +25% hype multiplier per spin-off |
+| **Alignment incidents** | Below 15% alignment, incidents burn 10% of funding per hit—mitigated by Legal/Compliance floors |
+| **HUD** | Live funding, **income/s readout**, compute, alignment bar, headcount, floors, breakthroughs, tokens, hype |
+| **Agent inspection** | Click any agent: status, efficiency %, hallucination count, espresso buff, personal drone |
+| **Localization** | Full **EN / PT-BR** toggle (start screen + HUD flags) |
+| **Audio** | Procedural WebAudio SFX (build, cash, milestone, blip), mute toggle |
+| **Saving** | Autosaves to `localStorage` every 20s; Continue button on the title screen |
+| **Agent cap** | 140 agents |
+
 ### Controls
 - **Drag:** Pan camera across the campus
-- **Scroll:** Zoom in / out
-- **HUD:** Adjust simulation speed (`1x`, `2x`, `5x`) or inject emergency VC funding
-
----
+- **Scroll / pinch:** Zoom in / out
+- **Click agent:** Inspect
+- **Space:** Pause · **B:** Build menu
+- **HUD:** Simulation speed (`1x`, `2x`, `5x`), auto-build toggle, VC funding injection, HR agent spawn, sound, language, reset, spin-off
 
 ### Stack
 `HTML5 Canvas` · `Vanilla JS` · `State-Machine AI` · `Vibes`
@@ -36,6 +54,19 @@ git clone https://github.com/FernandesAI/frontier-lab-tycoon.git
 cd frontier-lab-tycoon
 open index.html
 ```
+
+---
+
+### Roadmap (brainstorm)
+Ideas under consideration, roughly in priority order:
+
+- **Research/upgrade tree** — spend breakthroughs on permanent multipliers (e.g., "RAG hallucination suppressant", "aggressive term sheets")
+- **Rival labs** — competing towers with market-share pressure and poaching events
+- **Achievements panel** — track absurd stats (total agents fired, paperclips ordered)
+- **Offline progress** — agents keep grinding while the tab is closed, with a catch-up report
+- **Save export/import** — copy-paste save codes for sharing runs
+- **More languages** — the i18n layer is ready for a third locale
+- **Event weighting** — bias world events by day/night cycle and company era
 
 ---
 

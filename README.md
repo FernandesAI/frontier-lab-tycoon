@@ -25,7 +25,8 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 | **Agent roles** | Researcher (tokens & breakthroughs), Infra/GPU (rack cooling), AI HR (hires & fires), Safety/Alignment (rack taping) |
 | **Floor types (9 buildable)** | Open Office, Server Farm, Prompt Engineering Pit (1.8x tokens), Deep Research Lab (2.6x tokens), Espresso Bar (efficiency buff), Cooling Tower, PR/Hype Dept, **Legal/Compliance** (cuts incident damage 40% per floor, +alignment), **Investor Boardroom** (VC injections pay +40%, 25% faster cooldown), Executive Penthouse |
 | **Buildings (4 tiers)** | HQ Tower → Data Center (2.4x compute) → Quantum Lab (4.5x) → Mega-Campus (8x) |
-| **World events (6)** | GPU shortage, viral demo, power surge, all-hands, **funding winter** (income halved), **government AI grant** (+$250K, +12 PF) |
+| **World events (8)** | GPU shortage, viral demo, power surge, all-hands, **funding winter** (income halved), **government AI grant** (+$250K, +12 PF), **talent raid** (10s counter-offer choice on your best researcher), **weights leak** (token revenue -30%, blocked by 2+ Legal floors) |
+| **Rival labs & espionage** | 4 parody rivals (ClosedAI, Anthro-Panic, Goggle DeepMindless, Meta-Llama-Drama) grow compute & valuation in the background; toggleable **Rivals / Market Share** leaderboard; rival **spies** in trench coats sneak onto server floors—HR/Safety escorts award a $100K bounty, successful spies siphon compute |
 | **Milestones (8)** | Seed Round → Series A–D → Mega-Campus Era → IPO Day → The Singularity |
 | **Prestige** | Spin Off at 35 floors: reset the tower, keep a permanent +25% hype multiplier per spin-off |
 | **Alignment incidents** | Below 15% alignment, incidents burn 10% of funding per hit—mitigated by Legal/Compliance floors |
@@ -41,7 +42,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 - **Scroll / pinch:** Zoom in / out
 - **Click agent:** Inspect
 - **Space:** Pause · **B:** Build menu
-- **HUD:** Simulation speed (`1x`, `2x`, `5x`), auto-build toggle, VC funding injection, HR agent spawn, sound, language, reset, spin-off
+- **HUD:** Simulation speed (`1x`–`10x`), auto-build toggle, VC funding injection, HR agent spawn, rivals widget, sound, language, reset, spin-off
 
 ### Stack
 `HTML5 Canvas` · `Vanilla JS` · `State-Machine AI` · `Vibes`
@@ -60,8 +61,8 @@ open index.html
 ### Roadmap (brainstorm)
 Ideas under consideration, roughly in priority order:
 
+- ~~Rival labs~~ ✅ **Shipped** — 4 parody rivals, market-share leaderboard, talent raids, weights leaks, trench-coat spies
 - **Research/upgrade tree** — spend breakthroughs on permanent multipliers (e.g., "RAG hallucination suppressant", "aggressive term sheets")
-- **Rival labs** — competing towers with market-share pressure and poaching events
 - **Achievements panel** — track absurd stats (total agents fired, paperclips ordered)
 - **Offline progress** — agents keep grinding while the tab is closed, with a catch-up report
 - **Save export/import** — copy-paste save codes for sharing runs

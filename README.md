@@ -23,7 +23,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 | System | Details |
 |---|---|
 | **Agent roles** | Researcher (tokens & breakthroughs), Infra/GPU (rack cooling), AI HR (hires & fires), Safety/Alignment (rack taping) |
-| **Floor types (9 buildable)** | Open Office, Server Farm, Prompt Engineering Pit (1.8x tokens), Deep Research Lab (2.6x tokens), Espresso Bar (efficiency buff), Cooling Tower, PR/Hype Dept, **Legal/Compliance** (cuts incident damage 40% per floor, +alignment), **Investor Boardroom** (VC injections pay +40%, 25% faster cooldown), Executive Penthouse |
+| **Floor types (11 buildable)** | Open Office, Server Farm, Prompt Engineering Pit (1.8x tokens), Deep Research Lab (2.6x tokens), Espresso Bar (efficiency buff), Cooling Tower, PR/Hype Dept, **Legal/Compliance** (cuts incident damage 40% per floor, +alignment), **Investor Boardroom** (VC injections pay +40%, 25% faster cooldown), **Shipping Dock** (auto-orders GPU shipments), **GPU Warehouse** (+300 stock capacity), Executive Penthouse |
 | **Buildings (4 tiers)** | HQ Tower → Data Center (2.4x compute) → Quantum Lab (4.5x) → Mega-Campus (8x) |
 | **World events (8, weighted)** | GPU shortage, viral demo, power surge, all-hands, **funding winter** (income halved), **government AI grant** (+$250K, +12 PF), **talent raid** (10s counter-offer choice on your best researcher), **weights leak** (token revenue -30%, blocked by 2+ Legal floors). Event odds are **weighted by the day/night cycle and your company era**: viral demos spike at night, all-hands by day; mature labs (post-spin-off) face more GPU shortages and funding winters, while AI grants favor young labs |
 | **Rival labs & espionage** | 4 parody rivals (ClosedAI, Anthro-Panic, Goggle DeepMindless, Meta-Llama-Drama) grow compute & valuation in the background; toggleable **Rivals / Market Share** leaderboard; rival **spies** in trench coats sneak onto server floors—HR/Safety escorts award a $100K bounty, successful spies siphon compute |
@@ -31,9 +31,12 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 | **Prestige** | Spin Off at 35 floors: reset the tower, keep a permanent +25% hype multiplier per spin-off |
 | **Research tree** | Spend 💡 breakthroughs on 5 permanent upgrades (max Lv 5 each, cost ladder 4→20): **RAG Hallucination Suppressant** (−40% hallucination chance/lvl), **Aggressive Term Sheets** (+25% VC injection/lvl), **Espresso Overclocking** (+25% buff duration/lvl), **Compute Scheduler** (+15% compute output/lvl), **PR Ambassador Network** (+4 alignment/lvl). Upgrades persist through spin-offs |
 | **Achievements (10)** | Lifetime absurd-stat tracker: 🏆 panel with unlock toasts, confetti & milestone SFX — **First Blood HR** (fire an agent), **Efficiency Enthusiast** (25 fires), **Revolving Door** (100 hires), **Paperclip Maximizer** (500 paperclips ordered in one incident), **AGI (Citation Needed)** (50 papers), **Token Printer Go Brrr** (1M tokens), **Serial Spinner** (spin-off), **Counter-Intel Unit** (3 spies caught), **Incident Survivor** (5 alignment incidents), **Unicorn Ranch** ($10M valuation). Lifetime stats survive spin-offs |
+| **Agent morale (Needs 2.0)** | Every agent has a hidden-then-visible **morale meter**: it decays while grinding, recovers on breaks, and gets a big boost from espresso sips. Below 30% agents emit 😤 mood bubbles and their token output drops up to 25%; happy agents run at full speed |
+| **GPU supply chain** | Racks & researchers drain a shared **GPU stock** (visible in the HUD, turns red when low). Run dry and compute output collapses to 25%. The **Shipping Dock** auto-orders replenishments (~$60K+ per shipment, cost scales with prestige); each **GPU Warehouse** adds +300 storage capacity and bigger shipments — a mid-game bottleneck puzzle |
+| **Campus tours** | Every few minutes a visitor arrives to rate your lab: **VC** (funding payout scaled by score), **journalist** (press coverage → funding or alignment hit), **regulator** (alignment swings ±6), **superfan** (whole-lab morale swings). Score is rated 1–5 stars on alignment, taped racks, hot-rack count, and espresso coverage |
 | **Alignment incidents** | Below 15% alignment, incidents burn 10% of funding per hit—mitigated by Legal/Compliance floors |
-| **HUD** | Live funding, **income/s readout**, compute, alignment bar, headcount, floors, breakthroughs, tokens, hype |
-| **Agent inspection** | Click any agent: status, efficiency %, hallucination count, espresso buff, personal drone |
+| **HUD** | Live funding, **income/s readout**, compute, **GPU stock / capacity**, alignment bar, headcount, floors, breakthroughs, tokens, hype |
+| **Agent inspection** | Click any agent: status, efficiency %, **morale %**, hallucination count, espresso buff, personal drone |
 | **Localization** | Full **EN / PT-BR / ES** toggle (start screen + HUD flags), including agent chatter and achievement names |
 | **Audio** | Procedural WebAudio SFX (build, cash, milestone, blip), mute toggle |
 | **Saving** | Autosaves to `localStorage` every 20s; Continue button on the title screen; **⬆ Export / ⬇ Import base64 save codes** to back up or share runs with friends |
@@ -73,13 +76,13 @@ A phased plan modeled on the proven retention loops of top tycoon/sim titles —
 | **UI/UX Priorities** | Single-canvas HUD with toggleable panels (Rivals / Research / Achievements), one-click actions, live Slack ticker, agent inspection |
 | **Retention Goals** | Autosave + offline earnings = zero-friction return hook; lifetime achievements survive prestige for long-horizon goals |
 
-#### Phase 2 — Depth & Systems (Early Access)
+#### Phase 2 — Depth & Systems (Early Access) 🔨 **IN PROGRESS — first slice shipped in current build**
 | | |
 |---|---|
-| **Core Mechanics** | **Agent Needs 2.0** (Planet Zoo/RCT Classic): per-archetype visible needs (coffee, rest, alignment therapy) with mood bubbles & productivity loss. **Supply Chain Lite** (Factorio/Retail Tycoon 2): GPU shipments & espresso beans as physical resource flows — dock → storage → racks, where bottlenecks become mid-game optimization puzzles. **Investor & Press Tours**: visitor archetypes (VC, journalist, regulator, superfan) rate your campus on layout, cleanliness (tape!), and espresso coverage |
-| **Content Deliverables** | 6+ new floor types (Shipping Dock, Warehouse, Server Hotel, Agent Daycare…), 4 visitor archetypes, throughput overlay data |
-| **UI/UX Priorities** | Floor-level logistics overlay, agent needs panel, post-tour review popups, pricing/quality feedback loops |
-| **Retention Goals** | Second optimization layer for veterans; tour scheduling gives a reason to check in daily |
+| **Core Mechanics** | ✅ **Agent Needs 2.0** (Planet Zoo/RCT Classic): agents now carry a live **morale meter** — decays while grinding, recovers on breaks, boosted by espresso — with mood bubbles below 30% and up to 25% productivity loss. ✅ **Supply Chain Lite** (Factorio/Retail Tycoon 2): shared **GPU stock** drained by racks/researchers, HUD readout with low-stock alert, starvation cuts output to 25%; the **Shipping Dock** auto-orders shipments (~$60K+) and each **GPU Warehouse** adds +300 capacity. ✅ **Investor & Press Tours**: 4 visitor archetypes (**VC**, journalist, regulator, superfan) walk your tallest building and rate alignment, tape discipline, hot racks, and espresso 1–5 stars, with per-role rewards/penalties |
+| **Content Deliverables** | ✅ Shipping Dock + GPU Warehouse floors, ✅ 4 visitor archetypes with pixel-art suits & role badges, ✅ per-agent morale & mood dialogue in EN/PT-BR/ES · ⬜ Server Hotel, Agent Daycare, throughput overlay data |
+| **UI/UX Priorities** | ✅ GPU stock readout in resources panel, ✅ morale % in agent inspection, ✅ post-tour review toasts/Slack reports · ⬜ floor-level logistics overlay, agent needs panel |
+| **Retention Goals** | ✅ Second optimization layer for veterans (supply/stock balancing), ✅ tour cadence gives a reason to check in regularly · ⬜ full tour scheduling |
 
 #### Phase 3 — Polish & Endgame (1.0 Launch)
 | | |

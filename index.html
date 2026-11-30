@@ -83,6 +83,7 @@
     <div class="row">
       <button class="btn" id="bVC">&#128176; Inject VC Funding</button>
       <button class="btn" id="bHR">&#128680; Spawn HR Agent</button>
+      <button class="btn" id="bPrice" title="Token pricing: affects income, rivals & reviews"></button>
       <button class="btn" id="bPrestige" style="display:none"></button>
     </div>
     <div class="row">
@@ -339,6 +340,11 @@ en:{
   sgS:'MEGA-GOAL COMPLETE: 500 PF on 50 floors. Investors are openly weeping.',
   sgHud:'INFINITE COMPUTE',
   sgReb:'Knowledge persists across spin-offs: +10% compute per singularity.',
+  priceLbl:'Price',price0:'Undercut',price1:'Fair',price2:'Premium',beanStockL:'Beans',
+  beanOrdered:'\uD83D\uDC66 Bean shipment ordered (${0}). Arrives in 12s.',
+  beanShipment:'\uD83D\uDC66 BEAN SHIPMENT ARRIVED: +{0} kg ({1} in stock).',
+  beanLow:'\u2615 OUT OF BEANS! The espresso machine is decorative until resupplied.',
+  noBeans:'no beans... drinking hot water',
   incidentToast:'\uD83D\uDEA8 ALIGNMENT INCIDENT! -$',
   saveLoaded:'Save loaded. The agents pretend to remember you.',
   saveToast:'Save loaded. Back to the grind.',
@@ -519,6 +525,11 @@ pt:{
   sgS:'META-META CONCLU\u00CDDA: 500 PF em 50 andares. Investidores chorando abertamente.',
   sgHud:'COMPUTA\u00C7\u00C3O INFINITA',
   sgReb:'Conhecimento persiste entre spin-offs: +10% de computa\u00E7\u00E3o por singularidade.',
+  priceLbl:'Pre\u00E7o',price0:'Barato',price1:'Justo',price2:'Premium',beanStockL:'Gr\u00E3os',
+  beanOrdered:'\uD83D\uDC66 Pedido de gr\u00E3os feito (${0}). Chega em 12s.',
+  beanShipment:'\uD83D\uDC66 ENTREGA DE GR\u00C3OS: +{0} kg ({1} em estoque).',
+  beanLow:'\u2615 SEM GR\u00C3OS! A m\u00E1quina de expresso est\u00E1 decorativa at\u00E9 reabastecer.',
+  noBeans:'sem gr\u00E3os... bebendo \u00E1gua quente',
   incidentToast:'\uD83D\uDEA8 INCIDENTE DE ALINHAMENTO! -$',
   saveLoaded:'Save carregado. Os agentes fingem lembrar de voc\u00EA.',
   saveToast:'Save carregado. De volta ao trampo.',
@@ -699,6 +710,11 @@ es:{
   sgS:'META-META COMPLETADA: 500 PF en 50 pisos. Los inversionistas lloran abiertamente.',
   sgHud:'C\u00D3MPUTO INFINITO',
   sgReb:'El conocimiento persiste entre spin-offs: +10% de c\u00F3mputo por singularidad.',
+  priceLbl:'Precio',price0:'Barato',price1:'Justo',price2:'Premium',beanStockL:'Granos',
+  beanOrdered:'\uD83D\uDC66 Pedido de granos hecho (${0}). Llega en 12s.',
+  beanShipment:'\uD83D\uDC66 ENTREGA DE GRANOS: +{0} kg ({1} en stock).',
+  beanLow:'\u2615 \u00A1SIN GRANOS! La m\u00E1quina de espresso es decorativa hasta reabastecer.',
+  noBeans:'sin granos... bebiendo agua caliente',
   incidentToast:'\uD83D\uDEA8 \u00A1INCIDENTE DE ALINEACI\u00D3N! -$',
   saveLoaded:'Save cargado. Los agentes fingen recordarte.',
   saveToast:'Save cargado. De vuelta al trabajo.',
@@ -782,6 +798,14 @@ function initRivals(){
     return{k:d.k,n:d.n,npt:d.npt,val:90000+i*60000+rnd(0,40000),comp:3+rnd(0,4),growth:0.8+rnd(0,0.5)};
   });
   rivalCd=45+rnd(0,45);
+}
+function dedupeRivals(){
+  for(let i=0;i<rivals.length;i++){
+    if(rivals[i].n.toLowerCase()===company.toLowerCase()){
+      rivals[i].n=rivals[i].n+' (real)';
+      rivals[i].npt=rivals[i].npt+' (real)';
+    }
+  }
 }
 function countLegal(){
   let n=0;
@@ -949,6 +973,7 @@ let stats={fired:0,hires:0,paperclips:0,bt:0,tokens:0,spins:0,spies:0,incidents:
 let gpuStock=120, gpuCap=400, shipCd=40, shipEta=0, gpuWarned=false, tour=null, tourCd=140;
 let exp=null, expCd=60, crisis=null, crisisCd=100, curEra=-1, expSig='', crisisSig='', eraSig='';
 let hotelF=0, daycareF=0, overlay=false, needsSig='', finSig='', singularity=false, incHist=[], histCd=0;
+let beanStock=100, beanCap=200, beanCd=30, beanEta=0, beanWarned=false, price=1;
 let cam={x:120,y:-70,z:1.6};
 let slack=[], nextSlackSwap=0;
 let racksCache=null;
@@ -1519,7 +1544,10 @@ function updateAgent(a,dt){
         a.hallu++;bubble(a,pick(LP('hallu')));
       }
       if(a.workT<=0){
-        if(a.workKind==='sip'){a.buffT=30*(1+0.25*upLvl('barista'));a.morale=clamp(a.morale+35,0,100);bubble(a,T('espresso'));}
+        if(a.workKind==='sip'){
+          if(beanStock>0){a.buffT=30*(1+0.25*upLvl('barista'));a.morale=clamp(a.morale+35,0,100);bubble(a,T('espresso'));beanStock=Math.max(0,beanStock-1);}
+          else{a.morale=clamp(a.morale+10,0,100);bubble(a,T('noBeans'));}
+        }
         a.state='idle';
       }
       break;}
@@ -1634,7 +1662,7 @@ function pickW(arr){
 }
 function econ(dt){
   const racks=racksAll();
-  let coolingF=0,penthouse=0,prF=0,legalF=0,boardF=0,dockF=0,whF=0,hotelN=0,daycareN=0;
+  let coolingF=0,penthouse=0,prF=0,legalF=0,boardF=0,dockF=0,whF=0,hotelN=0,daycareN=0,espN=0;
   for(let i=0;i<buildings.length;i++){const b=buildings[i];if(!b.unlocked)continue;
     for(let j=0;j<b.floors.length;j++){
       if(b.floors[j].type==='cooling')coolingF++;
@@ -1646,6 +1674,7 @@ function econ(dt){
       else if(b.floors[j].type==='warehouse')whF++;
       else if(b.floors[j].type==='hotel')hotelN++;
       else if(b.floors[j].type==='daycare')daycareN++;
+      else if(b.floors[j].type==='espresso')espN++;
     }}
   hotelF=hotelN;daycareF=daycareN;
   const researchers=countRole('researcher');
@@ -1669,6 +1698,29 @@ function econ(dt){
   }
   if(gpuStock<gpuCap*0.15&&!gpuWarned){gpuWarned=true;toast(T('gpuLow'));slackMsg('SYS',T('gpuLow'));}
   else if(gpuStock>gpuCap*0.5)gpuWarned=false;
+  // espresso bean supply chain
+  let buffN=0;
+  for(let i=0;i<agents.length;i++)if(agents[i].buffT>0)buffN++;
+  beanCap=200+espN*80;
+  beanStock=Math.min(beanStock,beanCap);
+  beanStock=Math.max(0,beanStock-(0.04*espN+0.02*buffN)*dt);
+  beanCd-=dt;
+  if(beanEta>0){
+    beanEta-=dt;
+    if(beanEta<=0){
+      const add=120+espN*30;
+      beanStock=Math.min(beanCap,beanStock+add);
+      toast(Tf('beanShipment',Math.round(add),Math.round(beanStock)));
+      slackMsg('SYS',Tf('beanShipment',Math.round(add),Math.round(beanStock)));
+      sfx('cash');
+    }
+  }else if(espN>0&&beanCd<=0){
+    beanCd=35+rnd(0,15);
+    const bcost=8000+2000*prestige;
+    if(funding>=bcost){funding-=bcost;beanEta=12;slackMsg('SYS',Tf('beanOrdered',fmt(bcost)));}
+  }
+  if(beanStock<beanCap*0.15&&!beanWarned&&espN>0){beanWarned=true;toast(T('beanLow'));slackMsg('SYS',T('beanLow'));}
+  else if(beanStock>beanCap*0.5)beanWarned=false;
   let compOut=0,hot=0;
   for(let i=0;i<racks.length;i++){
     const r=racks[i].r;
@@ -1693,8 +1745,9 @@ function econ(dt){
     if(a.role!=='researcher'||a.dying>0||a.onExp)continue;
     const working=a.state==='work';
     const eff2=a.eff*(1+allBoost);
-    income+=(working?95:25)*eff2*(a.mult||1);
-    const tr=(working?6:1)*eff2*(a.mult||1)*(activeEvent&&activeEvent.k==='leak'?0.7:1);
+    const priceMul=price===0?0.8:price===2?1.25:1;
+    income+=(working?95:25)*eff2*(a.mult||1)*priceMul;
+    const tr=(working?6:1)*eff2*(a.mult||1)*priceMul*(activeEvent&&activeEvent.k==='leak'?0.7:1);
     tokens+=tr*dt;stats.tokens+=tr*dt;tokR+=tr;
     if(working&&Math.random()<0.005*dt*a.eff){
       breakthroughs++;stats.bt++;
@@ -1782,7 +1835,7 @@ function econ(dt){
   checkAchievements();
   for(let i=0;i<rivals.length;i++){
     const r=rivals[i];
-    r.val+=dt*(pv*0.002+3000)*r.growth;
+    r.val+=dt*(pv*0.002+3000)*r.growth*(price===2?1.15:price===0?0.9:1);
     r.comp+=dt*0.02*(1+prestige*0.2)*r.growth;
   }
   rivalCd-=dt;
@@ -2251,8 +2304,10 @@ function tourScore(){
   if(alignment>=60)score++;
   if(ra.length===0||tapedN/ra.length>0.6)score++;
   if(hotN===0)score++;
-  if(findEspresso())score++;
+  if(findEspresso()&&beanStock>0)score++;
   if(hotN>2)score--;
+  if(tour.role==='vc')score+=price===2?1:price===0?-1:0;
+  else if(tour.role==='fan')score+=price===0?1:price===2?-1:0;
   return clamp(score,1,5);
 }
 function resolveTour(){
@@ -2774,6 +2829,8 @@ function updateHUD(){
     '\uD83D\uDC65 '+T('agents')+': <b>'+agents.length+'/'+MAX_AGENTS+'</b> &nbsp; \uD83C\uDFE2 '+T('floors')+': <b>'+totalFloors()+'</b><br/>'+
     '\uD83D\uDCA1 '+T('breakthroughs')+': <b>'+breakthroughs+'</b> &nbsp; \uD83D\uDD24 '+T('tokens')+': <b>'+fmt(tokens)+'</b>'+
     (started?'<br/>\uD83D\uDDA5 '+T('gpuStockL')+': <b style="color:'+(gpuStock<gpuCap*0.15?'#ff5e5e':'#8df08d')+'">'+Math.round(gpuStock)+'</b>/'+Math.round(gpuCap):'')+
+    (started?' &nbsp; \u2615 '+T('beanStockL')+': <b style="color:'+(beanStock<beanCap*0.15?'#ff5e5e':'#ffd23e')+'">'+Math.round(beanStock)+'</b>/'+Math.round(beanCap):'')+
+    (started?' &nbsp; \uD83C\uDFEC '+T('priceLbl')+': <b>'+T('price'+price)+'</b>':'')+
     (started?' &nbsp; \uD83C\uDFDB '+T('era')+': <b>'+T('era'+Math.max(0,curEra))+'</b>':'')+
     (singularity?'<br/>\u2B50 <b style="color:#ffd23e">'+T('sgHud')+'</b>':'')+
     (started&&stats.sings>0?'<br/>\uD83E\uDDE0 '+T('synSing')+': <b>+'+(10*stats.sings)+'% '+T('compute')+'</b>':'')+
@@ -3001,6 +3058,7 @@ function inviteTour(){
   hudCd=0;
 }
 document.getElementById('bInvite').onclick=inviteTour;
+document.getElementById('bPrice').onclick=function(){price=(price+1)%3;syncButtons();toast(T('priceLbl')+': '+T('price'+price));sfx('blip');hudCd=0;};
 document.getElementById('crisisMit').onclick=mitigateCrisis;
 document.getElementById('bExport').onclick=exportSave;
 document.getElementById('bImport').onclick=importSave;
@@ -3048,6 +3106,7 @@ function doPrestige(){
   for(let i=0;i<rivals.length;i++){rivals[i].val*=0.15;rivals[i].comp*=0.3;}
   spies=[];raid=null;
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();
@@ -3084,6 +3143,7 @@ function syncButtons(){
   document.getElementById('bFin').textContent=T('bFin');
   document.getElementById('bOverlay').textContent=T('bOverlay');
   document.getElementById('bInvite').textContent=T('bInvite');
+  document.getElementById('bPrice').textContent=T('priceLbl')+': '+T('price'+price);
   document.getElementById('bOverlay').classList.toggle('active',overlay);
   document.getElementById('bExport').textContent=T('bExport');
   document.getElementById('bImport').textContent=T('bImport');
@@ -3147,6 +3207,7 @@ function saveGame(){
     st:JSON.parse(JSON.stringify(stats)),
     ach:JSON.parse(JSON.stringify(achv)),
     ts:Date.now(),li:Math.round(lastIncome),lt:Math.round(lastTok),gs:Math.round(gpuStock),sg:singularity?1:0,
+    bn:Math.round(beanStock),pr:price,
     ex:exp?{k:exp.k,t:Math.round(exp.t),n:(exp.sqA||[]).length}:null,
     cr:crisis?{k:crisis.k,st:crisis.st,t:Math.round(crisis.t)}:null,
     miles:MILESTONES.map(function(m){return !!m.done;}),
@@ -3168,11 +3229,14 @@ function applySave(data){
   autoBuild=!!data.autoBuild;muted=!!data.muted;speed=data.speed||1;
   if(data.lang==='pt'||data.lang==='en'||data.lang==='es')lang=data.lang;
   gpuStock=(typeof data.gs==='number'&&isFinite(data.gs))?clamp(data.gs,0,99999):120;
+  beanStock=(typeof data.bn==='number'&&isFinite(data.bn))?clamp(data.bn,0,99999):100;
+  beanCap=200;beanCd=30;beanEta=0;beanWarned=false;
+  price=(data.pr===0||data.pr===1||data.pr===2)?data.pr:1;
   shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
   exp=null;crisis=null;crisisCd=100;expCd=60;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=!!data.sg;incHist=[];histCd=0;needsSig='';finSig='';
   agents=[];particles=[];slack=[];selected=null;hideInfo();
-  initRivals();spies=[];raid=null;
+  initRivals();spies=[];raid=null;dedupeRivals();
   incidentCd=20;hrCd=0;vcCd=0;capWarned=false;
   for(let i=0;i<MILESTONES.length;i++)MILESTONES[i].done=!!(data.miles&&data.miles[i]);
   if(data.rv&&data.rv.length===rivals.length){
@@ -3287,8 +3351,9 @@ function startGame(){
   agents=[];particles=[];slack=[];selected=null;hideInfo();
   hrCd=0;vcCd=0;incidentCd=20;capWarned=false;saveCd=20;
   paused=false;autoBuild=false;prestige=0;activeEvent=null;
-  initRivals();spies=[];raid=null;resetUpgrades();resetStats();
+  initRivals();spies=[];raid=null;resetUpgrades();resetStats();dedupeRivals();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();
@@ -3327,8 +3392,9 @@ function resetGame(){
   hrCd=0;vcCd=0;incidentCd=20;capWarned=false;saveCd=20;
   for(let i=0;i<MILESTONES.length;i++)MILESTONES[i].done=false;
   prestige=0;activeEvent=null;
-  initRivals();spies=[];raid=null;resetUpgrades();resetStats();
+  initRivals();spies=[];raid=null;resetUpgrades();resetStats();dedupeRivals();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();

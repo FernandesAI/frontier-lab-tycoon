@@ -32,7 +32,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 
 ### Run Locally
 ```bash
-git clone https://github.com
+git clone https://github.com/FernandesAI/frontier-lab-tycoon.git
 cd frontier-lab-tycoon
 open index.html
 ```

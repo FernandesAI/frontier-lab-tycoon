@@ -34,8 +34,11 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 | **Agent morale (Needs 2.0)** | Every agent has a hidden-then-visible **morale meter**: it decays while grinding, recovers on breaks, and gets a big boost from espresso sips. Below 30% agents emit 😤 mood bubbles and their token output drops up to 25%; happy agents run at full speed |
 | **GPU supply chain** | Racks & researchers drain a shared **GPU stock** (visible in the HUD, turns red when low). Run dry and compute output collapses to 25%. The **Shipping Dock** auto-orders replenishments (~$60K+ per shipment, cost scales with prestige); each **GPU Warehouse** adds +300 storage capacity and bigger shipments — a mid-game bottleneck puzzle |
 | **Campus tours** | Every few minutes a visitor arrives to rate your lab: **VC** (funding payout scaled by score), **journalist** (press coverage → funding or alignment hit), **regulator** (alignment swings ±6), **superfan** (whole-lab morale swings). Score is rated 1–5 stars on alignment, taped racks, hot-rack count, and espresso coverage |
+| **Era progression** | The campus grows through 4 eras — **Garage → Startup → Public Corp → Megacorp** (5/12/35 floors) — with transition banners, confetti & milestone SFX. Each era shifts the event deck: mature eras attract more GPU shortages and funding winters, young eras get more grants |
+| **Expeditions** | Dispatch a squad of your 3 best researchers on risky timed missions to 6 parody regions (**Server Boneyard Raid**, **Patent Vault Heist**, **Palo Alto GPU Auction**, **Rival Dumpster Dive**…). Success pays funding/compute/breakthroughs/GPUs, partial pays half, failure sends the squad home humbled (-20 morale) |
+| **Crisis chains** | 3 multi-stage emergent crises with a red alert banner: **Rogue Model Containment** (alignment <35), **PR Blowup**, **Grid Blackout** (3+ hot racks or starved GPU stock). Each stage suppresses income/compute on a timer — pay a **🧯 Mitigate** cost backed by the right floors/staff (Safety, PR, Cooling) to suppress it early |
 | **Alignment incidents** | Below 15% alignment, incidents burn 10% of funding per hit—mitigated by Legal/Compliance floors |
-| **HUD** | Live funding, **income/s readout**, compute, **GPU stock / capacity**, alignment bar, headcount, floors, breakthroughs, tokens, hype |
+| **HUD** | Live funding, **income/s readout**, compute, **GPU stock / capacity**, **era badge**, alignment bar, headcount, floors, breakthroughs, tokens, hype |
 | **Agent inspection** | Click any agent: status, efficiency %, **morale %**, hallucination count, espresso buff, personal drone |
 | **Localization** | Full **EN / PT-BR / ES** toggle (start screen + HUD flags), including agent chatter and achievement names |
 | **Audio** | Procedural WebAudio SFX (build, cash, milestone, blip), mute toggle |
@@ -48,7 +51,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 - **Scroll / pinch:** Zoom in / out
 - **Click agent:** Inspect
 - **Space:** Pause · **B:** Build menu
-- **HUD:** Simulation speed (`1x`–`10x`), auto-build toggle, VC funding injection, HR agent spawn, rivals widget, research panel, achievements panel, save export/import, sound, language, reset, spin-off
+- **HUD:** Simulation speed (`1x`–`10x`), auto-build toggle, VC funding injection, HR agent spawn, rivals widget, research panel, achievements panel, **expeditions panel**, save export/import, sound, language, reset, spin-off
 
 ### Stack
 `HTML5 Canvas` · `Vanilla JS` · `State-Machine AI` · `Vibes`
@@ -84,13 +87,13 @@ A phased plan modeled on the proven retention loops of top tycoon/sim titles —
 | **UI/UX Priorities** | ✅ GPU stock readout in resources panel, ✅ morale % in agent inspection, ✅ post-tour review toasts/Slack reports · ⬜ floor-level logistics overlay, agent needs panel |
 | **Retention Goals** | ✅ Second optimization layer for veterans (supply/stock balancing), ✅ tour cadence gives a reason to check in regularly · ⬜ full tour scheduling |
 
-#### Phase 3 — Polish & Endgame (1.0 Launch)
+#### Phase 3 — Polish & Endgame (1.0 Launch) 🔨 **IN PROGRESS — first slice shipped in current build**
 | | |
 |---|---|
-| **Core Mechanics** | **Expeditions** (Two Point Museum/JWE3): send researcher squads on high-risk, high-reward missions (checkpoint recovery, data heists) with timed outcomes. **Crisis Chains**: multi-stage emergent crises (PR blowups, grid blackouts, rogue-model containment) that cascade across systems. **Era Progression** (Big Ambitions/Game Dev Tycoon): garage → startup → public corp → megacorp, each era with its own event deck & visuals |
-| **Content Deliverables** | Expedition map (6–8 regions), 3 crisis chains, era-specific decoration sets, endgame "Infinite Compute" mega-goal |
-| **UI/UX Priorities** | Financial dashboard overhaul (graphs, synergy bonuses), crisis alert center, era transition cinematics-lite |
-| **Retention Goals** | Completion meta (achievement tier II) and a 1.0 rebuild-from-knowledge run — the Factorio "now I know what to do" effect |
+| **Core Mechanics** | ✅ **Expeditions** (Two Point Museum/JWE3): send your 3 best researchers on timed, risk-rolled missions (success / partial / failure with morale damage) to 6 parody regions, unlocked by campus size. ✅ **Crisis Chains**: 3 two-stage emergent crises (Rogue Model, PR Blowup, Grid Blackout) gated by real campus conditions, each stage suppressing income/compute on a timer with a paid **Mitigate** action backed by Safety/PR/Cooling resources. ✅ **Era Progression** (Big Ambitions/Game Dev Tycoon): Garage → Startup → Public Corp → Megacorp transitions with banners/confetti, plus era-weighted event decks |
+| **Content Deliverables** | ✅ 6 expedition regions, ✅ 3 crisis chains with alert-center banner, ✅ 4 eras with per-era event weighting · ⬜ era-specific decoration sets, endgame "Infinite Compute" mega-goal |
+| **UI/UX Priorities** | ✅ Expeditions panel (risk/duration/rewards per region), ✅ crisis alert banner with live timer + mitigate button, ✅ era badge in HUD · ⬜ financial dashboard overhaul (graphs, synergy bonuses) |
+| **Retention Goals** | ✅ Push-your-luck expedition loop for veterans, ✅ crisis management keeps late-game labs alert · ⬜ completion meta (achievement tier II), 1.0 rebuild-from-knowledge run |
 
 #### Phase 4 — Live-Ops & Community (Post-Launch)
 | | |

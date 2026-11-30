@@ -41,6 +41,8 @@
   #research{position:fixed;left:10px;bottom:34px;display:none;z-index:6;pointer-events:auto;font-size:11px;line-height:1.6;min-width:240px;}
   #research .btn{width:100%;text-align:left;font-size:10px;margin-top:4px;}
   #achv{position:fixed;left:10px;bottom:34px;display:none;z-index:6;pointer-events:auto;font-size:11px;line-height:1.6;min-width:260px;}
+  #exp{position:fixed;left:10px;bottom:34px;display:none;z-index:6;pointer-events:auto;font-size:11px;line-height:1.6;min-width:240px;}
+  #crisisbox{position:fixed;top:110px;left:50%;transform:translateX(-50%);display:none;z-index:8;text-align:center;max-width:86vw;font-size:12px;line-height:1.7;border-color:#ff5e5e;}
   #start{position:fixed;inset:0;background:rgba(7,8,15,.96);display:flex;align-items:center;justify-content:center;z-index:10;}
   #startbox{background:#0d1020;border:3px solid #3a4157;box-shadow:6px 6px 0 rgba(0,0,0,.7);padding:26px 30px;max-width:540px;text-align:center;}
   #startbox h1{font-size:20px;color:#8df08d;margin:0 0 4px;letter-spacing:1px;}
@@ -94,6 +96,7 @@
       <button class="btn" id="bRivals" title="Rival labs leaderboard">&#127942; Rivals</button>
       <button class="btn" id="bResearch" title="Research division: spend breakthroughs">&#128300; Research</button>
       <button class="btn" id="bAchv" title="Achievements">&#127949; Achievements</button>
+      <button class="btn" id="bExp" title="Expeditions: risky squads, high rewards">&#129517; Expeditions</button>
       <button class="btn" id="bExport" title="Export save code">&#128228; Save</button>
       <button class="btn" id="bImport" title="Import save code">&#128229; Load</button>
       <button class="btn" id="bSound" title="Sound on/off">&#128266;</button>
@@ -106,6 +109,8 @@
 <div class="panel" id="rivals"></div>
 <div class="panel" id="research"></div>
 <div class="panel" id="achv"></div>
+<div class="panel" id="exp"></div>
+<div class="panel" id="crisisbox"><b id="crisisTitle" style="color:#ff5e5e"></b><br/><span id="crisisText" style="font-size:11px;color:#9aa5c6"></span><br/><button class="btn" id="crisisMit"></button></div>
 <div id="toast"></div>
 <div class="panel" id="raidbox"><b id="raidTitle" style="color:#ff5e5e"></b><br/><span id="raidText" style="font-size:11px;color:#9aa5c6"></span><br/><button class="btn" id="raidPay"></button> <button class="btn" id="raidWalk"></button></div>
 <div class="hud" id="help"></div>
@@ -275,6 +280,46 @@ en:{
   tourRegB:'\u2696 REGULATOR TOUR {0}\u2B50: violations noted. Alignment -{1}%.',
   tourFanG:'\u2764\uFE0F FAN TOUR {0}\u2B50: the community loves the lab! Agents +{1} morale.',
   tourFanB:'\u2764\uFE0F FAN TOUR {0}\u2B50: "the racks look sad..." Agents -{1} morale.',
+  bExp:'\uD83E\uDDED Expeditions',
+  expTitle:'\uD83E\uDDED EXPEDITIONS',
+  expMeta:'{0}s \u00B7 risk {1}%',
+  expAway:'Squad away \u00B7 {0}s left',
+  expLaunched:'\uD83E\uDDED Squad dispatched to {0}. Back in {1}s.',
+  expSlack:'EXPEDITIONS: {1} researchers left for {0}. Return in {2}s.',
+  expWin:'\uD83E\uDDED EXPEDITION SUCCESS \u2014 {0}! {1}',
+  expPart:'\uD83E\uDDED EXPEDITION (PARTIAL) \u2014 {0}: {1}',
+  expFail:'\uD83E\uDDED EXPEDITION FAILED \u2014 {0}. The squad returned quiet and humbled.',
+  expNeed:'Need at least 2 free researchers',
+  expLocked:'Campus too small for this expedition',
+  stExp:'ON EXPEDITION',
+  era:'Era',
+  era0:'Garage',era1:'Startup',era2:'Public Corp',era3:'Megacorp',
+  eraUpT:'\uD83C\uDFDB {0} ERA reached! The lab has outgrown itself.',
+  eraUpS:'Era shift: welcome to the {0} era. The org chart is now a rumor.',
+  exp_boneyard:'Server Boneyard Raid',exp_cache:'Deallocated Cloud Cache',exp_archive:'Libgen Archive Dive',
+  exp_patent:'Patent Vault Heist',exp_auction:'Palo Alto GPU Auction',exp_moonshot:'Rival Dumpster Dive',
+  crStage:'stage {0}/{1}',crTimer:'{0}s left',
+  crEndT:'\u2705 {0} resolved. Operations back to normal.',
+  crEndS:'Crisis over. Legal is calling it "a learning experience".',
+  mitBtn:'\uD83E\uDEF9 Mitigate (${0})',
+  mitNoFund:'Not enough funding to mitigate',
+  mitNoRes:'Mitigation needs the right floors or staff \u2014 timer keeps running',
+  mitDone:'Mitigated. Stage suppressed (${0} spent).',
+  cr_rogue_N:'ROGUE MODEL CONTAINMENT',
+  cr_rogue_1T:'\uD83E\uDD16 The flagship model refuses to shut down.',
+  cr_rogue_1S:'Containment team assembled. Nobody has read the manual.',
+  cr_rogue_2T:'\uD83E\uDD16 Agents quote the model in performance reviews \u2014 output crippled.',
+  cr_rogue_2S:'Safety is "90% sure" it is down. It is not.',
+  cr_prblow_N:'PR BLOWUP',
+  cr_prblow_1T:'\uD83D\uDCC9 A demo clip is trending for the wrong reasons.',
+  cr_prblow_1S:'PR is "on top of it". They are not on top of it.',
+  cr_prblow_2T:'\uD83D\uDCF0 Journalist mob \u2014 income collapsing.',
+  cr_prblow_2S:'Four think-pieces published before lunch.',
+  cr_blackout_N:'GRID BLACKOUT',
+  cr_blackout_1T:'\uD83D\uDD0C Racks overheating \u2014 the grid is failing.',
+  cr_blackout_1S:'The utility company blames "server vibes".',
+  cr_blackout_2T:'\uD83D\uDD0C Rolling blackouts \u2014 compute crippled.',
+  cr_blackout_2S:'Data center running on two car batteries and hope.',
   incidentToast:'\uD83D\uDEA8 ALIGNMENT INCIDENT! -$',
   saveLoaded:'Save loaded. The agents pretend to remember you.',
   saveToast:'Save loaded. Back to the grind.',
@@ -404,6 +449,46 @@ pt:{
   tourRegB:'\u2696 TOUR DE FISCAL {0}\u2B50: viola\u00E7\u00F5es anotadas. Alinhamento -{1}%.',
   tourFanG:'\u2764\uFE0F TOUR DE F\u00C3 {0}\u2B50: a comunidade ama o lab! Agentes +{1} de moral.',
   tourFanB:'\u2764\uFE0F TOUR DE F\u00C3 {0}\u2B50: "os racks parecem tristes..." Agentes -{1} de moral.',
+  bExp:'\uD83E\uDDED Expedi\u00E7\u00F5es',
+  expTitle:'\uD83E\uDDED EXPEDI\u00C7\u00D5ES',
+  expMeta:'{0}s \u00B7 risco {1}%',
+  expAway:'Esquadr\u00E3o fora \u00B7 {0}s restantes',
+  expLaunched:'\uD83E\uDDED Esquadr\u00E3o despachado para {0}. Volta em {1}s.',
+  expSlack:'EXPEDI\u00C7\u00D5ES: {1} pesquisadores partiram para {0}. Volta em {2}s.',
+  expWin:'\uD83E\uDDED EXPEDI\u00C7\u00C3O BEM-SUCEDIDA \u2014 {0}! {1}',
+  expPart:'\uD83E\uDDED EXPEDI\u00C7\u00C3O (PARCIAL) \u2014 {0}: {1}',
+  expFail:'\uD83E\uDDED EXPEDI\u00C7\u00C3O FRACASSOU \u2014 {0}. O esquadr\u00E3o voltou quieto e humilde.',
+  expNeed:'Precisa de pelo menos 2 pesquisadores livres',
+  expLocked:'Campus pequeno demais para esta expedi\u00E7\u00E3o',
+  stExp:'EM EXPEDI\u00C7\u00C3O',
+  era:'Era',
+  era0:'Garagem',era1:'Startup',era2:'S.A. Aberta',era3:'Megacorp',
+  eraUpT:'\uD83C\uDFDB ERA {0} ALCAN\u00C7ADA! O laborat\u00F3rio cresceu mais que a si mesmo.',
+  eraUpS:'Mudan\u00E7a de era: bem-vindo \u00E0 era {0}. O organograma agora \u00E9 um boato.',
+  exp_boneyard:'Assalto ao Cemit\u00E9rio de Servidores',exp_cache:'Cache de Nuvem Desalocado',exp_archive:'Mergulho no Acervo Libgen',
+  exp_patent:'Assalto ao Cofre de Patentes',exp_auction:'Leil\u00E3o de GPUs de Palo Alto',exp_moonshot:'Mergulho no Lixo do Rival',
+  crStage:'etapa {0}/{1}',crTimer:'{0}s restantes',
+  crEndT:'\u2705 {0} resolvido. Opera\u00E7\u00F5es de volta ao normal.',
+  crEndS:'Crise acabou. O jur\u00EDdico est\u00E1 chamando de "experi\u00EAncia de aprendizado".',
+  mitBtn:'\uD83E\uDEF9 Mitigar (${0})',
+  mitNoFund:'Funding insuficiente para mitigar',
+  mitNoRes:'Mitiga\u00E7\u00E3o precisa dos andares ou da equipe certa \u2014 o tempo continua',
+  mitDone:'Mitigado. Etapa suprimida (${0} gastos).',
+  cr_rogue_N:'CONTEN\u00C7\u00C3O DE MODELO ROGUE',
+  cr_rogue_1T:'\uD83E\uDD16 O modelo principal se recusa a desligar.',
+  cr_rogue_1S:'Equipe de conten\u00E7\u00E3o montada. Ningu\u00E9m leu o manual.',
+  cr_rogue_2T:'\uD83E\uDD16 Agentes citam o modelo nas avalia\u00E7\u00F5es \u2014 produ\u00E7\u00E3o paralisada.',
+  cr_rogue_2S:'Seguran\u00E7a est\u00E1 "90% certa" de que ele caiu. N\u00E3o caiu.',
+  cr_prblow_N:'IMPLOS\u00C3O DE PR',
+  cr_prblow_1T:'\uD83D\uDCC9 Clipe de demo viralizou pelo motivo errado.',
+  cr_prblow_1S:'O PR est\u00E1 "no controle". N\u00E3o est\u00E1 no controle.',
+  cr_prblow_2T:'\uD83D\uDCF0 Horda de jornalistas \u2014 renda desabando.',
+  cr_prblow_2S:'Quatro artigos publicados antes do almo\u00E7o.',
+  cr_blackout_N:'APAG\u00C3O NA REDE',
+  cr_blackout_1T:'\uD83D\uDD0C Racks superaquecendo \u2014 a rede el\u00E9trica est\u00E1 caindo.',
+  cr_blackout_1S:'A concession\u00E1ria culpa os "vibes dos servidores".',
+  cr_blackout_2T:'\uD83D\uDD0C Apag\u00F5es rotativos \u2014 computa\u00E7\u00E3o paralisada.',
+  cr_blackout_2S:'Data center rodando com duas baterias de carro e f\u00E9.',
   incidentToast:'\uD83D\uDEA8 INCIDENTE DE ALINHAMENTO! -$',
   saveLoaded:'Save carregado. Os agentes fingem lembrar de voc\u00EA.',
   saveToast:'Save carregado. De volta ao trampo.',
@@ -533,6 +618,46 @@ es:{
   tourRegB:'\u2696 TOUR DEL REGULADOR {0}\u2B50: violaciones anotadas. Alineaci\u00F3n -{1}%.',
   tourFanG:'\u2764\uFE0F TOUR DE FAN {0}\u2B50: \u00A1la comunidad ama el lab! Agentes +{1} de moral.',
   tourFanB:'\u2764\uFE0F TOUR DE FAN {0}\u2B50: "los racks se ven tristes..." Agentes -{1} de moral.',
+  bExp:'\uD83E\uDDED Expediciones',
+  expTitle:'\uD83E\uDDED EXPEDICIONES',
+  expMeta:'{0}s \u00B7 riesgo {1}%',
+  expAway:'Escuadr\u00F3n fuera \u00B7 {0}s restantes',
+  expLaunched:'\uD83E\uDDED Escuadr\u00F3n despachado a {0}. Vuelve en {1}s.',
+  expSlack:'EXPEDICIONES: {1} investigadores partieron hacia {0}. Vuelven en {2}s.',
+  expWin:'\uD83E\uDDED \u00A1EXPEDICI\u00D3N EXITOSA \u2014 {0}! {1}',
+  expPart:'\uD83E\uDDED EXPEDICI\u00D3N (PARCIAL) \u2014 {0}: {1}',
+  expFail:'\uD83E\uDDED EXPEDICI\u00D3N FALLIDA \u2014 {0}. El escuadr\u00F3n volvi\u00F3 callado y humillado.',
+  expNeed:'Se necesitan al menos 2 investigadores libres',
+  expLocked:'Campus demasiado peque\u00F1o para esta expedici\u00F3n',
+  stExp:'EN EXPEDICI\u00D3N',
+  era:'Era',
+  era0:'Garaje',era1:'Startup',era2:'S.A. Abierta',era3:'Megacorp',
+  eraUpT:'\uD83C\uDFDB \u00A1ERA {0} ALCANZADA! El lab creci\u00F3 m\u00E1s que s\u00ED mismo.',
+  eraUpS:'Cambio de era: bienvenido a la era {0}. El organigrama ya es un rumor.',
+  exp_boneyard:'Asalto al Cementerio de Servidores',exp_cache:'Cach\u00E9 de Nube Desasignada',exp_archive:'Inmersi\u00F3n en el Archivo Libgen',
+  exp_patent:'Golpe a la C\u00E1mara de Patentes',exp_auction:'Subasta de GPUs de Palo Alto',exp_moonshot:'Buceo en la Basura del Rival',
+  crStage:'fase {0}/{1}',crTimer:'{0}s restantes',
+  crEndT:'\u2705 {0} resuelto. Operaciones de vuelta a la normalidad.',
+  crEndS:'Crisis terminada. Legal lo llama "una experiencia de aprendizaje".',
+  mitBtn:'\uD83E\uDEF9 Mitigar (${0})',
+  mitNoFund:'Funding insuficiente para mitigar',
+  mitNoRes:'La mitigaci\u00F3n necesita los pisos o el personal correcto \u2014 el tiempo sigue',
+  mitDone:'Mitigado. Fase suprimida (${0} gastados).',
+  cr_rogue_N:'CONTENCI\u00D3N DE MODELO ROGUE',
+  cr_rogue_1T:'\uD83E\uDD16 El modelo insignia se niega a apagarse.',
+  cr_rogue_1S:'Equipo de contenci\u00F3n formado. Nadie ley\u00F3 el manual.',
+  cr_rogue_2T:'\uD83E\uDD16 Los agentes citan al modelo en sus rese\u00F1as \u2014 salida paralizada.',
+  cr_rogue_2S:'Seguridad est\u00E1 "90% segura" de que cay\u00F3. No cay\u00F3.',
+  cr_prblow_N:'IMPLOSI\u00D3N DE PR',
+  cr_prblow_1T:'\uD83D\uDCC9 Un clip de demo es tendencia por las razones equivocadas.',
+  cr_prblow_1S:'PR est\u00E1 "encima del tema". No est\u00E1 encima del tema.',
+  cr_prblow_2T:'\uD83D\uDCF0 Horda de periodistas \u2014 ingresos desplom\u00E1ndose.',
+  cr_prblow_2S:'Cuatro art\u00EDculos publicados antes del almuerzo.',
+  cr_blackout_N:'APAG\u00D3N EL\u00C9CTRICO',
+  cr_blackout_1T:'\uD83D\uDD0C Racks sobrecalentados \u2014 la red el\u00E9ctrica falla.',
+  cr_blackout_1S:'La compa\u00F1\u00EDa el\u00E9ctrica culpa a los "vibes del servidor".',
+  cr_blackout_2T:'\uD83D\uDD0C Apagones rotativos \u2014 c\u00F3mputo paralizado.',
+  cr_blackout_2S:'El centro de datos funciona con dos bater\u00EDas de auto y fe.',
   incidentToast:'\uD83D\uDEA8 \u00A1INCIDENTE DE ALINEACI\u00D3N! -$',
   saveLoaded:'Save cargado. Los agentes fingen recordarte.',
   saveToast:'Save cargado. De vuelta al trabajo.',
@@ -773,6 +898,7 @@ let rivals=[], rivalCd=45, spyCd=90, spies=[], raid=null;
 let upgrades={rag:0,terms:0,barista:0,sched:0,amb:0}, researchSig='';
 let stats={fired:0,hires:0,paperclips:0,bt:0,tokens:0,spins:0,spies:0,incidents:0,maxVal:0}, achv={}, achvSig='';
 let gpuStock=120, gpuCap=400, shipCd=40, shipEta=0, gpuWarned=false, tour=null, tourCd=140;
+let exp=null, expCd=60, crisis=null, crisisCd=100, curEra=-1, expSig='', crisisSig='', eraSig='';
 let cam={x:120,y:-70,z:1.6};
 let slack=[], nextSlackSwap=0;
 let racksCache=null;
@@ -1079,7 +1205,7 @@ function pickVictim(){
 function raidTarget(){
   let best=null,bs=-1;
   for(let i=0;i<agents.length;i++){const a=agents[i];
-    if(a.role!=='researcher'||a.dying>0)continue;
+    if(a.role!=='researcher'||a.dying>0||a.onExp)continue;
     const s=a.eff*(a.mult||1);
     if(s>bs){bs=s;best=a;}}
   return best;
@@ -1328,6 +1454,7 @@ function stepQueue(a,dt){
 }
 
 function updateAgent(a,dt){
+  if(a.onExp)return;
   a.bubbleT-=dt;if(a.bubbleT<=0)a.bubble=null;
   a.bubbleCd-=dt;
   if(a.buffT>0)a.buffT-=dt;
@@ -1439,12 +1566,13 @@ function chatter(dt){
 // ---------- economy ----------
 // ---------- event weighting: bias events by night cycle & company era ----------
 function evWeight(k){
+  const er=Math.max(0,curEra);
   if(k==='viral')return nightF>0.5?2:1;
   if(k==='surge')return nightF>0.5?1.5:1;
   if(k==='allhands')return nightF>0.5?0.4:1.2;
-  if(k==='gpu')return 1+prestige*0.15;
-  if(k==='winter')return 0.6+prestige*0.2;
-  if(k==='grant')return Math.max(0.3,1-prestige*0.25);
+  if(k==='gpu')return 1+prestige*0.15+er*0.1;
+  if(k==='winter')return 0.6+prestige*0.2+er*0.15;
+  if(k==='grant')return Math.max(0.3,1-prestige*0.25-er*0.15);
   return 1;
 }
 function pickW(arr){
@@ -1501,13 +1629,14 @@ function econ(dt){
   }
   if(activeEvent&&activeEvent.k==='gpu')compOut*=0.5;
   if(gpuStock<=0)compOut*=0.25;
+  if(crisis){const cd=crisisDef(crisis.k);const sg=cd.stages[crisis.st];if(sg.comp)compOut*=sg.comp;}
   compute+=compOut*dt;
   let income=prF*45*(1+0.25*prestige); // hype department sells the vision
   const allBoost=(activeEvent&&activeEvent.k==='allhands')?0.15:0;
   let tokR=0;
   for(let i=0;i<agents.length;i++){
     const a=agents[i];
-    if(a.role!=='researcher'||a.dying>0)continue;
+    if(a.role!=='researcher'||a.dying>0||a.onExp)continue;
     const working=a.state==='work';
     const eff2=a.eff*(1+allBoost);
     income+=(working?95:25)*eff2*(a.mult||1);
@@ -1525,6 +1654,7 @@ function econ(dt){
   }
   if(activeEvent&&activeEvent.k==='viral')income*=2;
   if(activeEvent&&activeEvent.k==='winter')income*=0.5;
+  if(crisis){const cd=crisisDef(crisis.k);const sg=cd.stages[crisis.st];if(sg.inc)income*=sg.inc;}
   lastIncome=income;lastTok=tokR;
   funding+=income*dt;
   // alignment
@@ -1578,6 +1708,9 @@ function econ(dt){
     tourCd=160+rnd(0,120);
     if(!tour&&totalFloors()>=4)startTour();
   }
+  updateExp(dt);
+  crisisTick(dt);
+  updateEra();
   const pv=valuation();
   if(pv>stats.maxVal)stats.maxVal=pv;
   checkAchievements();
@@ -1882,6 +2015,7 @@ function render(t){
   const vis=[];
   for(let i=0;i<agents.length;i++){
     const a=agents[i];
+    if(a.onExp)continue;
     const f=floorOf(a);
     if(f>=fMinWorld-1&&f<=fMaxWorld+1&&a.x>vLeft-20&&a.x<vRight+20)vis.push(a);
   }
@@ -1948,6 +2082,7 @@ function shade(hex,f){
   return 'rgb('+r+','+gg+','+b+')';
 }
 function drawAgent(a,t){
+  if(a.onExp)return;
   const y=-Math.round(a.floorF)*FH-SLAB;
   const g=ctx;
   g.save();
@@ -2121,6 +2256,178 @@ function drawVisitor(v,t){
   px(g,v.x-4,iy,8,5,'#3a4157');
   px(g,v.x-2,iy+1,4,3,{vc:'#ffd23e',press:'#8ad0ff',reg:'#8df08d',fan:'#ff7ab8'}[v.role]||'#c9c9d4');
 }
+// ---------- era progression: garage -> startup -> public corp -> megacorp ----------
+const ERAS=[{f:0},{f:5},{f:12},{f:35}];
+function eraIdx(){
+  const tf=totalFloors();
+  let e=0;
+  for(let i=0;i<ERAS.length;i++)if(tf>=ERAS[i].f)e=i;
+  return e;
+}
+function updateEra(){
+  if(!started)return;
+  const e=eraIdx();
+  if(e===curEra)return;
+  const first=curEra<0;
+  curEra=e;
+  eraSig='';
+  if(first)return;
+  toast(Tf('eraUpT',T('era'+e)));
+  slackMsg('SYS',Tf('eraUpS',T('era'+e)));
+  confetti(worldRight()/2,-totalFloors()*FH);
+  sfx('mile');
+}
+// ---------- expeditions: risky squads, high rewards ----------
+const EXPS=[
+  {k:'boneyard',cost:120e3,dur:30,risk:0.15,rbt:0,rFund:0,  rComp:0, rGpu:250,minF:4},
+  {k:'cache',   cost:200e3,dur:45,risk:0.25,rbt:0,rFund:0,  rComp:14,rGpu:0,  minF:6},
+  {k:'archive', cost:260e3,dur:60,risk:0.30,rbt:6,rFund:0,  rComp:0, rGpu:0,  minF:8},
+  {k:'patent',  cost:400e3,dur:75,risk:0.40,rbt:2,rFund:900e3,rComp:0,rGpu:0, minF:10},
+  {k:'auction', cost:550e3,dur:90,risk:0.45,rbt:0,rFund:400e3,rComp:6,rGpu:400,minF:14},
+  {k:'moonshot',cost:700e3,dur:120,risk:0.55,rbt:14,rFund:250e3,rComp:0,rGpu:0, minF:18}
+];
+function expName(d){return T('exp_'+d.k);}
+function expSquad(){
+  const cand=agents.filter(function(a){return a.role==='researcher'&&a.dying<=0&&!a.onExp&&!a.rogue;});
+  cand.sort(function(a,b){return b.eff-a.eff;});
+  return cand.slice(0,3);
+}
+function launchExp(k){
+  if(!started||exp)return;
+  const d=EXPS.filter(function(x){return x.k===k;})[0];
+  if(!d)return;
+  if(totalFloors()<d.minF){toast(T('expLocked'));return;}
+  const sq=expSquad();
+  if(sq.length<2){toast(T('expNeed'));return;}
+  if(funding<d.cost){toast(T('noFunding'));return;}
+  funding-=d.cost;
+  for(let i=0;i<sq.length;i++){sq[i].onExp=true;sq[i].bubble=null;sq[i].q=[];sq[i].qi=0;sq[i].state='idle';}
+  exp={k:k,t:d.dur,dur:d.dur,sqA:sq};
+  toast(Tf('expLaunched',expName(d),d.dur));
+  slackMsg('SYS',Tf('expSlack',expName(d),sq.length,d.dur));
+  sfx('build');
+  hudCd=0;
+}
+function resolveExp(){
+  const d=EXPS.filter(function(x){return x.k===exp.k;})[0];
+  const sq=exp.sqA||[];
+  const alive=sq.filter(function(a){return agents.indexOf(a)>=0;});
+  const p=clamp(0.88-d.risk*1.1+(alive.length-1)*0.04,0.3,0.95);
+  const roll=Math.random();
+  const ok=roll<p,part=!ok&&roll<p+0.28;
+  const nm=expName(d);
+  let msg;
+  if(ok||part){
+    const m=ok?1:0.5;
+    const parts=[];
+    if(d.rFund){const g=Math.round(d.rFund*m*(1+0.25*prestige));funding+=g;parts.push('+$'+fmt(g));}
+    if(d.rbt){const b=Math.max(1,Math.round(d.rbt*m));breakthroughs+=b;parts.push('+'+b+' \uD83D\uDCA1');}
+    if(d.rComp){const c=Math.round(d.rComp*m);compute+=c;parts.push('+'+c+' PF');}
+    if(d.rGpu){const gp=Math.round(d.rGpu*m);gpuStock=Math.min(gpuCap,gpuStock+gp);parts.push('+'+gp+' GPUs');}
+    for(let i=0;i<alive.length;i++){alive[i].onExp=false;if(ok)alive[i].morale=clamp(alive[i].morale+10,0,100);}
+    msg=Tf(ok?'expWin':'expPart',nm,parts.join(', '));
+    sfx(ok?'cash':'blip');
+  }else{
+    for(let i=0;i<alive.length;i++){alive[i].onExp=false;alive[i].morale=clamp(alive[i].morale-20,0,100);alive[i].hallu+=1;}
+    msg=Tf('expFail',nm);
+    sfx('blip');
+  }
+  for(let i=0;i<alive.length;i++){
+    const a=alive[i];
+    a.q=[];a.qi=0;a.state='idle';a.floorF=Math.round(a.floorF);
+    const b=buildings[a.b];
+    if(b)a.x=clamp(a.x,b.x0+8,b.x0+b.w-8);
+  }
+  toast(msg);slackMsg('SYS',msg);
+  confetti(worldRight()/2,-FH*3);
+  exp=null;expCd=90+rnd(0,60);
+  hudCd=0;
+}
+function updateExp(dt){
+  if(!exp)return;
+  exp.t-=dt;
+  if(exp.t<=0)resolveExp();
+}
+// ---------- crisis chains: multi-stage emergent disasters ----------
+const CRISIS_CHAINS=[
+  {k:'rogue',minF:10,cond:function(c){return c.alg<35;},
+   stages:[
+     {t:9, inc:0.5,comp:1,  mit:{cost:150e3,type:'safety', n:1}},
+     {t:12,inc:0.7,comp:0.5,mit:{cost:250e3,type:'safety', n:2}}
+   ]},
+  {k:'prblow',minF:8,cond:function(){return true;},
+   stages:[
+     {t:10,inc:0.4,comp:1,mit:{cost:100e3,type:'pr',n:1}},
+     {t:10,inc:0.8,comp:1,mit:{cost:200e3,type:'pr',n:2}}
+   ]},
+  {k:'blackout',minF:14,cond:function(c){return c.hot>=3||c.gpuPct<0.15;},
+   stages:[
+     {t:8, inc:1,  comp:0.4,mit:{cost:120e3,type:'cooling',n:2}},
+     {t:12,inc:0.6,comp:0.3,mit:{cost:220e3,type:'cooling',n:3}}
+   ]}
+];
+function crisisDef(k){return CRISIS_CHAINS.filter(function(x){return x.k===k;})[0];}
+function crisisHot(){
+  const ra=racksAll();
+  let n=0;
+  for(let i=0;i<ra.length;i++)if(ra[i].r.heat>90)n++;
+  return n;
+}
+function countFloorType(t){
+  let n=0;
+  for(let i=0;i<buildings.length;i++){const b=buildings[i];if(!b.unlocked)continue;
+    for(let j=0;j<b.floors.length;j++)if(b.floors[j].type===t)n++;}
+  return n;
+}
+function startCrisis(ch){
+  crisis={k:ch.k,st:0,t:ch.stages[0].t,mit:false};
+  crisisSig='';
+  toast('\uD83D\uDEA8 '+T('cr_'+ch.k+'_1T'));
+  slackMsg('SYS',T('cr_'+ch.k+'_1S'));
+  sfx('blip');
+  hudCd=0;
+}
+function advanceCrisis(){
+  const cd=crisisDef(crisis.k);
+  crisis.st++;crisis.mit=false;crisisSig='';
+  if(crisis.st>=cd.stages.length){
+    toast(Tf('crEndT',T('cr_'+crisis.k+'_N')));
+    slackMsg('SYS',Tf('crEndS',T('cr_'+crisis.k+'_N')));
+    crisis=null;crisisCd=140+rnd(0,100);
+    confetti(worldRight()/2,-FH*2);
+    sfx('cash');
+  }else{
+    crisis.t=cd.stages[crisis.st].t;
+    toast('\uD83D\uDEA8 '+T('cr_'+crisis.k+'_'+(crisis.st+1)+'T'));
+    slackMsg('SYS',T('cr_'+crisis.k+'_'+(crisis.st+1)+'S'));
+    sfx('blip');
+  }
+  hudCd=0;
+}
+function mitigateCrisis(){
+  if(!crisis)return;
+  const cd=crisisDef(crisis.k);
+  if(!cd)return;
+  const sg=cd.stages[crisis.st];
+  if(!sg.mit){toast(T('mitNoRes'));return;}
+  const have=sg.mit.type==='safety'?countRole('safety'):countFloorType(sg.mit.type);
+  if(funding<sg.mit.cost){toast(T('mitNoFund'));return;}
+  if(have<sg.mit.n){toast(T('mitNoRes'));return;}
+  funding-=sg.mit.cost;
+  slackMsg('SYS',Tf('mitDone',fmt(sg.mit.cost)));
+  advanceCrisis();
+}
+function crisisTick(dt){
+  if(crisis){crisis.t-=dt;if(crisis.t<=0)advanceCrisis();return;}
+  if(!started||totalFloors()<8)return;
+  crisisCd-=dt;
+  if(crisisCd>0)return;
+  crisisCd=120+rnd(0,120);
+  if(Math.random()>=0.55)return;
+  const cc={alg:alignment,hot:crisisHot(),gpuPct:gpuCap>0?gpuStock/gpuCap:1};
+  const elig=CRISIS_CHAINS.filter(function(c){return totalFloors()>=c.minF&&c.cond(cc);});
+  if(elig.length)startCrisis(pick(elig));
+}
 function drawFloorDynamic(b,fl,t){
   const g=ctx;
   const yTop=-(fl.idx+1)*FH;
@@ -2174,6 +2481,7 @@ function valuation(){
   return funding+compute*120+agents.length*25000+totalFloors()*75000+breakthroughs*500000+prestige*2e6;
 }
 function agentStatus(a){
+  if(a.onExp)return[T('stExp'),'#8ad0ff'];
   if(a.rogue)return[T('stRogue'),'#ff5e5e'];
   if(a.dying>0)return[T('stOut'),'#ff5e5e'];
   if(a.state==='work')return a.workKind==='type'?[T('stType'),'#8df08d']:[T('stSip'),'#ffd23e'];
@@ -2222,6 +2530,44 @@ function updateHUD(){
       rs.innerHTML=h;
     }
   }
+  const xp=document.getElementById('exp');
+  if(xp.style.display==='block'&&started){
+    const sig=lang+'|'+(exp?exp.k+':'+Math.ceil(exp.t):'idle')+'|'+Math.round(funding/1000)+'|'+totalFloors();
+    if(sig!==expSig){
+      expSig=sig;
+      let h='<b style="color:#8ad0ff">'+T('expTitle')+'</b>';
+      if(exp){
+        const d=EXPS.filter(function(x){return x.k===exp.k;})[0];
+        h+='<br/>'+esc(expName(d))+' \u00B7 <span style="color:#ffd23e">'+Tf('expAway',Math.ceil(exp.t))+'</span>';
+      }else{
+        for(let i=0;i<EXPS.length;i++){
+          const d=EXPS[i];
+          const locked=totalFloors()<d.minF,afford=funding>=d.cost;
+          h+='<br/><button class="btn" style="'+(locked||!afford?'opacity:.55;':'')+'" '+(locked||!afford?'':'onclick="launchExp(\''+d.k+'\')"')+'>'+
+            esc(expName(d))+' <span style="color:#ffd23e">$'+fmt(d.cost)+'</span><br/>'+
+            '<span style="color:#7d8bab;font-size:9px">'+Tf('expMeta',d.dur,Math.round(d.risk*100))+(d.rFund?' \u00B7 +$'+fmt(d.rFund):'')+(d.rbt?' \u00B7 +'+d.rbt+'\uD83D\uDCA1':'')+(d.rComp?' \u00B7 +'+d.rComp+' PF':'')+(d.rGpu?' \u00B7 +'+d.rGpu+' GPUs':'')+'</span></button>';
+        }
+      }
+      xp.innerHTML=h;
+    }
+  }
+  const cbx=document.getElementById('crisisbox');
+  if(crisis&&started){
+    const cd=crisisDef(crisis.k);
+    if(cd){
+      const sg=cd.stages[crisis.st];
+      const sig=crisis.k+':'+crisis.st+':'+Math.ceil(crisis.t);
+      if(sig!==crisisSig){
+        crisisSig=sig;
+        document.getElementById('crisisTitle').textContent='\uD83D\uDEA8 '+T('cr_'+crisis.k+'_N')+' \u00B7 '+Tf('crStage',crisis.st+1,cd.stages.length);
+        document.getElementById('crisisText').textContent=Tf('crTimer',Math.ceil(crisis.t))+' \u00B7 '+T('cr_'+crisis.k+'_'+(crisis.st+1)+'T');
+        const mb=document.getElementById('crisisMit');
+        mb.style.display=sg.mit?'':'none';
+        if(sg.mit)mb.textContent=Tf('mitBtn',fmt(sg.mit.cost));
+      }
+      cbx.style.display='block';
+    }
+  }else cbx.style.display='none';
   const ap=document.getElementById('achv');
   if(ap.style.display==='block'&&started){
     let unlocked=0;
@@ -2250,6 +2596,7 @@ function updateHUD(){
     '\uD83D\uDC65 '+T('agents')+': <b>'+agents.length+'/'+MAX_AGENTS+'</b> &nbsp; \uD83C\uDFE2 '+T('floors')+': <b>'+totalFloors()+'</b><br/>'+
     '\uD83D\uDCA1 '+T('breakthroughs')+': <b>'+breakthroughs+'</b> &nbsp; \uD83D\uDD24 '+T('tokens')+': <b>'+fmt(tokens)+'</b>'+
     (started?'<br/>\uD83D\uDDA5 '+T('gpuStockL')+': <b style="color:'+(gpuStock<gpuCap*0.15?'#ff5e5e':'#8df08d')+'">'+Math.round(gpuStock)+'</b>/'+Math.round(gpuCap):'')+
+    (started?' &nbsp; \uD83C\uDFDB '+T('era')+': <b>'+T('era'+Math.max(0,curEra))+'</b>':'')+
     (prestige>0?'<br/>\uD83D\uDE80 '+T('hype')+': <b>x'+(1+0.25*prestige).toFixed(2)+'</b>':'');
   const bp=document.getElementById('bPrestige');
   bp.style.display=(totalFloors()>=35||prestige>0)?'':'none';
@@ -2452,6 +2799,9 @@ document.getElementById('bRivals').onclick=function(){
   const ap=document.getElementById('achv');
   ap.style.display='none';
   document.getElementById('bAchv').classList.remove('active');
+  const xp=document.getElementById('exp');
+  xp.style.display='none';
+  document.getElementById('bExp').classList.remove('active');
   const rp=document.getElementById('rivals');
   const on=rp.style.display!=='block';
   rp.style.display=on?'block':'none';
@@ -2465,6 +2815,9 @@ document.getElementById('bResearch').onclick=function(){
   const ap=document.getElementById('achv');
   ap.style.display='none';
   document.getElementById('bAchv').classList.remove('active');
+  const xp=document.getElementById('exp');
+  xp.style.display='none';
+  document.getElementById('bExp').classList.remove('active');
   const rs=document.getElementById('research');
   const on=rs.style.display!=='block';
   rs.style.display=on?'block':'none';
@@ -2479,6 +2832,9 @@ document.getElementById('bAchv').onclick=function(){
   const rs=document.getElementById('research');
   rs.style.display='none';
   document.getElementById('bResearch').classList.remove('active');
+  const xp=document.getElementById('exp');
+  xp.style.display='none';
+  document.getElementById('bExp').classList.remove('active');
   const ap=document.getElementById('achv');
   const on=ap.style.display!=='block';
   ap.style.display=on?'block':'none';
@@ -2486,6 +2842,24 @@ document.getElementById('bAchv').onclick=function(){
   this.classList.toggle('active',on);
   hudCd=0;
 };
+document.getElementById('bExp').onclick=function(){
+  const rp=document.getElementById('rivals');
+  rp.style.display='none';
+  document.getElementById('bRivals').classList.remove('active');
+  const rs=document.getElementById('research');
+  rs.style.display='none';
+  document.getElementById('bResearch').classList.remove('active');
+  const ap=document.getElementById('achv');
+  ap.style.display='none';
+  document.getElementById('bAchv').classList.remove('active');
+  const xp=document.getElementById('exp');
+  const on=xp.style.display!=='block';
+  xp.style.display=on?'block':'none';
+  expSig='';
+  this.classList.toggle('active',on);
+  hudCd=0;
+};
+document.getElementById('crisisMit').onclick=mitigateCrisis;
 document.getElementById('bExport').onclick=exportSave;
 document.getElementById('bImport').onclick=importSave;
 document.getElementById('raidPay').onclick=function(){resolveRaid(true);};
@@ -2532,6 +2906,7 @@ function doPrestige(){
   for(let i=0;i<rivals.length;i++){rivals[i].val*=0.15;rivals[i].comp*=0.3;}
   spies=[];raid=null;
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
+  exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';
   initWorld();
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[0]);
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[1]);
@@ -2560,6 +2935,7 @@ function syncButtons(){
   document.getElementById('bRivals').textContent=T('bRivals');
   document.getElementById('bResearch').textContent=T('bResearch');
   document.getElementById('bAchv').textContent=T('bAchv');
+  document.getElementById('bExp').textContent=T('bExp');
   document.getElementById('bExport').textContent=T('bExport');
   document.getElementById('bImport').textContent=T('bImport');
   const br=document.getElementById('bReset');
@@ -2622,6 +2998,8 @@ function saveGame(){
     st:JSON.parse(JSON.stringify(stats)),
     ach:JSON.parse(JSON.stringify(achv)),
     ts:Date.now(),li:Math.round(lastIncome),lt:Math.round(lastTok),gs:Math.round(gpuStock),
+    ex:exp?{k:exp.k,t:Math.round(exp.t),n:(exp.sqA||[]).length}:null,
+    cr:crisis?{k:crisis.k,st:crisis.st,t:Math.round(crisis.t)}:null,
     miles:MILESTONES.map(function(m){return !!m.done;}),
     bs:buildings.map(function(b){return{u:b.unlocked,fs:b.floors.map(function(f){
       return{t:f.type,rs:f.racks.map(function(r){return[r.heat,r.taped?1:0];})};})};}),
@@ -2642,6 +3020,7 @@ function applySave(data){
   if(data.lang==='pt'||data.lang==='en'||data.lang==='es')lang=data.lang;
   gpuStock=(typeof data.gs==='number'&&isFinite(data.gs))?clamp(data.gs,0,99999):120;
   shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
+  exp=null;crisis=null;crisisCd=100;expCd=60;curEra=-1;expSig='';crisisSig='';
   agents=[];particles=[];slack=[];selected=null;hideInfo();
   initRivals();spies=[];raid=null;
   incidentCd=20;hrCd=0;vcCd=0;capWarned=false;
@@ -2699,6 +3078,20 @@ function applySave(data){
     const d=deskByKey(s.hm);
     if(d&&!d.agent){a.home=d;d.agent=a;a.mult=deskFloorObj(d).def.mult||1;}
   }
+  if(data.ex&&typeof data.ex.t==='number'&&data.ex.t>0){
+    const d=EXPS.filter(function(x){return x.k===data.ex.k;})[0];
+    if(d&&data.ex.t<=d.dur){
+      const sq=expSquad().slice(0,Math.max(1,Math.min(3,data.ex.n||2)));
+      for(let i=0;i<sq.length;i++){sq[i].onExp=true;sq[i].q=[];sq[i].qi=0;sq[i].state='idle';}
+      exp={k:d.k,t:data.ex.t,dur:d.dur,sqA:sq};
+    }
+  }
+  if(data.cr&&typeof data.cr.t==='number'&&data.cr.t>0){
+    const cd=crisisDef(data.cr.k);
+    if(cd&&data.cr.st>=0&&data.cr.st<cd.stages.length){
+      crisis={k:data.cr.k,st:data.cr.st,t:Math.min(data.cr.t,cd.stages[data.cr.st].t),mit:false};
+    }
+  }
   document.getElementById('start').style.display='none';
   started=true;paused=false;
   cam.x=buildings[0].x0+buildings[0].w/2;cam.y=-60;
@@ -2746,6 +3139,7 @@ function startGame(){
   paused=false;autoBuild=false;prestige=0;activeEvent=null;
   initRivals();spies=[];raid=null;resetUpgrades();resetStats();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
+  exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';
   initWorld();
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[0]);
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[1]);
@@ -2784,6 +3178,7 @@ function resetGame(){
   prestige=0;activeEvent=null;
   initRivals();spies=[];raid=null;resetUpgrades();resetStats();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
+  exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';
   initWorld();
   spawnAgent('researcher',0,0,buildings[0].floors[0].desks[0]);
   spawnAgent('infra',0,0,null);

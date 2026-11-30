@@ -37,6 +37,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 | **Localization** | Full **EN / PT-BR** toggle (start screen + HUD flags) |
 | **Audio** | Procedural WebAudio SFX (build, cash, milestone, blip), mute toggle |
 | **Saving** | Autosaves to `localStorage` every 20s; Continue button on the title screen |
+| **Offline progress** | Agents keep grinding while the tab is closed: on load you earn **40% of your live income & token rates** for the time away, capped at **8 hours**. Catch-up toast + Slack report show exactly what your lab produced while you were gone (short absences <1 min earn nothing) |
 | **Agent cap** | 140 agents |
 
 ### Controls
@@ -66,7 +67,7 @@ Ideas under consideration, roughly in priority order:
 - ~~Rival labs~~ ✅ **Shipped** — 4 parody rivals, market-share leaderboard, talent raids, weights leaks, trench-coat spies
 - ~~Research/upgrade tree~~ ✅ **Shipped** — spend breakthroughs on 5 permanent multipliers (persist through spin-offs)
 - ~~Achievements panel~~ ✅ **Shipped** — 10 achievements tracking absurd lifetime stats (agents fired, hires, paperclips ordered, papers published, tokens, spies caught, incidents survived, peak valuation)
-- **Offline progress** — agents keep grinding while the tab is closed, with a catch-up report
+- ~~Offline progress~~ ✅ **Shipped** — agents grind at 40% efficiency while the tab is closed (8h cap), with a catch-up toast + Slack report on return
 - **Save export/import** — copy-paste save codes for sharing runs
 - **More languages** — the i18n layer is ready for a third locale
 - **Event weighting** — bias world events by day/night cycle and company era

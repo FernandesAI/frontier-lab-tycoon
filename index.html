@@ -249,6 +249,10 @@ en:{
   bAchv:'\uD83C\uDFC5 Achievements',
   achvTitle:'\uD83C\uDFC5 ACHIEVEMENTS',
   achUnlocked:'\uD83C\uDFC5 ACHIEVEMENT UNLOCKED: {0}',
+  offlineHm:'{0}h {1}m',
+  offlineM:'{0}m',
+  offlineToast:'Back online! Your agents kept grinding for {0}: +${1} funding, +{2} tokens (40% idle efficiency).',
+  offlineSlack:'Welcome back! Offline grind: +${1} funding, +{2} tokens over {0}.',
   incidentToast:'\uD83D\uDEA8 ALIGNMENT INCIDENT! -$',
   saveLoaded:'Save loaded. The agents pretend to remember you.',
   saveToast:'Save loaded. Back to the grind.',
@@ -356,6 +360,10 @@ pt:{
   bAchv:'\uD83C\uDFC5 Conquistas',
   achvTitle:'\uD83C\uDFC5 CONQUISTAS',
   achUnlocked:'\uD83C\uDFC5 CONQUISTA DESBLOQUEADA: {0}',
+  offlineHm:'{0}h {1}min',
+  offlineM:'{0}min',
+  offlineToast:'De volta! Seus agentes continuaram trabalhando por {0}: +${1} de funding, +{2} tokens (40% de efici\u00EAncia ociosa).',
+  offlineSlack:'Bem-vindo de volta! Trampo offline: +${1} de funding, +{2} tokens em {0}.',
   incidentToast:'\uD83D\uDEA8 INCIDENTE DE ALINHAMENTO! -$',
   saveLoaded:'Save carregado. Os agentes fingem lembrar de voc\u00EA.',
   saveToast:'Save carregado. De volta ao trampo.',
@@ -571,7 +579,7 @@ let funding=25e3, compute=5, alignment=70, breakthroughs=0, tokens=0;
 let buildings=[], agents=[], particles=[], selected=null;
 const bridgeFloor=2;
 let hrCd=0, vcCd=0, incidentCd=20, globT=0, hudCd=0, saveCd=20, capWarned=false;
-let prestige=0, activeEvent=null, eventCd=30, nightF=0, lastIncome=0;
+let prestige=0, activeEvent=null, eventCd=30, nightF=0, lastIncome=0, lastTok=0;
 let rivals=[], rivalCd=45, spyCd=90, spies=[], raid=null;
 let upgrades={rag:0,terms:0,barista:0,sched:0,amb:0}, researchSig='';
 let stats={fired:0,hires:0,paperclips:0,bt:0,tokens:0,spins:0,spies:0,incidents:0,maxVal:0}, achv={}, achvSig='';
@@ -1260,14 +1268,15 @@ function econ(dt){
   compute+=compOut*dt;
   let income=prF*45*(1+0.25*prestige); // hype department sells the vision
   const allBoost=(activeEvent&&activeEvent.k==='allhands')?0.15:0;
+  let tokR=0;
   for(let i=0;i<agents.length;i++){
     const a=agents[i];
     if(a.role!=='researcher'||a.dying>0)continue;
     const working=a.state==='work';
     const eff2=a.eff*(1+allBoost);
     income+=(working?95:25)*eff2*(a.mult||1);
-    const tk=(working?6:1)*eff2*(a.mult||1)*dt*(activeEvent&&activeEvent.k==='leak'?0.7:1);
-    tokens+=tk;stats.tokens+=tk;
+    const tr=(working?6:1)*eff2*(a.mult||1)*(activeEvent&&activeEvent.k==='leak'?0.7:1);
+    tokens+=tr*dt;stats.tokens+=tr*dt;tokR+=tr;
     if(working&&Math.random()<0.005*dt*a.eff){
       breakthroughs++;stats.bt++;
       const bonus=8000*(a.mult||1)*(1+totalFloors()*0.06);
@@ -1280,7 +1289,7 @@ function econ(dt){
   }
   if(activeEvent&&activeEvent.k==='viral')income*=2;
   if(activeEvent&&activeEvent.k==='winter')income*=0.5;
-  lastIncome=income;
+  lastIncome=income;lastTok=tokR;
   funding+=income*dt;
   // alignment
   const safety=countRole('safety');
@@ -1454,6 +1463,10 @@ function toast(t){
   el.textContent=t;el.style.opacity=1;
   if(toastTimer)clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){el.style.opacity=0;},3800);
+}
+function fmtDur(s){
+  const h=Math.floor(s/3600),m=Math.floor((s%3600)/60);
+  return h>0?Tf('offlineHm',h,m):Tf('offlineM',m);
 }
 
 // ---------- i18n DOM sync ----------
@@ -2246,6 +2259,7 @@ function saveGame(){
     up:JSON.parse(JSON.stringify(upgrades)),
     st:JSON.parse(JSON.stringify(stats)),
     ach:JSON.parse(JSON.stringify(achv)),
+    ts:Date.now(),li:Math.round(lastIncome),lt:Math.round(lastTok),
     miles:MILESTONES.map(function(m){return !!m.done;}),
     bs:buildings.map(function(b){return{u:b.unlocked,fs:b.floors.map(function(f){
       return{t:f.type,rs:f.racks.map(function(r){return[r.heat,r.taped?1:0];})};})};}),
@@ -2325,7 +2339,23 @@ function applySave(data){
   cam.x=buildings[0].x0+buildings[0].w/2;cam.y=-60;
   syncButtons();applyLang();refreshTicker();
   slackMsg('SYS',T('saveLoaded'));
-  toast(T('saveToast'));
+  let offline=false;
+  if(typeof data.ts==='number'&&data.ts>0){
+    const away=Math.min(Math.max(0,(Date.now()-data.ts)/1000),28800);
+    if(away>=60){
+      const gain=(typeof data.li==='number'?Math.max(0,data.li):0)*away*0.4;
+      const tgain=(typeof data.lt==='number'?Math.max(0,data.lt):0)*away*0.4;
+      if(gain>0||tgain>0){
+        funding+=gain;tokens+=tgain;stats.tokens+=tgain;
+        const dur=fmtDur(away);
+        slackMsg('SYS',Tf('offlineSlack',dur,fmt(gain),fmt(tgain)));
+        toast(Tf('offlineToast',dur,fmt(gain),fmt(tgain)));
+        sfx('mile');
+        offline=true;
+      }
+    }
+  }
+  if(!offline)toast(T('saveToast'));
   return true;
 }
 

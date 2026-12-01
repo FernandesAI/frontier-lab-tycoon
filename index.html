@@ -63,7 +63,7 @@
   #startBtn{font-size:14px;padding:8px 22px;border-color:#8df08d;color:#8df08d;}
   #continueBtn{display:none;font-size:12px;padding:8px 16px;border-color:#ffd23e;color:#ffd23e;margin-left:8px;}
   #startTip{font-size:10px;color:#5d688a;margin-top:14px;line-height:1.6;}
-  #rivals,#research,#achv,#exp,#needs,#fin,#chal{max-height:52vh;overflow-y:auto;max-width:46vw;}
+  #rivals,#research,#achv,#exp,#needs,#fin,#chal,#comm{max-height:52vh;overflow-y:auto;max-width:46vw;}
   @media (max-width:1699px){
     #company{font-size:14px;}
     #valuation{font-size:18px;}
@@ -159,6 +159,7 @@
       <button class="btn" id="bOverlay" title="Floor throughput & logistics overlay">&#128202; Overlay</button>
       <button class="btn" id="bInvite" title="Invite a visitor tour">&#128222; Invite Tour</button>
       <button class="btn" id="bChal" title="Weekly challenge: seeded scenario, best-time leaderboard">&#127919; Challenge</button>
+      <button class="btn" id="bComm" title="Community: lab card leaderboard & blueprint gallery">&#128101; Community</button>
       <button class="btn" id="bExport" title="Export save code">&#128228; Save</button>
       <button class="btn" id="bImport" title="Import save code">&#128229; Load</button>
       <button class="btn" id="bBpExp" title="Export campus blueprint code">&#128208; Layout</button>
@@ -177,6 +178,7 @@
 <div class="panel" id="needs"></div>
 <div class="panel" id="fin"></div>
 <div class="panel" id="chal"></div>
+<div class="panel" id="comm"></div>
 <div class="panel" id="crisisbox"><b id="crisisTitle" style="color:#ff5e5e"></b><br/><span id="crisisText" style="font-size:11px;color:#9aa5c6"></span><br/><button class="btn" id="crisisMit"></button></div>
 <div id="toast"></div>
 <div class="panel" id="raidbox"><b id="raidTitle" style="color:#ff5e5e"></b><br/><span id="raidText" style="font-size:11px;color:#9aa5c6"></span><br/><button class="btn" id="raidPay"></button> <button class="btn" id="raidWalk"></button></div>
@@ -344,6 +346,13 @@ en:{
   chN1:'Hyper Rivals',chD1:'Rivals grow 50% faster. Reach a $50M valuation.',
   chN2:'Underdog',chD2:'Income \u221225%. Reach a $10M valuation.',
   chN3:'Morale Sprint',chD3:'Morale burns 50% faster. Reach a $5M valuation.',
+  commBtn:'\uD83D\uDC65 Community',commTitle:'\uD83D\uDC65 COMMUNITY',
+  commLb:'Lab leaderboard \u2014 shared lab cards',
+  commExp:'\uD83E\uDEAA Export Lab Card',commImp:'\uD83D\uDEE5 Import Lab Card',
+  commGal:'\uD83D\uDCD0 Blueprint gallery',
+  commGalEmpty:'No saved blueprints yet \u2014 export one with \uD83D\uDCD0 Layout.',
+  labExpT:'Your lab card \u2014 share this code:',labImpT:'Paste a lab card code:',
+  labImpOk:'\uD83D\uDEE5 {0} joined the leaderboard!',labImpBad:'Invalid lab card code.',
   bpExpT:'Campus blueprint code \u2014 share it with friends!',bpImpT:'Paste a campus blueprint code:',
   bpBad:'Invalid blueprint code',bpNoFund:'Not enough funding for this blueprint \u2014 need {0}',
   bpOk:'Blueprint applied \u2014 {0} floor(s) built for {1}',bpSync:'Campus already matches this blueprint',
@@ -563,6 +572,13 @@ pt:{
   chN1:'Rivais Hiperativos',chD1:'Rivais crescem 50% mais r\u00E1pido. Alcance $50M.',
   chN2:'Azar\u00E3o',chD2:'Receita \u221225%. Alcance $10M.',
   chN3:'Corrida de Moral',chD3:'Moral queima 50% mais r\u00E1pido. Alcance $5M.',
+  commBtn:'\uD83D\uDC65 Comunidade',commTitle:'\uD83D\uDC65 COMUNIDADE',
+  commLb:'Placar de labs \u2014 cart\u00F5es compartilhados',
+  commExp:'\uD83E\uDEAA Exportar Cart\u00E3o',commImp:'\uD83D\uDEE5 Importar Cart\u00E3o',
+  commGal:'\uD83D\uDCD0 Galeria de Blueprints',
+  commGalEmpty:'Nenhum blueprint salvo \u2014 exporte um com \uD83D\uDCD0 Layout.',
+  labExpT:'Seu cart\u00E3o de lab \u2014 compartilhe este c\u00F3digo:',labImpT:'Cole um c\u00F3digo de cart\u00E3o de lab:',
+  labImpOk:'\uD83D\uDEE5 {0} entrou no placar!',labImpBad:'C\u00F3digo de cart\u00E3o inv\u00E1lido.',
   bpExpT:'C\u00F3digo de planta do campus \u2014 compartilhe com os amigos!',bpImpT:'Cole um c\u00F3digo de planta do campus:',
   bpBad:'C\u00F3digo de planta inv\u00E1lido',bpNoFund:'Financiamento insuficiente para esta planta \u2014 faltam {0}',
   bpOk:'Planta aplicada \u2014 {0} andar(es) constru\u00EDdos por {1}',bpSync:'O campus j\u00E1 corresponde a esta planta',
@@ -782,6 +798,13 @@ es:{
   chN1:'Rivales Hiperactivos',chD1:'Los rivales crecen 50% m\u00E1s r\u00E1pido. Alcanza $50M.',
   chN2:'El D\u00E9bil',chD2:'Ingresos \u221225%. Alcanza $10M.',
   chN3:'Sprint de Moral',chD3:'La moral se quema 50% m\u00E1s r\u00E1pido. Alcanza $5M.',
+  commBtn:'\uD83D\uDC65 Comunidad',commTitle:'\uD83D\uDC65 COMUNIDAD',
+  commLb:'Clasificaci\u00F3n de labs \u2014 tarjetas compartidas',
+  commExp:'\uD83E\uDEAA Exportar Tarjeta',commImp:'\uD83D\uDEE5 Importar Tarjeta',
+  commGal:'\uD83D\uDCD0 Galer\u00EDa de Blueprints',
+  commGalEmpty:'A\u00FAn no hay blueprints guardados \u2014 exporta uno con \uD83D\uDCD0 Dise\u00F1o.',
+  labExpT:'Tu tarjeta de lab \u2014 comparte este c\u00F3digo:',labImpT:'Pega un c\u00F3digo de tarjeta de lab:',
+  labImpOk:'\uD83D\uDEE5 \u00A1{0} entr\u00F3 en la clasificaci\u00F3n!',labImpBad:'C\u00F3digo de tarjeta inv\u00E1lido.',
   bpExpT:'\u00A1C\u00F3digo de plano del campus: comp\u00E1rtelo con amigos!',bpImpT:'Pega un c\u00F3digo de plano del campus:',
   bpBad:'C\u00F3digo de plano no v\u00E1lido',bpNoFund:'Fondos insuficientes para este plano \u2014 faltan {0}',
   bpOk:'Plano aplicado \u2014 {0} piso(s) construidos por {1}',bpSync:'El campus ya coincide con este plano',
@@ -996,7 +1019,7 @@ const CHALLENGES=[
   {k:'sprint',target:5e6,md:1.5,n:'chN3',d:'chD3'}
 ];
 function challengeFor(wk){return CHALLENGES[(Math.imul(wk,2654435761)>>>0)%CHALLENGES.length];}
-let ch=null,chSig='',chalM={inc:1,md:1};
+let ch=null,chSig='',chalM={inc:1,md:1},commSig='';
 function chTpl(){return ch?CHALLENGES.filter(function(c){return c.k===ch.k;})[0]:null;}
 function bestFor(wk){try{const b=JSON.parse(localStorage.getItem('flt_best_v1')||'{}');return typeof b[wk]==='number'?b[wk]:null;}catch(e){return null;}}
 function recordBest(wk,t){try{const b=JSON.parse(localStorage.getItem('flt_best_v1')||'{}');if(typeof b[wk]!=='number'||t<b[wk]){b[wk]=Math.round(t);localStorage.setItem('flt_best_v1',JSON.stringify(b));return true;}}catch(e){}return false;}
@@ -2248,6 +2271,7 @@ function applyLang(){
   document.getElementById('bTop').innerHTML=T('bTop');
   document.getElementById('bGround').innerHTML=T('bGround');
   document.getElementById('bChal').innerHTML=T('chalBtn');
+  document.getElementById('bComm').innerHTML=T('commBtn');
   if(!resetArmed)document.getElementById('bReset').textContent=T('bReset');
   if(!presArmed)document.getElementById('bPrestige').textContent=T('prestigeBtn');
   document.getElementById('tickerText').textContent=started?'':T('booting');
@@ -3117,6 +3141,28 @@ function updateHUD(){
       cp.innerHTML=h;
     }
   }
+  const cm=document.getElementById('comm');
+  if(cm.style.display==='block'&&started){
+    const labs=labsStore(),gal=bpGallery();
+    const sig=lang+'|'+Math.round(valuation()/1e5)+'|'+labs.length+'|'+labs.map(function(l){return l.n+l.v;}).join(',')+'|'+gal.length+'|'+totalFloors()+'|'+company;
+    if(sig!==commSig){
+      commSig=sig;
+      const rows=[{n:company,v:valuation(),f:totalFloors(),e:Math.max(0,curEra),me:true}];
+      for(let i=0;i<labs.length;i++)rows.push({n:labs[i].n,v:labs[i].v,f:labs[i].f,e:labs[i].e,me:false});
+      rows.sort(function(a,b){return b.v-a.v;});
+      let h='<b style="color:#8ad0ff">'+T('commTitle')+'</b><br/><span style="color:#7d8bab">'+esc(T('commLb'))+'</span>';
+      for(let i=0;i<rows.length;i++){
+        h+='<br/>'+(rows[i].me?'<b style="color:#8df08d">':'')+(i+1)+'. '+esc(rows[i].n)+' <span style="color:#ffd23e">$'+fmt(rows[i].v)+'</span> \u00B7 '+rows[i].f+' '+T('floors')+' \u00B7 '+T('era'+rows[i].e)+(rows[i].me?'</b>':'');
+      }
+      h+='<br/><button class="btn" onclick="exportLabCard()">'+T('commExp')+'</button> <button class="btn" onclick="importLabCard()">'+T('commImp')+'</button>';
+      h+='<br/><b style="color:#8ad0ff">'+T('commGal')+'</b>';
+      if(!gal.length)h+='<br/><span style="color:#7d8bab">'+T('commGalEmpty')+'</span>';
+      else for(let i=0;i<gal.length;i++){
+        h+='<br/>'+esc(gal[i].name)+' ('+gal[i].fl+'F) <button class="btn" onclick="applyGalleryBp('+i+')">'+T('bBpImp')+'</button> <button class="btn" onclick="delGalleryBp('+i+')">\u2715</button>';
+      }
+      cm.innerHTML=h;
+    }
+  }
   document.getElementById('company').textContent=company.toUpperCase();
   const ac2=alignment;
   const col=ac2>60?'#8df08d':ac2>30?'#ffd23e':'#ff5e5e';
@@ -3336,7 +3382,7 @@ document.getElementById('bSound').onclick=function(){
   syncButtons();
   if(!muted)sfx('blip');
 };
-const PANEL_DEFS=[['rivals','bRivals'],['research','bResearch'],['achv','bAchv'],['exp','bExp'],['needs','bNeeds'],['fin','bFin'],['chal','bChal']];
+const PANEL_DEFS=[['rivals','bRivals'],['research','bResearch'],['achv','bAchv'],['exp','bExp'],['needs','bNeeds'],['fin','bFin'],['chal','bChal'],['comm','bComm']];
 function closePanels(){
   for(let i=0;i<PANEL_DEFS.length;i++){
     document.getElementById(PANEL_DEFS[i][0]).style.display='none';
@@ -3348,7 +3394,7 @@ function togglePanel(id,btn){
   const open=el.style.display==='block';
   closePanels();
   if(!open){el.style.display='block';document.getElementById(btn).classList.add('active');}
-  researchSig='';achvSig='';expSig='';needsSig='';finSig='';chSig='';
+  researchSig='';achvSig='';expSig='';needsSig='';finSig='';chSig='';commSig='';
   hudCd=0;
 }
 for(let pi=0;pi<PANEL_DEFS.length;pi++){
@@ -3551,13 +3597,63 @@ function exportBlueprint(){
   if(!started)return;
   let code;
   try{code=blueprintCode();}catch(e){toast(T('saveBad'));return;}
+  try{
+    const gal=bpGallery().filter(function(g){return g.code!==code;});
+    gal.unshift({name:company,code:code,fl:totalFloors(),t:Date.now()});
+    saveGal(gal.slice(0,10));
+  }catch(e){}
   if(window.prompt)window.prompt(T('bpExpT'),code);
+}
+function bpGallery(){try{const a=JSON.parse(localStorage.getItem('flt_bp_v1')||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
+function saveGal(a){try{localStorage.setItem('flt_bp_v1',JSON.stringify(a));}catch(e){}}
+function applyGalleryBp(i){
+  const g=bpGallery()[i];
+  if(g)applyBlueprintCode(g.code);
+}
+function delGalleryBp(i){
+  const gal=bpGallery();
+  if(i>=0&&i<gal.length){gal.splice(i,1);saveGal(gal);commSig='';}
+}
+function labsStore(){try{const a=JSON.parse(localStorage.getItem('flt_labs_v1')||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
+function saveLabs(a){try{localStorage.setItem('flt_labs_v1',JSON.stringify(a));}catch(e){}}
+function labCardCode(){
+  const data={lc:1,n:company,v:Math.round(valuation()),c:Math.round(compute),f:totalFloors(),a:agents.length,e:Math.max(0,curEra),p:prestige,b:breakthroughs,t:Date.now()};
+  return btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function exportLabCard(){
+  if(!started)return;
+  let code;
+  try{code=labCardCode();}catch(e){toast(T('saveBad'));return;}
+  if(window.prompt)window.prompt(T('labExpT'),code);
+}
+function importLabCard(){
+  if(!started)return;
+  let code=null;
+  if(window.prompt)code=window.prompt(T('labImpT'));
+  if(!code)return;
+  let d=null;
+  try{d=JSON.parse(decodeURIComponent(escape(atob(code.trim().replace(/\s+/g,'')))));}catch(e){d=null;}
+  if(!d||d.lc!==1||typeof d.n!=='string'||!d.n.trim()||typeof d.v!=='number'||!isFinite(d.v)||d.v<0||typeof d.f!=='number'||!isFinite(d.f)){toast(T('labImpBad'));return;}
+  const lab={n:d.n.trim().slice(0,28),v:Math.round(d.v),c:(typeof d.c==='number'&&isFinite(d.c))?Math.round(d.c):0,
+    f:Math.max(0,Math.round(d.f)),a:(typeof d.a==='number'&&isFinite(d.a))?Math.max(0,Math.round(d.a)):0,
+    e:(typeof d.e==='number'&&d.e>=0&&d.e<ERAS.length)?Math.round(d.e):0,
+    p:(typeof d.p==='number'&&isFinite(d.p))?Math.max(0,Math.round(d.p)):0,t:Date.now()};
+  const labs=labsStore().filter(function(l){return l.n.toLowerCase()!==lab.n;});
+  labs.push(lab);labs.sort(function(a,b){return b.v-a.v;});
+  saveLabs(labs.slice(0,20));
+  commSig='';
+  toast(Tf('labImpOk',lab.n));
+  sfx('cash');
 }
 function importBlueprint(){
   if(!started)return;
   let code=null;
   if(window.prompt)code=window.prompt(T('bpImpT'));
   if(!code)return;
+  applyBlueprintCode(code);
+}
+function applyBlueprintCode(code){
+  if(!started)return;
   let d=null;
   try{d=JSON.parse(decodeURIComponent(escape(atob(code.trim().replace(/\s+/g,'')))));}catch(e){d=null;}
   if(!d||d.bp!==1||!Array.isArray(d.bs)||d.bs.length!==buildings.length){toast(T('bpBad'));return;}

@@ -406,6 +406,14 @@ en:{
   commGalEmpty:'No saved blueprints yet \u2014 export one with \uD83D\uDCD0 Layout.',
   labExpT:'Your lab card \u2014 share this code:',labImpT:'Paste a lab card code:',
   labImpOk:'\uD83D\uDEE5 {0} joined the leaderboard!',labImpBad:'Invalid lab card code.',
+  commWlb:'\uD83D\uDCC5 Weekly Valuation Board',commWlbWk:'Week #{0}',commWlbBest:'Your best: ${0}',
+  commWlbEmpty:'No snapshots this week \u2014 share yours or import a friend\u2019s.',
+  commWlbExp:'\uD83D\uDCE4 Share Snapshot',commWlbImp:'\uD83D\uDCE5 Friend Snapshot',
+  commWlbHist:'Recent weeks:',wlbExpT:'Your weekly snapshot \u2014 share this code:',
+  wlbImpT:'Paste a friend\u2019s weekly snapshot code:',
+  wlbImpOk:'\uD83D\uDCE5 {0} joined this week\u2019s board at ${1}!',wlbImpBad:'Invalid snapshot code.',
+  wlbImpOld:'That snapshot is from another week \u2014 ask your friend for a fresh one.',
+  wlbNewWeek:'\uD83D\uDCC5 New week {0}! Last week\u2019s best: ${1}',
   bpExpT:'Campus blueprint code \u2014 share it with friends!',bpImpT:'Paste a campus blueprint code:',
   bpBad:'Invalid blueprint code',bpNoFund:'Not enough funding for this blueprint \u2014 need {0}',
   bpOk:'Blueprint applied \u2014 {0} floor(s) built for {1}',bpSync:'Campus already matches this blueprint',
@@ -653,6 +661,14 @@ pt:{
   commGalEmpty:'Nenhum blueprint salvo \u2014 exporte um com \uD83D\uDCD0 Layout.',
   labExpT:'Seu cart\u00E3o de lab \u2014 compartilhe este c\u00F3digo:',labImpT:'Cole um c\u00F3digo de cart\u00E3o de lab:',
   labImpOk:'\uD83D\uDEE5 {0} entrou no placar!',labImpBad:'C\u00F3digo de cart\u00E3o inv\u00E1lido.',
+  commWlb:'\uD83D\uDCC5 Ranking Semanal de Valuation',commWlbWk:'Semana #{0}',commWlbBest:'Seu melhor: ${0}',
+  commWlbEmpty:'Nenhum snapshot nesta semana \u2014 compartilhe o seu ou importe o de um amigo.',
+  commWlbExp:'\uD83D\uDCE4 Compartilhar Snapshot',commWlbImp:'\uD83D\uDCE5 Snapshot de Amigo',
+  commWlbHist:'Semanas recentes:',wlbExpT:'Seu snapshot semanal \u2014 compartilhe este c\u00F3digo:',
+  wlbImpT:'Cole o c\u00F3digo de snapshot semanal de um amigo:',
+  wlbImpOk:'\uD83D\uDCE5 {0} entrou no ranking da semana com ${1}!',wlbImpBad:'C\u00F3digo de snapshot inv\u00E1lido.',
+  wlbImpOld:'Esse snapshot \u00E9 de outra semana \u2014 pe\u00E7a um novo ao seu amigo.',
+  wlbNewWeek:'\uD83D\uDCC5 Nova semana {0}! Melhor da semana passada: ${1}',
   bpExpT:'C\u00F3digo de planta do campus \u2014 compartilhe com os amigos!',bpImpT:'Cole um c\u00F3digo de planta do campus:',
   bpBad:'C\u00F3digo de planta inv\u00E1lido',bpNoFund:'Financiamento insuficiente para esta planta \u2014 faltam {0}',
   bpOk:'Planta aplicada \u2014 {0} andar(es) constru\u00EDdos por {1}',bpSync:'O campus j\u00E1 corresponde a esta planta',
@@ -900,6 +916,14 @@ es:{
   commGalEmpty:'A\u00FAn no hay blueprints guardados \u2014 exporta uno con \uD83D\uDCD0 Dise\u00F1o.',
   labExpT:'Tu tarjeta de lab \u2014 comparte este c\u00F3digo:',labImpT:'Pega un c\u00F3digo de tarjeta de lab:',
   labImpOk:'\uD83D\uDEE5 \u00A1{0} entr\u00F3 en la clasificaci\u00F3n!',labImpBad:'C\u00F3digo de tarjeta inv\u00E1lido.',
+  commWlb:'\uD83D\uDCC5 Tabla Semanal de Valoraci\u00F3n',commWlbWk:'Semana #{0}',commWlbBest:'Tu mejor: ${0}',
+  commWlbEmpty:'Sin snapshots esta semana \u2014 comparte el tuyo o importa el de un amigo.',
+  commWlbExp:'\uD83D\uDCE4 Compartir Snapshot',commWlbImp:'\uD83D\uDCE5 Snapshot de Amigo',
+  commWlbHist:'Semanas recientes:',wlbExpT:'Tu snapshot semanal \u2014 comparte este c\u00F3digo:',
+  wlbImpT:'Pega el c\u00F3digo de snapshot semanal de un amigo:',
+  wlbImpOk:'\uD83D\uDCE5 \u00A1{0} entr\u00F3 en la tabla semanal con ${1}!',wlbImpBad:'C\u00F3digo de snapshot inv\u00E1lido.',
+  wlbImpOld:'Ese snapshot es de otra semana \u2014 pide uno nuevo a tu amigo.',
+  wlbNewWeek:'\uD83D\uDCC5 \u00A1Nueva semana {0}! Lo mejor de la semana pasada: ${1}',
   bpExpT:'\u00A1C\u00F3digo de plano del campus: comp\u00E1rtelo con amigos!',bpImpT:'Pega un c\u00F3digo de plano del campus:',
   bpBad:'C\u00F3digo de plano no v\u00E1lido',bpNoFund:'Fondos insuficientes para este plano \u2014 faltan {0}',
   bpOk:'Plano aplicado \u2014 {0} piso(s) construidos por {1}',bpSync:'El campus ya coincide con este plano',
@@ -1114,7 +1138,7 @@ const CHALLENGES=[
   {k:'sprint',target:5e6,md:1.5,n:'chN3',d:'chD3'}
 ];
 function challengeFor(wk){return CHALLENGES[(Math.imul(wk,2654435761)>>>0)%CHALLENGES.length];}
-let ch=null,chSig='',chalM={inc:1,md:1},commSig='';
+let ch=null,chSig='',chalM={inc:1,md:1},commSig='',wlbCd=0;
 function chTpl(){return ch?CHALLENGES.filter(function(c){return c.k===ch.k;})[0]:null;}
 function bestFor(wk){try{const b=JSON.parse(localStorage.getItem('flt_best_v1')||'{}');return typeof b[wk]==='number'?b[wk]:null;}catch(e){return null;}}
 function recordBest(wk,t){try{const b=JSON.parse(localStorage.getItem('flt_best_v1')||'{}');if(typeof b[wk]!=='number'||t<b[wk]){b[wk]=Math.round(t);localStorage.setItem('flt_best_v1',JSON.stringify(b));return true;}}catch(e){}return false;}
@@ -2046,6 +2070,8 @@ function econ(dt){
   promptCd-=dt;
   if(promptCharges<ctxCharges()&&promptCd<=0){promptCharges++;if(promptCharges<ctxCharges())promptCd=ctxRecharge();else promptCd=0;}
   else if(promptCharges>=ctxCharges())promptCd=0;
+  wlbCd-=dt;
+  if(wlbCd<=0){wlbCd=15;wlbTick();}
   const racks=racksAll();
   let coolingF=0,penthouse=0,prF=0,legalF=0,boardF=0,dockF=0,whF=0,hotelN=0,daycareN=0,espN=0,solarN=0;
   for(let i=0;i<buildings.length;i++){const b=buildings[i];if(!b.unlocked)continue;
@@ -3253,8 +3279,8 @@ function updateHUD(){
   }
   const cm=document.getElementById('comm');
   if(cm.style.display==='block'&&started){
-    const labs=labsStore(),gal=bpGallery();
-    const sig=lang+'|'+Math.round(valuation()/1e5)+'|'+labs.length+'|'+labs.map(function(l){return l.n+l.v;}).join(',')+'|'+gal.length+'|'+totalFloors()+'|'+company;
+    const labs=labsStore(),gal=bpGallery(),wlb=wlbStore();
+    const sig=lang+'|'+Math.round(valuation()/1e5)+'|'+labs.length+'|'+labs.map(function(l){return l.n+l.v;}).join(',')+'|'+gal.length+'|'+totalFloors()+'|'+company+'|'+wlb.w+'|'+wlb.mine+'|'+wlb.rows.map(function(r){return r.n+r.v;}).join(',')+'|'+(wlb.hist||[]).map(function(e){return e.w+':'+e.v;}).join(',');
     if(sig!==commSig){
       commSig=sig;
       const rows=[{n:company,v:valuation(),f:totalFloors(),e:Math.max(0,curEra),me:true}];
@@ -3269,6 +3295,18 @@ function updateHUD(){
       if(!gal.length)h+='<br/><span style="color:#7d8bab">'+T('commGalEmpty')+'</span>';
       else for(let i=0;i<gal.length;i++){
         h+='<br/>'+esc(gal[i].name)+' ('+gal[i].fl+'F) <button class="btn" onclick="applyGalleryBp('+i+')">'+T('bBpImp')+'</button> <button class="btn" onclick="delGalleryBp('+i+')">\u2715</button>';
+      }
+      h+='<br/><b style="color:#8ad0ff">'+T('commWlb')+'</b> <span style="color:#7d8bab">'+Tf('commWlbWk',wlb.w)+'</span>';
+      h+='<br/><span style="color:#ffd23e">'+Tf('commWlbBest',fmt(wlb.mine))+'</span>';
+      const wrows=wlb.rows.slice().sort(function(a,b){return b.v-a.v;});
+      if(!wrows.length)h+='<br/><span style="color:#7d8bab">'+T('commWlbEmpty')+'</span>';
+      else for(let i=0;i<wrows.length;i++){
+        h+='<br/>'+(wrows[i].me?'<b style="color:#8df08d">':'')+(i+1)+'. '+esc(wrows[i].n)+' <span style="color:#ffd23e">$'+fmt(wrows[i].v)+'</span>'+(wrows[i].me?'</b>':'');
+      }
+      h+='<br/><button class="btn" onclick="wlbExport()">'+T('commWlbExp')+'</button> <button class="btn" onclick="wlbImport()">'+T('commWlbImp')+'</button>';
+      if(wlb.hist&&wlb.hist.length){
+        h+='<br/><span style="color:#7d8bab">'+T('commWlbHist')+'</span> ';
+        for(let i=0;i<wlb.hist.length&&i<4;i++)h+='W'+(wlb.hist[i].w%1000)+': <span style="color:#ffd23e">$'+fmt(wlb.hist[i].v)+'</span>'+((i<3&&i<wlb.hist.length-1)?' \u00B7 ':'');
       }
       cm.innerHTML=h;
     }
@@ -3729,6 +3767,60 @@ function delGalleryBp(i){
 }
 function labsStore(){try{const a=JSON.parse(localStorage.getItem('flt_labs_v1')||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
 function saveLabs(a){try{localStorage.setItem('flt_labs_v1',JSON.stringify(a));}catch(e){}}
+function wlbStore(){try{const a=JSON.parse(localStorage.getItem('flt_wlb_v1')||'null');if(a&&typeof a.w==='number'&&typeof a.mine==='number'&&Array.isArray(a.rows))return a;}catch(e){}return{w:weekNum(),mine:0,hist:[],rows:[]};}
+function saveWlb(a){try{localStorage.setItem('flt_wlb_v1',JSON.stringify(a));}catch(e){}}
+function wlbTick(){
+  const wk=weekNum();
+  let s=wlbStore();
+  if(s.w!==wk){
+    const prevBest=s.mine;
+    const hist=Array.isArray(s.hist)?s.hist:[];
+    if(prevBest>0){hist.unshift({w:s.w,v:prevBest});if(hist.length>8)hist.length=8;}
+    s={w:wk,mine:0,hist:hist,rows:[]};
+    saveWlb(s);
+    if(started){toast(Tf('wlbNewWeek',wk,fmt(prevBest)));slackMsg('SYS',Tf('wlbNewWeek',wk,fmt(prevBest)));}
+    commSig='';
+  }
+  const v=Math.round(valuation());
+  if(v>s.mine){
+    s.mine=v;
+    s.rows=s.rows.filter(function(r){return !r.me&&r.n.toLowerCase()!==company.toLowerCase();});
+    s.rows.push({n:company,v:v,me:1});
+    s.rows.sort(function(a,b){return b.v-a.v;});
+    s.rows=s.rows.slice(0,20);
+    saveWlb(s);
+    commSig='';
+  }
+}
+function wlbExport(){
+  if(!started)return;
+  const s=wlbStore();
+  const v=Math.max(s.mine,Math.round(valuation()));
+  let code;
+  try{code=btoa(unescape(encodeURIComponent(JSON.stringify({wb:1,w:weekNum(),n:company,v:v}))));}catch(e){toast(T('saveBad'));return;}
+  if(window.prompt)window.prompt(T('wlbExpT'),code);
+}
+function wlbImport(){
+  if(!started)return;
+  let code=null;
+  if(window.prompt)code=window.prompt(T('wlbImpT'));
+  if(!code)return;
+  let d=null;
+  try{d=JSON.parse(decodeURIComponent(escape(atob(code.trim().replace(/\s+/g,'')))));}catch(e){d=null;}
+  if(!d||d.wb!==1||typeof d.n!=='string'||!d.n.trim()||typeof d.v!=='number'||!isFinite(d.v)||d.v<0){toast(T('wlbImpBad'));return;}
+  if(d.w!==weekNum()){toast(T('wlbImpOld'));return;}
+  const s=wlbStore();
+  const name=d.n.trim().slice(0,28);
+  s.rows=s.rows.filter(function(r){return r.n.toLowerCase()!==name.toLowerCase()&&!r.me;});
+  s.rows.push({n:name,v:Math.round(d.v),me:0});
+  s.rows.sort(function(a,b){return b.v-a.v;});
+  s.rows=s.rows.slice(0,20);
+  saveWlb(s);
+  commSig='';
+  toast(Tf('wlbImpOk',name,fmt(Math.round(d.v))));
+  slackMsg('SYS',Tf('wlbImpOk',name,fmt(Math.round(d.v))));
+  sfx('cash');
+}
 function labCardCode(){
   const data={lc:1,n:company,v:Math.round(valuation()),c:Math.round(compute),f:totalFloors(),a:agents.length,e:Math.max(0,curEra),p:prestige,b:breakthroughs,t:Date.now()};
   return btoa(unescape(encodeURIComponent(JSON.stringify(data))));
@@ -3754,6 +3846,12 @@ function importLabCard(){
   const labs=labsStore().filter(function(l){return l.n.toLowerCase()!==lab.n;});
   labs.push(lab);labs.sort(function(a,b){return b.v-a.v;});
   saveLabs(labs.slice(0,20));
+  const wbs=wlbStore();
+  wbs.rows=wbs.rows.filter(function(r){return r.n.toLowerCase()!==lab.n.toLowerCase()&&!r.me;});
+  wbs.rows.push({n:lab.n,v:lab.v,me:0});
+  wbs.rows.sort(function(a,b){return b.v-a.v;});
+  wbs.rows=wbs.rows.slice(0,20);
+  saveWlb(wbs);
   commSig='';
   toast(Tf('labImpOk',lab.n));
   sfx('cash');

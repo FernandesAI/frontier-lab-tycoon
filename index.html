@@ -63,7 +63,7 @@
   #startBtn{font-size:14px;padding:8px 22px;border-color:#8df08d;color:#8df08d;}
   #continueBtn{display:none;font-size:12px;padding:8px 16px;border-color:#ffd23e;color:#ffd23e;margin-left:8px;}
   #startTip{font-size:10px;color:#5d688a;margin-top:14px;line-height:1.6;}
-  #rivals,#research,#achv,#exp,#needs,#fin{max-height:52vh;overflow-y:auto;max-width:46vw;}
+  #rivals,#research,#achv,#exp,#needs,#fin,#chal{max-height:52vh;overflow-y:auto;max-width:46vw;}
   @media (max-width:1699px){
     #company{font-size:14px;}
     #valuation{font-size:18px;}
@@ -158,6 +158,7 @@
       <button class="btn" id="bFin" title="Financial dashboard">&#128200; Finance</button>
       <button class="btn" id="bOverlay" title="Floor throughput & logistics overlay">&#128202; Overlay</button>
       <button class="btn" id="bInvite" title="Invite a visitor tour">&#128222; Invite Tour</button>
+      <button class="btn" id="bChal" title="Weekly challenge: seeded scenario, best-time leaderboard">&#127919; Challenge</button>
       <button class="btn" id="bExport" title="Export save code">&#128228; Save</button>
       <button class="btn" id="bImport" title="Import save code">&#128229; Load</button>
       <button class="btn" id="bBpExp" title="Export campus blueprint code">&#128208; Layout</button>
@@ -175,6 +176,7 @@
 <div class="panel" id="exp"></div>
 <div class="panel" id="needs"></div>
 <div class="panel" id="fin"></div>
+<div class="panel" id="chal"></div>
 <div class="panel" id="crisisbox"><b id="crisisTitle" style="color:#ff5e5e"></b><br/><span id="crisisText" style="font-size:11px;color:#9aa5c6"></span><br/><button class="btn" id="crisisMit"></button></div>
 <div id="toast"></div>
 <div class="panel" id="raidbox"><b id="raidTitle" style="color:#ff5e5e"></b><br/><span id="raidText" style="font-size:11px;color:#9aa5c6"></span><br/><button class="btn" id="raidPay"></button> <button class="btn" id="raidWalk"></button></div>
@@ -300,7 +302,7 @@ en:{
   evLeakBlockedT:'\uD83D\uDEE1 LEAK BLOCKED! Legal filed a takedown in 4 minutes.',
   evLeakBlockedS:'The weights were "unpublished". Well done, Legal.',
   spySpawnS:'SECURITY: someone in a trench coat asked for "the server room". Nobody questioned it.',
-  spyCaughtT:'\uD83D\uDD75 SPY CAUGHT! +$100K bounty',
+  spyCaughtT:'\uD83D\uDD75 SPY CAUGHT! +${0} bounty',
   spyCaughtS:'Spy escorted out. The bounty was wired to the espresso fund.',
   spyEscapeT:'\uD83D\uDD0C SPY ESCAPED! -{0} PF compute',
   spyEscapeS:'They photographed the racks. It is already on the rival\'s LinkedIn.',
@@ -329,6 +331,19 @@ en:{
   offlineSlack:'Welcome back! Offline grind: +${1} funding, +{2} tokens over {0}.',
   bExport:'\uD83D\uDCE4 Export Save',bImport:'\uD83D\uDCE5 Import Save',
   bBpExp:'\uD83D\uDCD0 Export Layout',bBpImp:'\uD83D\uDCD0 Import Layout',
+  chalBtn:'\uD83C\uDFAF Challenge',chalTitle:'\uD83C\uDFAF WEEKLY CHALLENGE',
+  chalTarget:'Target: ${0}',chalBest:'Best: {0}',chalStart:'\u25B6 Start Challenge',
+  chalActive:'\u23F1 Running: {0}',chalDone:'\u2705 DONE',
+  chalNewBest:'\uD83C\uDFC6 New weekly record: {0}!',
+  chalDoneT:'\uD83C\uDFC6 Weekly challenge complete in {0}!',
+  chalStartT:'\uD83C\uDFAF Challenge started: {0}',
+  chalExp:'\u231B Weekly challenge expired \u2014 a new one is up.',
+  season0:'\uD83C\uDF84 Holiday GPU Shortage',season1:'\uD83C\uDF31 Fresh Funding Season',season2:'\u2600\uFE0F Brain-Drain Season',season3:'\uD83C\uDF83 Hacktober Raid Season',
+  seasonS:'Seasonal deck active: {0}',
+  chN0:'Garage to Glory',chD0:'Start with $10K. Reach a $25M valuation.',
+  chN1:'Hyper Rivals',chD1:'Rivals grow 50% faster. Reach a $50M valuation.',
+  chN2:'Underdog',chD2:'Income \u221225%. Reach a $10M valuation.',
+  chN3:'Morale Sprint',chD3:'Morale burns 50% faster. Reach a $5M valuation.',
   bpExpT:'Campus blueprint code \u2014 share it with friends!',bpImpT:'Paste a campus blueprint code:',
   bpBad:'Invalid blueprint code',bpNoFund:'Not enough funding for this blueprint \u2014 need {0}',
   bpOk:'Blueprint applied \u2014 {0} floor(s) built for {1}',bpSync:'Campus already matches this blueprint',
@@ -506,7 +521,7 @@ pt:{
   evLeakBlockedT:'\uD83D\uDEE1 VAZAMENTO BLOQUEADO! O Jur\u00EDdico derrubou em 4 minutos.',
   evLeakBlockedS:'Os pesos foram "despublicados". Bom trabalho, Jur\u00EDdico.',
   spySpawnS:'SEGURAN\u00C7A: algu\u00E9m de sobretudo pediu para ver "a sala dos servidores". Ningu\u00E9m questionou.',
-  spyCaughtT:'\uD83D\uDD75 ESPI\u00C3O PEGO! +$100K de recompensa',
+  spyCaughtT:'\uD83D\uDD75 ESPI\u00C3O PEGO! +${0} de recompensa',
   spyCaughtS:'Espi\u00E3o escoltado pra fora. A recompensa foi pro fundo do expresso.',
   spyEscapeT:'\uD83D\uDD0C ESPI\u00C3O ESCAPOU! -{0} PF de compute',
   spyEscapeS:'Ele fotografou os racks. J\u00E1 est\u00E1 no LinkedIn do concorrente.',
@@ -535,6 +550,19 @@ pt:{
   offlineSlack:'Bem-vindo de volta! Trampo offline: +${1} de funding, +{2} tokens em {0}.',
   bExport:'\uD83D\uDCE4 Exportar Save',bImport:'\uD83D\uDCE5 Importar Save',
   bBpExp:'\uD83D\uDCD0 Exportar Layout',bBpImp:'\uD83D\uDCD0 Importar Layout',
+  chalBtn:'\uD83C\uDFAF Desafio',chalTitle:'\uD83C\uDFAF DESAFIO SEMANAL',
+  chalTarget:'Meta: ${0}',chalBest:'Recorde: {0}',chalStart:'\u25B6 Come\u00E7ar Desafio',
+  chalActive:'\u23F1 Em curso: {0}',chalDone:'\u2705 COMPLETO',
+  chalNewBest:'\uD83C\uDFC6 Novo recorde semanal: {0}!',
+  chalDoneT:'\uD83C\uDFC6 Desafio semanal completo em {0}!',
+  chalStartT:'\uD83C\uDFAF Desafio iniciado: {0}',
+  chalExp:'\u231B Desafio semanal expirou \u2014 chegou um novo.',
+  season0:'\uD83C\uDF84 Escassez Festiva de GPUs',season1:'\uD83C\uDF31 Temporada de Investimento',season2:'\u2600\uFE0F Temporada de F\u00E9rias',season3:'\uD83C\uDF83 Temporada das Investidas',
+  seasonS:'Deck sazonal ativo: {0}',
+  chN0:'Da Garagem \u00E0 Gl\u00F3ria',chD0:'Comece com $10K. Alcance $25M de avalia\u00E7\u00E3o.',
+  chN1:'Rivais Hiperativos',chD1:'Rivais crescem 50% mais r\u00E1pido. Alcance $50M.',
+  chN2:'Azar\u00E3o',chD2:'Receita \u221225%. Alcance $10M.',
+  chN3:'Corrida de Moral',chD3:'Moral queima 50% mais r\u00E1pido. Alcance $5M.',
   bpExpT:'C\u00F3digo de planta do campus \u2014 compartilhe com os amigos!',bpImpT:'Cole um c\u00F3digo de planta do campus:',
   bpBad:'C\u00F3digo de planta inv\u00E1lido',bpNoFund:'Financiamento insuficiente para esta planta \u2014 faltam {0}',
   bpOk:'Planta aplicada \u2014 {0} andar(es) constru\u00EDdos por {1}',bpSync:'O campus j\u00E1 corresponde a esta planta',
@@ -712,7 +740,7 @@ es:{
   evLeakBlockedT:'\uD83D\uDEE1 \u00A1FILTRACI\u00D3N BLOQUEADA! Legal hizo un takedown en 4 minutos.',
   evLeakBlockedS:'Los pesos fueron "despublicados". Bien hecho, Legal.',
   spySpawnS:'SEGURIDAD: alguien con gabardina pregunt\u00F3 por "la sala de servidores". Nadie lo cuestion\u00F3.',
-  spyCaughtT:'\uD83D\uDD75 \u00A1ESP\u00CDA ATRAPADO! +$100K de recompensa',
+  spyCaughtT:'\uD83D\uDD75 \u00A1ESP\u00CDA ATRAPADO! +${0} de recompensa',
   spyCaughtS:'Esp\u00EDa escoltado fuera. La recompensa fue al fondo del espresso.',
   spyEscapeT:'\uD83D\uDD0C \u00A1ESP\u00CDA ESCAP\u00D3! -{0} PF de c\u00F3mputo',
   spyEscapeS:'Fotografi\u00F3 los racks. Ya est\u00E1 en el LinkedIn del rival.',
@@ -741,6 +769,19 @@ es:{
   offlineSlack:'\u00A1Bienvenido de nuevo! Trabajo offline: +${1} de funding, +{2} tokens en {0}.',
   bExport:'\uD83D\uDCE4 Exportar Save',bImport:'\uD83D\uDCE5 Importar Save',
   bBpExp:'\uD83D\uDCD0 Exportar Dise\u00F1o',bBpImp:'\uD83D\uDCD0 Importar Dise\u00F1o',
+  chalBtn:'\uD83C\uDFAF Desaf\u00EDo',chalTitle:'\uD83C\uDFAF DESAF\u00CDO SEMANAL',
+  chalTarget:'Meta: ${0}',chalBest:'R\u00E9cord: {0}',chalStart:'\u25B6 Comenzar Desaf\u00EDo',
+  chalActive:'\u23F1 En curso: {0}',chalDone:'\u2705 COMPLETADO',
+  chalNewBest:'\uD83C\uDFC6 \u00A1Nuevo r\u00E9cord semanal: {0}!',
+  chalDoneT:'\uD83C\uDFC6 \u00A1Desaf\u00EDo semanal completo en {0}!',
+  chalStartT:'\uD83C\uDFAF Desaf\u00EDo iniciado: {0}',
+  chalExp:'\u231B Desaf\u00EDo semanal expirado \u2014 lleg\u00F3 uno nuevo.',
+  season0:'\uD83C\uDF84 Escasez Festiva de GPUs',season1:'\uD83C\uDF31 Temporada de Financiaci\u00F3n',season2:'\u2600\uFE0F Temporada de Vacaciones',season3:'\uD83C\uDF83 Temporada de Incursiones',
+  seasonS:'Deck estacional activo: {0}',
+  chN0:'De Garaje a Gloria',chD0:'Empieza con $10K. Alcanza $25M de valoraci\u00F3n.',
+  chN1:'Rivales Hiperactivos',chD1:'Los rivales crecen 50% m\u00E1s r\u00E1pido. Alcanza $50M.',
+  chN2:'El D\u00E9bil',chD2:'Ingresos \u221225%. Alcanza $10M.',
+  chN3:'Sprint de Moral',chD3:'La moral se quema 50% m\u00E1s r\u00E1pido. Alcanza $5M.',
   bpExpT:'\u00A1C\u00F3digo de plano del campus: comp\u00E1rtelo con amigos!',bpImpT:'Pega un c\u00F3digo de plano del campus:',
   bpBad:'C\u00F3digo de plano no v\u00E1lido',bpNoFund:'Fondos insuficientes para este plano \u2014 faltan {0}',
   bpOk:'Plano aplicado \u2014 {0} piso(s) construidos por {1}',bpSync:'El campus ya coincide con este plano',
@@ -912,14 +953,67 @@ const RIVAL_DEFS=[
   {k:'closedai',n:'ClosedAI',npt:'ClosedAI'},
   {k:'anthro',n:'Anthro-Panic',npt:'Anthro-Panic'},
   {k:'goggle',n:'Goggle DeepMindless',npt:'Goggle DeepMindless'},
-  {k:'meta',n:'Meta-Llama-Drama',npt:'Meta-Llama-Drama'}
+  {k:'meta',n:'Meta-Llama-Drama',npt:'Meta-Llama-Drama'},
+  {k:'deepsleep',n:'DeepSleep',npt:'DeepSleep'},
+  {k:'idelay',n:'iDelay',npt:'iDelay'},
+  {k:'perplex',n:'PerplexiCity',npt:'PerplexiCity'},
+  {k:'stargate',n:'Stargate Interns',npt:'Estagi\u00E1rios do Stargate'}
 ];
 function rivalName(r){return r?(lang==='pt'?r.npt:r.n):'???';}
+function rosterFor(wk){
+  const idx=[],used={};let s=(Math.imul(wk,2654435761)>>>0)>>>0;
+  while(idx.length<4){
+    s=(Math.imul(s,1664525)+1013904223)>>>0;
+    const i=s%RIVAL_DEFS.length;
+    if(!used[i]){used[i]=1;idx.push(i);}
+  }
+  return idx;
+}
 function initRivals(){
-  rivals=RIVAL_DEFS.map(function(d,i){
+  const idx=rosterFor(weekNum());
+  rivals=idx.map(function(di,i){
+    const d=RIVAL_DEFS[di];
     return{k:d.k,n:d.n,npt:d.npt,val:90000+i*60000+rnd(0,40000),comp:3+rnd(0,4),growth:0.8+rnd(0,0.5)};
   });
   rivalCd=45+rnd(0,45);
+}
+function weekNum(){return Math.floor(Date.now()/6048e5);}
+function seasonIdx(mo){const m=(typeof mo==='number')?mo:new Date().getMonth();return(m<=1||m===11)?0:(m<=4?1:(m<=7?2:3));}
+const SEASON_BADGES=['\uD83C\uDF84','\uD83C\uDF31','\u2600\uFE0F','\uD83C\uDF83'];
+function seasonMods(mo){
+  const s=seasonIdx(mo);
+  return s===0?{gpu:1.25,tour:1.25,vc:1,rg:1,md:1,esp:1,inc:1,bounty:1}
+        :s===1?{gpu:1,tour:1,vc:1.25,rg:0.9,md:1,esp:1,inc:1,bounty:1}
+        :s===2?{gpu:1,tour:1,vc:1,rg:1,md:1.25,esp:1.5,inc:1,bounty:1}
+        :{gpu:1,tour:1,vc:1,rg:1,md:1,esp:1,inc:0.75,bounty:2};
+}
+let seasonM={gpu:1,tour:1,vc:1,rg:1,md:1,esp:1,inc:1,bounty:1},seasonChk=0;
+function seasonRefresh(){const now=Date.now();if(!seasonChk||now-seasonChk>60000){seasonChk=now;seasonM=seasonMods();}}
+const CHALLENGES=[
+  {k:'glory',target:25e6,fund:10e3,n:'chN0',d:'chD0'},
+  {k:'hyper',target:50e6,rivalG:1.5,n:'chN1',d:'chD1'},
+  {k:'underdog',target:10e6,incomeM:0.75,n:'chN2',d:'chD2'},
+  {k:'sprint',target:5e6,md:1.5,n:'chN3',d:'chD3'}
+];
+function challengeFor(wk){return CHALLENGES[(Math.imul(wk,2654435761)>>>0)%CHALLENGES.length];}
+let ch=null,chSig='',chalM={inc:1,md:1};
+function chTpl(){return ch?CHALLENGES.filter(function(c){return c.k===ch.k;})[0]:null;}
+function bestFor(wk){try{const b=JSON.parse(localStorage.getItem('flt_best_v1')||'{}');return typeof b[wk]==='number'?b[wk]:null;}catch(e){return null;}}
+function recordBest(wk,t){try{const b=JSON.parse(localStorage.getItem('flt_best_v1')||'{}');if(typeof b[wk]!=='number'||t<b[wk]){b[wk]=Math.round(t);localStorage.setItem('flt_best_v1',JSON.stringify(b));return true;}}catch(e){}return false;}
+function chalTick(dt){
+  if(ch&&ch.w!==weekNum()&&!ch.done){ch=null;chalM={inc:1,md:1};slackMsg('SYS',T('chalExp'));return;}
+  if(ch&&!ch.done){
+    const tpl=chTpl();
+    chalM={inc:tpl.incomeM||1,md:tpl.md||1};
+    ch.t+=dt;
+    if(valuation()>=tpl.target){
+      ch.done=true;
+      const rec=recordBest(ch.w,ch.t);
+      toast(rec?Tf('chalNewBest',fmtDur(ch.t)):Tf('chalDoneT',fmtDur(ch.t)));
+      slackMsg('SYS',Tf('chalDoneT',fmtDur(ch.t)));
+      confetti(cam.x,-FH*2);sfx('mile');hudCd=0;
+    }
+  }else chalM={inc:1,md:1};
 }
 function mgrCost(){return 250000+100000*prestige;}
 function lunchCost(){return Math.max(10000,2000*agents.length);}
@@ -1513,8 +1607,8 @@ function updateSpies(dt){
       s.x-=36*spd*dt;
       if(s.x<=b.x0-18){
         if(s.spotted){
-          funding+=100000;stats.spies++;
-          toast(T('spyCaughtT'));
+          funding+=100000*seasonM.bounty;stats.spies++;
+          toast(Tf('spyCaughtT',fmt(100000*seasonM.bounty)));
           slackMsg('hr',T('spyCaughtS'));
           confetti(b.x0+10,-FH);
           sfx('cash');
@@ -1703,7 +1797,7 @@ function updateAgent(a,dt){
       }
       if(a.workT<=0){
         if(a.workKind==='sip'){
-          if(beanStock>0){a.buffT=30*(1+0.25*upLvl('barista'))*(a.trait==='caffeine'?2:1);a.morale=clamp(a.morale+35,0,100);bubble(a,T('espresso'));beanStock=Math.max(0,beanStock-1);}
+          if(beanStock>0){a.buffT=30*seasonM.esp*(1+0.25*upLvl('barista'))*(a.trait==='caffeine'?2:1);a.morale=clamp(a.morale+35,0,100);bubble(a,T('espresso'));beanStock=Math.max(0,beanStock-1);}
           else{a.morale=clamp(a.morale+10,0,100);bubble(a,T('noBeans'));}
         }
         a.state='idle';
@@ -1733,7 +1827,7 @@ function updateAgent(a,dt){
     const racks=myB.floors[myFloor].racks;
     for(let i=0;i<racks.length;i++)if(racks[i].heat>90)target-=0.3;
   }
-  if(a.state==='work'){const wf=(a.trait==='workaholic'?0.5:a.trait==='diva'?2:1)*(crunch?2:1);a.morale=clamp(a.morale-0.35*dt*wf*(1-0.3*Math.min(1,daycareF)),0,100);}
+  if(a.state==='work'){const wf=(a.trait==='workaholic'?0.5:a.trait==='diva'?2:1)*(crunch?2:1);a.morale=clamp(a.morale-0.35*dt*wf*seasonM.md*chalM.md*(1-0.3*Math.min(1,daycareF)),0,100);}
   else a.morale=clamp(a.morale+2*dt*(1+hotelF),0,100);
   if(a.morale<30&&!a.moodW){a.moodW=true;bubble(a,pick(LP('mood')));}
   else if(a.morale>50)a.moodW=false;
@@ -1820,6 +1914,8 @@ function pickW(arr){
   return arr[arr.length-1];
 }
 function econ(dt){
+  seasonRefresh();
+  chalTick(dt);
   const racks=racksAll();
   let coolingF=0,penthouse=0,prF=0,legalF=0,boardF=0,dockF=0,whF=0,hotelN=0,daycareN=0,espN=0,solarN=0;
   for(let i=0;i<buildings.length;i++){const b=buildings[i];if(!b.unlocked)continue;
@@ -1853,7 +1949,7 @@ function econ(dt){
     }
   }else if(dockF>0&&shipCd<=0){
     shipCd=45+rnd(0,20);
-    const cost=60000+25000*prestige;
+    const cost=Math.round((60000+25000*prestige)*seasonM.gpu);
     if(funding>=cost){funding-=cost;shipEta=18;slackMsg('SYS',Tf('gpuOrdered',fmt(cost)));}
   }
   if(gpuStock<gpuCap*0.15&&!gpuWarned){gpuWarned=true;toast(T('gpuLow'));slackMsg('SYS',T('gpuLow'));}
@@ -1939,6 +2035,7 @@ function econ(dt){
   if(activeEvent&&activeEvent.k==='winter')income*=0.5;
   if(crisis){const cd=crisisDef(crisis.k);const sg=cd.stages[crisis.st];if(sg.inc)income*=sg.inc;}
   if(inflT>0){income*=1.2;inflT-=dt;}
+  income*=chalM.inc;
   lastIncome=income;lastTok=tokR;
   histCd-=dt;
   if(histCd<=0){histCd=2;incHist.push(income);if(incHist.length>40)incHist.shift();}
@@ -1952,7 +2049,7 @@ function econ(dt){
   // incidents
   incidentCd-=dt;
   if(alignment<15&&incidentCd<=0){
-    incidentCd=mgr?40:25;
+    incidentCd=(mgr?40:25)*seasonM.inc;
     const loss=funding*0.1*Math.pow(0.6,Math.min(legalF,4));funding-=loss;
     toast(T('incidentToast')+fmt(loss));
     const incIdx=Math.floor(Math.random()*TA('incidents').length);
@@ -2012,7 +2109,7 @@ function econ(dt){
   checkAchievements();
   for(let i=0;i<rivals.length;i++){
     const r=rivals[i];
-    r.val+=dt*(pv*0.002+3000)*r.growth*(price===2?1.15:price===0?0.9:1);
+    r.val+=dt*(pv*0.002+3000)*r.growth*seasonM.rg*(price===2?1.15:price===0?0.9:1);
     r.comp+=dt*0.02*(1+prestige*0.2)*r.growth;
   }
   rivalCd-=dt;
@@ -2150,6 +2247,7 @@ function applyLang(){
   document.getElementById('bBuild').textContent=T('bBuild');
   document.getElementById('bTop').innerHTML=T('bTop');
   document.getElementById('bGround').innerHTML=T('bGround');
+  document.getElementById('bChal').innerHTML=T('chalBtn');
   if(!resetArmed)document.getElementById('bReset').textContent=T('bReset');
   if(!presArmed)document.getElementById('bPrestige').textContent=T('prestigeBtn');
   document.getElementById('tickerText').textContent=started?'':T('booting');
@@ -3005,6 +3103,20 @@ function updateHUD(){
       ap.innerHTML=h;
     }
   }
+  const cp=document.getElementById('chal');
+  if(cp.style.display==='block'&&started){
+    const cw=weekNum(),tpl=challengeFor(cw),best=bestFor(cw);
+    const sig=lang+'|'+cw+'|'+(ch?ch.k+':'+Math.round(ch.t)+(ch.done?'1':'0')+'|'+Math.round(valuation()/1e6):'-')+'|'+(best===null?'':Math.round(best));
+    if(sig!==chSig){
+      chSig=sig;
+      let h='<b style="color:#ffd23e">'+T('chalTitle')+'</b><br/>'+esc(T(tpl.n))+' <span style="color:#7d8bab">'+esc(T(tpl.d))+'</span><br/>'+Tf('chalTarget',fmt(tpl.target))+' \u00B7 '+Tf('chalBest',best!==null?fmtDur(best):'\u2014');
+      if(ch&&ch.w===cw){
+        h+='<br/>'+(ch.done?T('chalDone'):Tf('chalActive',fmtDur(ch.t)))+' <span style="color:#8df08d">'+Math.min(100,Math.round(valuation()/tpl.target*100))+'%</span>';
+      }
+      h+='<br/><button class="btn" onclick="startChallenge(\''+tpl.k+'\')">'+T('chalStart')+'</button>';
+      cp.innerHTML=h;
+    }
+  }
   document.getElementById('company').textContent=company.toUpperCase();
   const ac2=alignment;
   const col=ac2>60?'#8df08d':ac2>30?'#ffd23e':'#ff5e5e';
@@ -3021,6 +3133,8 @@ function updateHUD(){
     (started?' &nbsp; \uD83C\uDFEC '+T('priceLbl')+': <b>'+T('price'+price)+'</b>':'')+
     (started?' &nbsp; \u26A1 '+T('powerLbl')+': <b style="color:'+(powerDraw>powerCap?'#ff5e5e':'#8df08d')+'">'+Math.round(powerDraw)+'</b>/'+Math.round(powerCap):'')+
     (started?' &nbsp; \uD83C\uDFDB '+T('era')+': <b>'+T('era'+Math.max(0,curEra))+'</b>':'')+
+    (started?'<br/>'+SEASON_BADGES[seasonIdx()]+' <b>'+T('season'+seasonIdx())+'</b>':'')+
+    (ch&&started?' &nbsp; \uD83C\uDFAF <b>'+(ch.done?T('chalDone'):Tf('chalActive',fmtDur(ch.t)))+'</b> \u2192 $'+fmt(chTpl().target):'')+
     (singularity?'<br/>\u2B50 <b style="color:#ffd23e">'+T('sgHud')+'</b>':'')+
     (started&&stats.sings>0?'<br/>\uD83E\uDDE0 '+T('synSing')+': <b>+'+(10*stats.sings)+'% '+T('compute')+'</b>':'')+
     (prestige>0?'<br/>\uD83D\uDE80 '+T('hype')+': <b>x'+(1+0.25*prestige).toFixed(2)+'</b>':'');
@@ -3192,7 +3306,7 @@ document.getElementById('bVC').onclick=function(){
   let boardF=0;
   for(let i=0;i<buildings.length;i++){const b=buildings[i];if(!b.unlocked)continue;
     for(let j=0;j<b.floors.length;j++)if(b.floors[j].type==='boardroom')boardF++;}
-  funding+=300000*(1+0.4*boardF)*(1+0.25*upLvl('terms'));vcCd=12/(1+0.25*boardF);alignment=Math.max(0,alignment-3);
+  funding+=Math.round(300000*(1+0.4*boardF)*(1+0.25*upLvl('terms'))*seasonM.vc);vcCd=12/(1+0.25*boardF);alignment=Math.max(0,alignment-3);
   toast(T('toastVC'));
   slackMsg('SYS',pick(TA('vcMsgs')));
   for(let i=0;i<agents.length;i++)if(agents[i].role==='researcher'){bubble(agents[i],pick(TA('vcBubbles')));break;}
@@ -3222,7 +3336,7 @@ document.getElementById('bSound').onclick=function(){
   syncButtons();
   if(!muted)sfx('blip');
 };
-const PANEL_DEFS=[['rivals','bRivals'],['research','bResearch'],['achv','bAchv'],['exp','bExp'],['needs','bNeeds'],['fin','bFin']];
+const PANEL_DEFS=[['rivals','bRivals'],['research','bResearch'],['achv','bAchv'],['exp','bExp'],['needs','bNeeds'],['fin','bFin'],['chal','bChal']];
 function closePanels(){
   for(let i=0;i<PANEL_DEFS.length;i++){
     document.getElementById(PANEL_DEFS[i][0]).style.display='none';
@@ -3234,7 +3348,7 @@ function togglePanel(id,btn){
   const open=el.style.display==='block';
   closePanels();
   if(!open){el.style.display='block';document.getElementById(btn).classList.add('active');}
-  researchSig='';achvSig='';expSig='';needsSig='';finSig='';
+  researchSig='';achvSig='';expSig='';needsSig='';finSig='';chSig='';
   hudCd=0;
 }
 for(let pi=0;pi<PANEL_DEFS.length;pi++){
@@ -3507,6 +3621,7 @@ function saveGame(){
     ts:Date.now(),li:Math.round(lastIncome),lt:Math.round(lastTok),gs:Math.round(gpuStock),sg:singularity?1:0,
     bn:Math.round(beanStock),pr:price,mg:mgr?1:0,
     op:ops?1:0,cn:crunch?1:0,au:(autoSip?1:0)|(autoPrice?2:0)|(autoMit?4:0),
+    ch:ch?{w:ch.w,k:ch.k,t:Math.round(ch.t),d:ch.done?1:0}:null,
     ex:exp?{k:exp.k,t:Math.round(exp.t),n:(exp.sqA||[]).length}:null,
     cr:crisis?{k:crisis.k,st:crisis.st,t:Math.round(crisis.t)}:null,
     miles:MILESTONES.map(function(m){return !!m.done;}),
@@ -3533,6 +3648,11 @@ function applySave(data){
   price=(data.pr===0||data.pr===1||data.pr===2)?data.pr:1;
   mgr=!!data.mg;powerDraw=0;powerCap=100;powerWarned=false;inflT=0;
   ops=!!data.op;crunch=!!data.cn;lunchCd=0;priceCd=0;
+  ch=null;chalM={inc:1,md:1};
+  if(data.ch&&typeof data.ch.k==='string'&&typeof data.ch.w==='number'){
+    const ct=CHALLENGES.filter(function(c){return c.k===data.ch.k;})[0];
+    if(ct)ch={w:data.ch.w,k:ct.k,t:(typeof data.ch.t==='number'&&data.ch.t>=0)?data.ch.t:0,done:!!data.ch.d};
+  }
   const au=(typeof data.au==='number'&&isFinite(data.au))?data.au|0:0;
   autoSip=!!(au&1);autoPrice=!!(au&2);autoMit=!!(au&4);
   shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
@@ -3632,6 +3752,7 @@ function applySave(data){
     }
   }
   if(!offline)toast(T('saveToast'));
+  slackMsg('SYS',Tf('seasonS',T('season'+seasonIdx())));
   return true;
 }
 
@@ -3647,6 +3768,17 @@ for(let i=0;i<6;i++){
   c.onclick=function(){nameInput.value=this.textContent;};
   chips.appendChild(c);
 }
+function startChallenge(k){
+  const tpl=CHALLENGES.filter(function(c){return c.k===k;})[0];
+  if(!tpl)return;
+  startGame();
+  ch={w:weekNum(),k:tpl.k,t:0,done:false};
+  funding=tpl.fund||25e3;
+  if(tpl.rivalG)for(let i=0;i<rivals.length;i++)rivals[i].growth*=tpl.rivalG;
+  toast(Tf('chalStartT',T(tpl.n)));
+  slackMsg('SYS',Tf('chalStartT',T(tpl.n)));
+  sfx('blip');hudCd=0;
+}
 function startGame(){
   company=(nameInput.value.trim()||'ClosedAI').slice(0,28);
   document.getElementById('start').style.display='none';
@@ -3655,6 +3787,7 @@ function startGame(){
   agents=[];particles=[];slack=[];selected=null;hideInfo();
   hrCd=0;vcCd=0;incidentCd=20;capWarned=false;saveCd=20;
   paused=false;autoBuild=false;prestige=0;activeEvent=null;
+  ch=null;chalM={inc:1,md:1};
   initRivals();spies=[];raid=null;resetUpgrades();resetStats();dedupeRivals();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
   beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;crunch=false;lunchCd=0;ops=false;autoSip=false;autoPrice=false;autoMit=false;priceCd=0;
@@ -3671,6 +3804,7 @@ function startGame(){
   syncButtons();applyLang();refreshTicker();
   slackMsg('SYS',Tf('incorporated',company));
   slackMsg('research',T('day1'));
+  slackMsg('SYS',Tf('seasonS',T('season'+seasonIdx())));
   toast(Tf('welcome',company));
 }
 document.getElementById('startBtn').onclick=startGame;
@@ -3696,6 +3830,7 @@ function resetGame(){
   hrCd=0;vcCd=0;incidentCd=20;capWarned=false;saveCd=20;
   for(let i=0;i<MILESTONES.length;i++)MILESTONES[i].done=false;
   prestige=0;activeEvent=null;
+  ch=null;chalM={inc:1,md:1};
   initRivals();spies=[];raid=null;resetUpgrades();resetStats();dedupeRivals();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
   beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;crunch=false;lunchCd=0;ops=false;autoSip=false;autoPrice=false;autoMit=false;priceCd=0;

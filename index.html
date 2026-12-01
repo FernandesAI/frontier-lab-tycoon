@@ -107,6 +107,8 @@
       <button class="btn" id="bInvite" title="Invite a visitor tour">&#128222; Invite Tour</button>
       <button class="btn" id="bExport" title="Export save code">&#128228; Save</button>
       <button class="btn" id="bImport" title="Import save code">&#128229; Load</button>
+      <button class="btn" id="bBpExp" title="Export campus blueprint code">&#128208; Layout</button>
+      <button class="btn" id="bBpImp" title="Import campus blueprint code">&#128208; Apply</button>
       <button class="btn" id="bSound" title="Sound on/off">&#128266;</button>
       <button class="btn" id="bReset" title="Erase save & restart">&#128465; Reset</button>
     </div>
@@ -273,6 +275,11 @@ en:{
   offlineToast:'Back online! Your agents kept grinding for {0}: +${1} funding, +{2} tokens (40% idle efficiency).',
   offlineSlack:'Welcome back! Offline grind: +${1} funding, +{2} tokens over {0}.',
   bExport:'\uD83D\uDCE4 Export Save',bImport:'\uD83D\uDCE5 Import Save',
+  bBpExp:'\uD83D\uDCD0 Export Layout',bBpImp:'\uD83D\uDCD0 Import Layout',
+  bpExpT:'Campus blueprint code \u2014 share it with friends!',bpImpT:'Paste a campus blueprint code:',
+  bpBad:'Invalid blueprint code',bpNoFund:'Not enough funding for this blueprint \u2014 need {0}',
+  bpOk:'Blueprint applied \u2014 {0} floor(s) built for {1}',bpSync:'Campus already matches this blueprint',
+  bpLocked:'{0} floor(s) skipped in buildings you haven\u2019t leased yet',
   expTitle:'Your save code (copy it):',impTitle:'Paste a save code:',
   expNone:'No save to export yet',impBad:'Invalid save code',
   gpuStockL:'GPUs',
@@ -468,6 +475,11 @@ pt:{
   offlineToast:'De volta! Seus agentes continuaram trabalhando por {0}: +${1} de funding, +{2} tokens (40% de efici\u00EAncia ociosa).',
   offlineSlack:'Bem-vindo de volta! Trampo offline: +${1} de funding, +{2} tokens em {0}.',
   bExport:'\uD83D\uDCE4 Exportar Save',bImport:'\uD83D\uDCE5 Importar Save',
+  bBpExp:'\uD83D\uDCD0 Exportar Layout',bBpImp:'\uD83D\uDCD0 Importar Layout',
+  bpExpT:'C\u00F3digo de planta do campus \u2014 compartilhe com os amigos!',bpImpT:'Cole um c\u00F3digo de planta do campus:',
+  bpBad:'C\u00F3digo de planta inv\u00E1lido',bpNoFund:'Financiamento insuficiente para esta planta \u2014 faltam {0}',
+  bpOk:'Planta aplicada \u2014 {0} andar(es) constru\u00EDdos por {1}',bpSync:'O campus j\u00E1 corresponde a esta planta',
+  bpLocked:'{0} andar(es) pulados em pr\u00E9dios ainda n\u00E3o alugados',
   expTitle:'Seu c\u00F3digo de save (copie):',impTitle:'Cole um c\u00F3digo de save:',
   expNone:'Nenhum save para exportar',impBad:'C\u00F3digo de save inv\u00E1lido',
   gpuStockL:'GPUs',
@@ -663,6 +675,11 @@ es:{
   offlineToast:'\u00A1De vuelta! Tus agentes siguieron trabajando {0}: +${1} de funding, +{2} tokens (40% de eficiencia inactiva).',
   offlineSlack:'\u00A1Bienvenido de nuevo! Trabajo offline: +${1} de funding, +{2} tokens en {0}.',
   bExport:'\uD83D\uDCE4 Exportar Save',bImport:'\uD83D\uDCE5 Importar Save',
+  bBpExp:'\uD83D\uDCD0 Exportar Dise\u00F1o',bBpImp:'\uD83D\uDCD0 Importar Dise\u00F1o',
+  bpExpT:'\u00A1C\u00F3digo de plano del campus: comp\u00E1rtelo con amigos!',bpImpT:'Pega un c\u00F3digo de plano del campus:',
+  bpBad:'C\u00F3digo de plano no v\u00E1lido',bpNoFund:'Fondos insuficientes para este plano \u2014 faltan {0}',
+  bpOk:'Plano aplicado \u2014 {0} piso(s) construidos por {1}',bpSync:'El campus ya coincide con este plano',
+  bpLocked:'{0} piso(s) omitidos en edificios a\u00FAn sin arrendar',
   expTitle:'Tu c\u00F3digo de save (c\u00F3pialo):',impTitle:'Pega un c\u00F3digo de save:',
   expNone:'A\u00FAn no hay save para exportar',impBad:'C\u00F3digo de save inv\u00E1lido',
   gpuStockL:'GPUs',
@@ -3129,6 +3146,8 @@ document.getElementById('bMgr').onclick=function(){
 document.getElementById('crisisMit').onclick=mitigateCrisis;
 document.getElementById('bExport').onclick=exportSave;
 document.getElementById('bImport').onclick=importSave;
+document.getElementById('bBpExp').onclick=exportBlueprint;
+document.getElementById('bBpImp').onclick=importBlueprint;
 document.getElementById('raidPay').onclick=function(){resolveRaid(true);};
 document.getElementById('raidWalk').onclick=function(){resolveRaid(false);};
 let resetArmed=0,resetTimer=null;
@@ -3217,6 +3236,8 @@ function syncButtons(){
   document.getElementById('bOverlay').classList.toggle('active',overlay);
   document.getElementById('bExport').textContent=T('bExport');
   document.getElementById('bImport').textContent=T('bImport');
+  document.getElementById('bBpExp').textContent=T('bBpExp');
+  document.getElementById('bBpImp').textContent=T('bBpImp');
   const br=document.getElementById('bReset');
   if(!resetArmed)br.textContent=T('bReset');
   document.getElementById('gBR').classList.toggle('active',lang==='pt');
@@ -3248,6 +3269,56 @@ function importSave(){
     }
   }catch(e){}
   toast(T('impBad'));
+}
+function blueprintCode(){
+  const data={bp:1,name:company,bs:buildings.map(function(b){
+    return{u:b.unlocked?1:0,fs:b.floors.map(function(f){return f.type;})};
+  })};
+  return btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function exportBlueprint(){
+  if(!started)return;
+  let code;
+  try{code=blueprintCode();}catch(e){toast(T('saveBad'));return;}
+  if(window.prompt)window.prompt(T('bpExpT'),code);
+}
+function importBlueprint(){
+  if(!started)return;
+  let code=null;
+  if(window.prompt)code=window.prompt(T('bpImpT'));
+  if(!code)return;
+  let d=null;
+  try{d=JSON.parse(decodeURIComponent(escape(atob(code.trim().replace(/\s+/g,'')))));}catch(e){d=null;}
+  if(!d||d.bp!==1||!Array.isArray(d.bs)||d.bs.length!==buildings.length){toast(T('bpBad'));return;}
+  const plans=[];let skipped=0,totalCash=0,totalComp=0,n=totalFloors();
+  for(let i=0;i<buildings.length;i++){
+    const b=buildings[i],sd=d.bs[i];
+    if(!sd||!Array.isArray(sd.fs))continue;
+    if(!b.unlocked){skipped+=Math.min(30,sd.fs.length);continue;}
+    const fs=sd.fs.slice(0,30);
+    for(let j=0;j<fs.length;j++){
+      const t=fs[j];
+      if(!FT[t]){toast(T('bpBad'));return;}
+      if(b.floors[j]&&b.floors[j].type===t)continue;
+      const cash=30000*Math.pow(1.13,n)*FT[t].costM;
+      const comp=8*Math.pow(1.13,n);
+      totalCash+=cash;totalComp+=comp;n++;
+      plans.push({bi:i,t:t,cash:cash,comp:comp});
+    }
+  }
+  if(!plans.length){toast(skipped?Tf('bpLocked',skipped):T('bpSync'));return;}
+  if(funding<totalCash||compute<totalComp){toast(Tf('bpNoFund',fmt(totalCash)));return;}
+  for(let i=0;i<plans.length;i++){
+    const p=plans[i];
+    funding-=p.cash;compute-=p.comp;
+    addFloor(p.bi,p.t);
+  }
+  invalidateWorld();
+  confetti(buildings[0].x0+buildings[0].w/2,-(2*FH));
+  sfx('build');
+  toast(Tf('bpOk',plans.length,fmt(totalCash)));
+  slackMsg('SYS',Tf('bpOk',plans.length,fmt(totalCash)));
+  if(skipped)toast(Tf('bpLocked',skipped));
 }
 const SAVE_KEY='flt_save_v4';
 function storeOK(){

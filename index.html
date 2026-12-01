@@ -85,6 +85,12 @@
       <button class="btn" id="bHR">&#128680; Spawn HR Agent</button>
       <button class="btn" id="bPrice" title="Token pricing: affects income, rivals & reviews"></button>
       <button class="btn" id="bMgr" title="Automates HR: auto counter-offers raids, fewer incidents"></button>
+      <button class="btn" id="bCrunch" title="Crunch mode: +30% output, 2x morale decay"></button>
+      <button class="btn" id="bLunch" title="Team lunch: instant morale for everyone"></button>
+      <button class="btn" id="bOps" title="Ops AI: unlocks the sip/price/mitigate bots"></button>
+      <button class="btn" id="bASip" title="Ops AI: pipe espresso straight to desks"></button>
+      <button class="btn" id="bAPrice" title="Ops AI: dynamic token pricing vs rivals"></button>
+      <button class="btn" id="bAMit" title="Ops AI: auto-pay crisis mitigation"></button>
       <button class="btn" id="bPrestige" style="display:none"></button>
     </div>
     <div class="row">
@@ -280,6 +286,12 @@ en:{
   bpBad:'Invalid blueprint code',bpNoFund:'Not enough funding for this blueprint \u2014 need {0}',
   bpOk:'Blueprint applied \u2014 {0} floor(s) built for {1}',bpSync:'Campus already matches this blueprint',
   bpLocked:'{0} floor(s) skipped in buildings you haven\u2019t leased yet',
+  bCrunch:'\uD83D\uDCA5 Crunch',crunchOn:'\uD83D\uDCA5 CRUNCH MODE ON: +30% output, morale drains 2x fast',
+  crunchOff:'Crunch mode off. The team breathes again.',
+  lunchLbl:'\uD83D\uDC56 Lunch ({0})',lunchOk:'\uD83D\uDC56 Team lunch! Everyone +14 morale.',lunchNo:'Not enough funding for lunch.',lunchCd:'Still digesting ({0}s left).',
+  moveBtn:'\uD83C\uDFAF Best Desk',moveOk:'Moved to a {0} desk!',moveNone:'No better desk free right now.',
+  opsBtn:'\uD83E\uDD16 Hire Ops AI ({0})',opsHiredLbl:'\uD83E\uDD16 Ops AI',opsOn:'\uD83E\uDD16 Ops AI hired \u2014 sip/price/mitigate bots unlocked.',opsNo:'Not enough funding for the Ops AI.',opsNeed:'Hire the Ops AI first (\uD83E\uDD16).',
+  asipLbl:'\u2615 Sip Bot',apriceLbl:'\uD83D\uDCB0 Price Bot',amitLbl:'\uD83D\uDEE1 Mit Bot',stOn:'ON',stOff:'OFF',
   expTitle:'Your save code (copy it):',impTitle:'Paste a save code:',
   expNone:'No save to export yet',impBad:'Invalid save code',
   gpuStockL:'GPUs',
@@ -480,6 +492,12 @@ pt:{
   bpBad:'C\u00F3digo de planta inv\u00E1lido',bpNoFund:'Financiamento insuficiente para esta planta \u2014 faltam {0}',
   bpOk:'Planta aplicada \u2014 {0} andar(es) constru\u00EDdos por {1}',bpSync:'O campus j\u00E1 corresponde a esta planta',
   bpLocked:'{0} andar(es) pulados em pr\u00E9dios ainda n\u00E3o alugados',
+  bCrunch:'\uD83D\uDCA5 Hora Extra',crunchOn:'\uD83D\uDCA5 HORA EXTRA: +30% de produ\u00E7\u00E3o, moral cai 2x mais r\u00E1pido',
+  crunchOff:'Hora extra desligada. A equipe respira de novo.',
+  lunchLbl:'\uD83D\uDC56 Almo\u00E7o ({0})',lunchOk:'\uD83D\uDC56 Almo\u00E7o de equipe! Todos +14 de moral.',lunchNo:'Sem fundos para o almo\u00E7o.',lunchCd:'Ainda digerindo ({0}s).',
+  moveBtn:'\uD83C\uDFAF Melhor Mesa',moveOk:'Movido para uma mesa {0}!',moveNone:'Nenhuma mesa melhor livre agora.',
+  opsBtn:'\uD83E\uDD16 Contratar IA de Opera\u00E7\u00F5es ({0})',opsHiredLbl:'\uD83E\uDD16 IA de Opera\u00E7\u00F5es',opsOn:'\uD83E\uDD16 IA de Opera\u00E7\u00F5es contratada \u2014 bots de caf\u00E9/pre\u00E7o/mitiga\u00E7\u00E3o liberados.',opsNo:'Sem fundos para a IA de Opera\u00E7\u00F5es.',opsNeed:'Contrate a IA de Opera\u00E7\u00F5es primeiro (\uD83E\uDD16).',
+  asipLbl:'\u2615 Bot de Caf\u00E9',apriceLbl:'\uD83D\uDCB0 Bot de Pre\u00E7o',amitLbl:'\uD83D\uDEE1 Bot de Mitiga\u00E7\u00E3o',stOn:'ON',stOff:'OFF',
   expTitle:'Seu c\u00F3digo de save (copie):',impTitle:'Cole um c\u00F3digo de save:',
   expNone:'Nenhum save para exportar',impBad:'C\u00F3digo de save inv\u00E1lido',
   gpuStockL:'GPUs',
@@ -680,6 +698,12 @@ es:{
   bpBad:'C\u00F3digo de plano no v\u00E1lido',bpNoFund:'Fondos insuficientes para este plano \u2014 faltan {0}',
   bpOk:'Plano aplicado \u2014 {0} piso(s) construidos por {1}',bpSync:'El campus ya coincide con este plano',
   bpLocked:'{0} piso(s) omitidos en edificios a\u00FAn sin arrendar',
+  bCrunch:'\uD83D\uDCA5 Crunch',crunchOn:'\uD83D\uDCA5 MODO CRUNCH: +30% de producci\u00F3n, la moral baja 2x m\u00E1s r\u00E1pido',
+  crunchOff:'Crunch desactivado. El equipo respira otra vez.',
+  lunchLbl:'\uD83D\uDC56 Almuerzo ({0})',lunchOk:'\uD83D\uDC56 \u00A1Almuerzo de equipo! Todos +14 de moral.',lunchNo:'Fondos insuficientes para el almuerzo.',lunchCd:'A\u00FAn digesti\u00F3n ({0}s).',
+  moveBtn:'\uD83C\uDFAF Mejor Escritorio',moveOk:'\u00A1Movido a un escritorio {0}!',moveNone:'No hay escritorio mejor libre ahora.',
+  opsBtn:'\uD83E\uDD16 Contratar IA de Operaciones ({0})',opsHiredLbl:'\uD83E\uDD16 IA de Operaciones',opsOn:'\uD83E\uDD16 IA de Operaciones contratada \u2014 bots de caf\u00E9/precio/mitigaci\u00F3n desbloqueados.',opsNo:'Fondos insuficientes para la IA de Operaciones.',opsNeed:'Contrata primero la IA de Operaciones (\uD83E\uDD16).',
+  asipLbl:'\u2615 Bot de Caf\u00E9',apriceLbl:'\uD83D\uDCB0 Bot de Precio',amitLbl:'\uD83D\uDEE1 Bot de Mitigaci\u00F3n',stOn:'ON',stOff:'OFF',
   expTitle:'Tu c\u00F3digo de save (c\u00F3pialo):',impTitle:'Pega un c\u00F3digo de save:',
   expNone:'A\u00FAn no hay save para exportar',impBad:'C\u00F3digo de save inv\u00E1lido',
   gpuStockL:'GPUs',
@@ -851,6 +875,28 @@ function initRivals(){
   rivalCd=45+rnd(0,45);
 }
 function mgrCost(){return 250000+100000*prestige;}
+function lunchCost(){return Math.max(10000,2000*agents.length);}
+function opsCost(){return 400000+150000*prestige;}
+function reassignBest(a){
+  if(!a||a.role!=='researcher'||a.dying>0)return;
+  let best=null,bestM=a.mult||1;
+  for(let i=0;i<buildings.length;i++){
+    const b=buildings[i];if(!b.unlocked)continue;
+    for(let j=0;j<b.floors.length;j++){
+      const fl=b.floors[j];
+      for(let k=0;k<fl.desks.length;k++){
+        const d=fl.desks[k];
+        if(d.agent)continue;
+        const m=fl.def.mult||1;
+        if(m>bestM){bestM=m;best={d:d,fl:fl};}
+      }
+    }
+  }
+  if(!best){toast(T('moveNone'));sfx('blip');return;}
+  if(a.home)a.home.agent=null;
+  a.home=best.d;best.d.agent=a;a.mult=bestM;
+  toast(Tf('moveOk',bestM.toFixed(1)+'\u00D7'));sfx('blip');
+}
 function dedupeRivals(){
   for(let i=0;i<rivals.length;i++){
     if(rivals[i].n.toLowerCase()===company.toLowerCase()){
@@ -1026,7 +1072,7 @@ let gpuStock=120, gpuCap=400, shipCd=40, shipEta=0, gpuWarned=false, tour=null, 
 let exp=null, expCd=60, crisis=null, crisisCd=100, curEra=-1, expSig='', crisisSig='', eraSig='';
 let hotelF=0, daycareF=0, overlay=false, needsSig='', finSig='', singularity=false, incHist=[], histCd=0;
 let beanStock=100, beanCap=200, beanCd=30, beanEta=0, beanWarned=false, price=1;
-let powerDraw=0, powerCap=100, powerWarned=false, mgr=false, inflT=0;
+let powerDraw=0, powerCap=100, powerWarned=false, mgr=false, inflT=0, crunch=false, lunchCd=0, ops=false, autoSip=false, autoPrice=false, autoMit=false, priceCd=0;
 let cam={x:120,y:-70,z:1.6};
 let slack=[], nextSlackSwap=0;
 let racksCache=null;
@@ -1605,6 +1651,9 @@ function updateAgent(a,dt){
       if(a.workKind==='type'&&Math.random()<0.02*dt*Math.pow(0.6,upLvl('rag'))){
         a.hallu++;bubble(a,pick(LP('hallu')));
       }
+      if(ops&&autoSip&&a.workKind==='type'&&a.buffT<=0&&beanStock>0&&Math.random()<0.5*dt){
+        a.buffT=30*(1+0.25*upLvl('barista'))*(a.trait==='caffeine'?2:1);beanStock=Math.max(0,beanStock-1);bubble(a,T('espresso'));
+      }
       if(a.workT<=0){
         if(a.workKind==='sip'){
           if(beanStock>0){a.buffT=30*(1+0.25*upLvl('barista'))*(a.trait==='caffeine'?2:1);a.morale=clamp(a.morale+35,0,100);bubble(a,T('espresso'));beanStock=Math.max(0,beanStock-1);}
@@ -1637,7 +1686,7 @@ function updateAgent(a,dt){
     const racks=myB.floors[myFloor].racks;
     for(let i=0;i<racks.length;i++)if(racks[i].heat>90)target-=0.3;
   }
-  if(a.state==='work'){const wf=a.trait==='workaholic'?0.5:a.trait==='diva'?2:1;a.morale=clamp(a.morale-0.35*dt*wf*(1-0.3*Math.min(1,daycareF)),0,100);}
+  if(a.state==='work'){const wf=(a.trait==='workaholic'?0.5:a.trait==='diva'?2:1)*(crunch?2:1);a.morale=clamp(a.morale-0.35*dt*wf*(1-0.3*Math.min(1,daycareF)),0,100);}
   else a.morale=clamp(a.morale+2*dt*(1+hotelF),0,100);
   if(a.morale<30&&!a.moodW){a.moodW=true;bubble(a,pick(LP('mood')));}
   else if(a.morale>50)a.moodW=false;
@@ -1809,6 +1858,15 @@ function econ(dt){
   compute+=compOut*dt;
   let income=prF*45*(1+0.25*prestige); // hype department sells the vision
   const allBoost=(activeEvent&&activeEvent.k==='allhands')?0.15:0;
+  const crunchMul=crunch?1.3:1;
+  priceCd-=dt;
+  if(ops&&autoPrice&&priceCd<=0){
+    priceCd=20;
+    let mx=0;for(let ri=0;ri<rivals.length;ri++)if(rivals[ri].comp>mx)mx=rivals[ri].comp;
+    const want=compute>=mx?2:(mx>0&&mx<compute*1.25)?0:1;
+    if(want!==price){price=want;syncButtons();hudCd=0;}
+  }
+  if(lunchCd>0)lunchCd-=dt;
   let tokR=0;
   for(let i=0;i<agents.length;i++){
     const a=agents[i];
@@ -1817,8 +1875,8 @@ function econ(dt){
     const eff2=a.eff*(1+allBoost);
     const priceMul=price===0?0.8:price===2?1.25:1;
     const tm=(a.mult||1)*(a.trait==='diva'?1.15:1);
-    income+=(working?95:25)*eff2*tm*priceMul;
-    const tr=(working?6:1)*eff2*tm*priceMul*(activeEvent&&activeEvent.k==='leak'?0.7:1);
+    income+=(working?95:25)*eff2*tm*priceMul*crunchMul;
+    const tr=(working?6:1)*eff2*tm*priceMul*(activeEvent&&activeEvent.k==='leak'?0.7:1)*crunchMul;
     tokens+=tr*dt;stats.tokens+=tr*dt;tokR+=tr;
     if(working&&Math.random()<0.005*dt*a.eff*(a.trait==='lucky'?2:1)){
       breakthroughs++;stats.bt++;
@@ -2682,7 +2740,14 @@ function mitigateCrisis(){
   advanceCrisis();
 }
 function crisisTick(dt){
-  if(crisis){crisis.t-=dt;if(crisis.t<=0)advanceCrisis();return;}
+  if(crisis){
+    if(ops&&autoMit){
+      const cd0=crisisDef(crisis.k);
+      const sg0=cd0&&cd0.stages[crisis.st];
+      if(sg0&&sg0.mit&&funding>=sg0.mit.cost&&(sg0.mit.type==='safety'?countRole('safety'):countFloorType(sg0.mit.type))>=sg0.mit.n)mitigateCrisis();
+    }
+    crisis.t-=dt;if(crisis.t<=0)advanceCrisis();return;
+  }
   if(!started||totalFloors()<8)return;
   crisisCd-=dt;
   if(crisisCd>0)return;
@@ -2940,7 +3005,10 @@ function updateHUD(){
         T('eff')+': <b>'+(selected.eff*100).toFixed(0)+'%</b> &nbsp; '+T('halluc')+': <b>'+selected.hallu.toFixed(1)+'</b> &nbsp; '+T('morale')+': <b>'+Math.round(selected.morale)+'%</b>'+
         (selected.buffT>0?'<br/>'+Tf('buff',selected.buffT.toFixed(0)):'')+
         (selected.trait?'<br/>'+T('trait')+': <b>'+traitName(selected.trait)+'</b>':'')+
-        (selected.drone?'<br/>'+T('droneT'):'');
+        (selected.drone?'<br/>'+T('droneT'):'')+
+        (selected.role==='researcher'?'<br/><button class="btn" id="iMove">'+T('moveBtn')+'</button>':'');
+      const im=document.getElementById('iMove');
+      if(im)im.onclick=function(){reassignBest(selected);};
     }
   }
 }
@@ -3143,6 +3211,36 @@ document.getElementById('bMgr').onclick=function(){
   if(funding<c){toast(T('mgrNo'));sfx('blip');return;}
   funding-=c;mgr=true;syncButtons();toast(T('mgrOn'));slackMsg('hr',T('mgrOn'));sfx('hire');hudCd=0;
 };
+document.getElementById('bCrunch').onclick=function(){
+  crunch=!crunch;syncButtons();toast(T(crunch?'crunchOn':'crunchOff'));sfx('blip');hudCd=0;
+};
+document.getElementById('bLunch').onclick=function(){
+  if(lunchCd>0){toast(Tf('lunchCd',Math.ceil(lunchCd)));sfx('blip');return;}
+  const c=lunchCost();
+  if(funding<c){toast(T('lunchNo'));sfx('blip');return;}
+  funding-=c;lunchCd=90;
+  for(let i=0;i<agents.length;i++){if(agents[i].dying<=0)agents[i].morale=clamp(agents[i].morale+14,0,100);}
+  confetti(buildings[0].x0+buildings[0].w/2,-(2*FH));
+  sfx('cash');toast(T('lunchOk'));slackMsg('SYS',T('lunchOk'));hudCd=0;
+};
+document.getElementById('bOps').onclick=function(){
+  if(ops)return;
+  const c=opsCost();
+  if(funding<c){toast(T('opsNo'));sfx('blip');return;}
+  funding-=c;ops=true;syncButtons();toast(T('opsOn'));slackMsg('hr',T('opsOn'));sfx('hire');hudCd=0;
+};
+document.getElementById('bASip').onclick=function(){
+  if(!ops){toast(T('opsNeed'));sfx('blip');return;}
+  autoSip=!autoSip;syncButtons();toast(T('asipLbl')+': '+(autoSip?T('stOn'):T('stOff')));sfx('blip');
+};
+document.getElementById('bAPrice').onclick=function(){
+  if(!ops){toast(T('opsNeed'));sfx('blip');return;}
+  autoPrice=!autoPrice;priceCd=0;syncButtons();toast(T('apriceLbl')+': '+(autoPrice?T('stOn'):T('stOff')));sfx('blip');
+};
+document.getElementById('bAMit').onclick=function(){
+  if(!ops){toast(T('opsNeed'));sfx('blip');return;}
+  autoMit=!autoMit;syncButtons();toast(T('amitLbl')+': '+(autoMit?T('stOn'):T('stOff')));sfx('blip');
+};
 document.getElementById('crisisMit').onclick=mitigateCrisis;
 document.getElementById('bExport').onclick=exportSave;
 document.getElementById('bImport').onclick=importSave;
@@ -3192,7 +3290,7 @@ function doPrestige(){
   for(let i=0;i<rivals.length;i++){rivals[i].val*=0.15;rivals[i].comp*=0.3;}
   spies=[];raid=null;
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
-  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;crunch=false;lunchCd=0;ops=false;autoSip=false;autoPrice=false;autoMit=false;priceCd=0;
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();
@@ -3233,6 +3331,18 @@ function syncButtons(){
   const bm=document.getElementById('bMgr');
   bm.textContent=mgr?T('mgrOn'):Tf('mgrBtn',fmt(mgrCost()));
   bm.classList.toggle('active',mgr);
+  const bc=document.getElementById('bCrunch');
+  bc.textContent=T('bCrunch');bc.classList.toggle('active',crunch);
+  document.getElementById('bLunch').textContent=Tf('lunchLbl',fmt(lunchCost()));
+  const bo=document.getElementById('bOps');
+  bo.textContent=ops?T('opsHiredLbl'):Tf('opsBtn',fmt(opsCost()));
+  bo.classList.toggle('active',ops);
+  document.getElementById('bASip').textContent=T('asipLbl');
+  document.getElementById('bASip').classList.toggle('active',ops&&autoSip);
+  document.getElementById('bAPrice').textContent=T('apriceLbl');
+  document.getElementById('bAPrice').classList.toggle('active',ops&&autoPrice);
+  document.getElementById('bAMit').textContent=T('amitLbl');
+  document.getElementById('bAMit').classList.toggle('active',ops&&autoMit);
   document.getElementById('bOverlay').classList.toggle('active',overlay);
   document.getElementById('bExport').textContent=T('bExport');
   document.getElementById('bImport').textContent=T('bImport');
@@ -3349,6 +3459,7 @@ function saveGame(){
     ach:JSON.parse(JSON.stringify(achv)),
     ts:Date.now(),li:Math.round(lastIncome),lt:Math.round(lastTok),gs:Math.round(gpuStock),sg:singularity?1:0,
     bn:Math.round(beanStock),pr:price,mg:mgr?1:0,
+    op:ops?1:0,cn:crunch?1:0,au:(autoSip?1:0)|(autoPrice?2:0)|(autoMit?4:0),
     ex:exp?{k:exp.k,t:Math.round(exp.t),n:(exp.sqA||[]).length}:null,
     cr:crisis?{k:crisis.k,st:crisis.st,t:Math.round(crisis.t)}:null,
     miles:MILESTONES.map(function(m){return !!m.done;}),
@@ -3374,6 +3485,9 @@ function applySave(data){
   beanCap=200;beanCd=30;beanEta=0;beanWarned=false;
   price=(data.pr===0||data.pr===1||data.pr===2)?data.pr:1;
   mgr=!!data.mg;powerDraw=0;powerCap=100;powerWarned=false;inflT=0;
+  ops=!!data.op;crunch=!!data.cn;lunchCd=0;priceCd=0;
+  const au=(typeof data.au==='number'&&isFinite(data.au))?data.au|0:0;
+  autoSip=!!(au&1);autoPrice=!!(au&2);autoMit=!!(au&4);
   shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
   exp=null;crisis=null;crisisCd=100;expCd=60;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=!!data.sg;incHist=[];histCd=0;needsSig='';finSig='';
@@ -3496,7 +3610,7 @@ function startGame(){
   paused=false;autoBuild=false;prestige=0;activeEvent=null;
   initRivals();spies=[];raid=null;resetUpgrades();resetStats();dedupeRivals();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
-  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;crunch=false;lunchCd=0;ops=false;autoSip=false;autoPrice=false;autoMit=false;priceCd=0;
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();
@@ -3537,7 +3651,7 @@ function resetGame(){
   prestige=0;activeEvent=null;
   initRivals();spies=[];raid=null;resetUpgrades();resetStats();dedupeRivals();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
-  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;crunch=false;lunchCd=0;ops=false;autoSip=false;autoPrice=false;autoMit=false;priceCd=0;
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();

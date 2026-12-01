@@ -51,6 +51,10 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 | **Localization** | Full **EN / PT-BR / ES** toggle (start screen + HUD flags), including agent chatter and achievement names |
 | **Audio** | Procedural WebAudio SFX (build, cash, milestone, blip), mute toggle |
 | **Saving** | Autosaves to `localStorage` every 20s; Continue button on the title screen; **⬆ Export / ⬇ Import base64 save codes** to back up or share runs with friends |
+| **Crunch mode (micromanage)** | Toggle 💥 **Crunch** for +30% income & token rate — but working agents burn morale **2× faster**. A pure risk/reward dial: pair it with espresso, Daycare floors, or a quick 🍕 **Team Lunch** when the meter dips |
+| **Team Lunch (active ability)** | 🍕 Buy everyone lunch: **+14 morale instantly** for the whole staff, cost scales with headcount ($2K/agent, $10K min), 90s cooldown. The emergency response to crunch fatigue, raid aftermath, or a rough crisis |
+| **Best Desk reassign (micromanage)** | 🎯 Click any researcher and hit **Best Desk**: they’ll move to the highest-multiplier free desk on campus (Prompt Pit 1.8×, Deep Research Lab 2.6×) instead of idling on a plain office chair |
+| **Ops AI (automation hub)** | 🤖 Hire the **Ops AI** ($400K, +$150K per spin-off) to unlock three toggleable bots: **☕ Sip Bot** (pipes espresso straight to working desks — buffs refresh without the walk, still burns beans), **💰 Price Bot** (auto-cycles token pricing every 20s: undercut when a rival is within 25%, premium while you lead, fair otherwise), and **🛡 Mit Bot** (auto-pays crisis mitigation whenever you can afford it and have the staff/floors). One-time hire per run; resigns on spin-off |
 | **Blueprint sharing (Phase 4)** | 📐 **Export Layout** copies your whole campus — every leased building and its floor stack — into a shareable base64 blueprint code; **Import Layout** pastes a friend’s code and rebuilds the missing floors at normal build cost (existing matching floors are kept free of charge, unaffordable plans are rejected whole, floors in buildings you haven’t leased yet are skipped with a notice). Share your Mega-Campus megabuild — the layout never leaks your funding, agents, or stats |
 | **Offline progress** | Agents keep grinding while the tab is closed: on load you earn **40% of your live income & token rates** for the time away, capped at **8 hours**. Catch-up toast + Slack report show exactly what your lab produced while you were gone (short absences <1 min earn nothing) |
 | **Agent cap** | 140 agents |
@@ -60,7 +64,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 - **Scroll / pinch:** Zoom in / out
 - **Click agent:** Inspect
 - **Space:** Pause · **B:** Build menu
-- **HUD:** Simulation speed (`1x`–`10x`), auto-build toggle, VC funding injection, HR agent spawn, token pricing cycler, **lab-manager hire**, rivals widget, research panel, achievements panel, **expeditions panel**, **agent-needs panel**, **financial dashboard**, **throughput overlay**, **tour invitations**, campus **layout export/import** (blueprint codes), save export/import, sound, language, reset, spin-off
+- **HUD:** Simulation speed (`1x`–`10x`), auto-build toggle, VC funding injection, HR agent spawn, token pricing cycler, **lab-manager hire**, **crunch toggle**, **team lunch**, **Ops AI hire + sip/price/mit bots**, rivals widget, research panel, achievements panel, **expeditions panel**, **agent-needs panel**, **financial dashboard**, **throughput overlay**, **tour invitations**, campus **layout export/import** (blueprint codes), save export/import, sound, language, reset, spin-off
 
 ### Stack
 `HTML5 Canvas` · `Vanilla JS` · `State-Machine AI` · `Vibes`
@@ -104,11 +108,11 @@ A phased plan modeled on the proven retention loops of top tycoon/sim titles —
 | **UI/UX Priorities** | ✅ Expeditions panel (risk/duration/rewards per region), ✅ crisis alert banner with live timer + mitigate button, ✅ era badge in HUD · ✅ financial dashboard (income sparkline, valuation breakdown, synergy bonuses) |
 | **Retention Goals** | ✅ Push-your-luck expedition loop for veterans, ✅ crisis management keeps late-game labs alert · ✅ completion meta (achievement tier II, 16 total), 1.0 rebuild-from-knowledge run (Institutional Knowledge persists across spin-offs) |
 
-#### Phase 4 — Live-Ops & Community (Post-Launch) 🚀 **IN PROGRESS — first slice shipped in current build**
+#### Phase 4 — Live-Ops & Community (Post-Launch) 🚀 **IN PROGRESS — two slices shipped in current build**
 | | |
 |---|---|
 | **Core Mechanics** | ✅ **Blueprint Sharing**: 📐 Export Layout / Import Layout buttons encode the full campus (buildings + floor stacks) as a base64 blueprint code and rebuild missing floors at normal build cost on import — extends the save-code system. ⬜ **Async Social** (Roblox tycoons): visit friends’ lab snapshots, weekly valuation leaderboards. ⬜ **Seasonal Decks**: themed events (holiday GPU shortage) and rotating rival rosters |
-| **Content Deliverables** | Quarterly content packs (building themes, rival packs), challenge seeds, workshop integration if greenlit to Steam |
+| **Content Deliverables** | ✅ micromanagement + automation pack (crunch mode, team lunch, best-desk reassign, Ops AI with 3 bots) · ⬜ quarterly content packs (building themes, rival packs), challenge seeds, workshop integration if greenlit to Steam |
 | **UI/UX Priorities** | ✅ one-tap layout export/import via prompt dialogs · ⬜ in-game news feed, challenge browser, blueprint gallery |
 | **Retention Goals** | ✅ creator loop (blueprint codes) for word-of-mouth growth · ⬜ appointment mechanics (weekly challenges) for long-tail UGC |
 

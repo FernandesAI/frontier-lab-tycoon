@@ -91,7 +91,7 @@
     #buildmenu{top:180px;}
     #agentinfo{top:150px;}
     #toast{top:56px;font-size:12px;padding:6px 12px;}
-    #help{display:none;}
+  #help{display:none;}
   }
   @media (max-height:820px){
     #topbar{padding:5px 8px;}
@@ -105,6 +105,26 @@
     #buildmenu{top:150px;max-height:calc(100vh - 160px);}
     #rivals,#research,#achv,#exp,#needs,#fin{max-height:46vh;}
   }
+
+    #promptModal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(5,7,14,.72);display:none;align-items:center;justify-content:center;z-index:60;}
+  #promptBox{width:min(520px,92vw);max-height:88vh;overflow-y:auto;background:#12172b;border:1px solid #3a4157;border-radius:10px;padding:12px;box-shadow:0 12px 40px rgba(0,0,0,.6);}
+  #promptHead{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+  #promptTitle{color:#8df08d;font-size:12px;letter-spacing:1px;}
+  #ctxBadge{font-size:10px;color:#8ad0ff;border:1px solid #3a4157;border-radius:6px;padding:2px 6px;}
+  #ctxQuota{font-size:10px;color:#ffd23e;}
+  #bPromptX{margin-left:auto;padding:1px 7px;}
+  #ctxLimitBanner{background:#3a1420;color:#ff5e5e;border:1px solid #ff5e5e;border-radius:6px;padding:5px 8px;font-size:11px;margin-bottom:8px;display:none;}
+  #pChips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+  #pChips .btn{font-size:10px;padding:2px 7px;}
+  #promptInput{width:100%;background:#0d1020;border:1px solid #3a4157;border-radius:6px;color:#e8ecf8;font:12px ui-monospace,Menlo,monospace;padding:8px;box-sizing:border-box;}
+  #promptFoot{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;font-size:11px;color:#7d8bab;}
+  #charCount.over{color:#ff5e5e;}
+  #bExec{margin-left:auto;}
+  #ctxHint{margin-top:6px;font-size:10px;color:#7d8bab;}
+  #ctxHint span{color:#8ad0ff;cursor:pointer;text-decoration:underline;}
+  #promptLog{margin-top:8px;border-top:1px solid #262c44;padding-top:6px;font-size:11px;max-height:180px;overflow-y:auto;line-height:1.5;}
+  .plog-ok{color:#8df08d;}.plog-hallu{color:#ff9d5c;}.plog-err{color:#ff5e5e;}
+  @media (max-width:1151px){#promptBox{width:94vw;padding:10px;}#promptTitle{font-size:11px;}}
 </style>
 </head>
 <body>
@@ -160,6 +180,7 @@
       <button class="btn" id="bInvite" title="Invite a visitor tour">&#128222; Invite Tour</button>
       <button class="btn" id="bChal" title="Weekly challenge: seeded scenario, best-time leaderboard">&#127919; Challenge</button>
       <button class="btn" id="bComm" title="Community: lab card leaderboard & blueprint gallery">&#128101; Community</button>
+      <button class="btn" id="bPrompt" title="CEO Prompt Terminal (shortcut: / or P)">&gt;_ Prompt</button>
       <button class="btn" id="bExport" title="Export save code">&#128228; Save</button>
       <button class="btn" id="bImport" title="Import save code">&#128229; Load</button>
       <button class="btn" id="bBpExp" title="Export campus blueprint code">&#128208; Layout</button>
@@ -179,6 +200,17 @@
 <div class="panel" id="fin"></div>
 <div class="panel" id="chal"></div>
 <div class="panel" id="comm"></div>
+<div id="promptModal">
+  <div id="promptBox">
+    <div id="promptHead"><b id="promptTitle">&gt;_ CEO PROMPT</b><span id="ctxBadge"></span><span id="ctxQuota"></span><button class="btn" id="bPromptX" title="Close (Esc)">&#10005;</button></div>
+    <div id="ctxLimitBanner"></div>
+    <div id="pChips"></div>
+    <input id="promptInput" maxlength="200" autocomplete="off" spellcheck="false">
+    <div id="promptFoot"><span id="charCount"></span><span id="costLbl"></span><button class="btn" id="bExec">Execute</button></div>
+    <div id="ctxHint"></div>
+    <div id="promptLog"></div>
+  </div>
+</div>
 <div class="panel" id="crisisbox"><b id="crisisTitle" style="color:#ff5e5e"></b><br/><span id="crisisText" style="font-size:11px;color:#9aa5c6"></span><br/><button class="btn" id="crisisMit"></button></div>
 <div id="toast"></div>
 <div class="panel" id="raidbox"><b id="raidTitle" style="color:#ff5e5e"></b><br/><span id="raidText" style="font-size:11px;color:#9aa5c6"></span><br/><button class="btn" id="raidPay"></button> <button class="btn" id="raidWalk"></button></div>
@@ -318,6 +350,27 @@ en:{
   uRagD:'-40% hallucination chance per level',
   uTerms:'Aggressive Term Sheets',
   uTermsD:'+25% VC injection per level',
+  uCtx:'Context Window Expansion',uCtxD:'+24 max chars & \u221210% token cost per level; +1 charge at Lv 2/4; faster recharge',
+  pBtn:'&gt;_ Prompt',pTitle:'&gt;_ CEO PROMPT TERMINAL',
+  ctxBadge:'CTX: {0}t \u00B7 Lv {1}',pQuota:'Charges: {0}/{1}',
+  p429:'429 RATE LIMITED \u2014 Context buffer cooling down ({0}s)',
+  pExec:'Execute',pChars:'{0} / {1} chars',pCost:'Cost: {0} Tokens',
+  pHint:'Expand your Context Window in the \uD83E\uDDEA Research panel',
+  pEmpty:'Type a command, or tap a chip below. Try \'help\'.',
+  pHelpText:'Commands: buy N gpus \u00B7 order beans \u00B7 build FLOOR \u00B7 hire ROLE \u00B7 team lunch \u00B7 crunch on/off \u00B7 pricing X \u00B7 invite tour \u00B7 mitigate',
+  pOkGpu:'\uD83D\uDCE6 Ordered {0} GPUs for ${1}.',pErrGpuFull:'GPU storage is already full.',
+  pOkBean:'\u2615 Bean shipment ordered (${0}).',pErrNoBar:'No Espresso Bar on campus.',
+  pOkBuild:'\uD83C\uDFD7 {0} is going up.',pErrBuild:'Cannot build that right now (funding or compute short).',
+  pOkHire:'\uD83D\uDC74 {0} hired and walking in.',pErrCap:'Headcount cap reached.',pErrDesk:'No free desks for a researcher.',
+  pOkLunch:'\uD83C\uDF55 Team lunch ordered!',pErrLunchCd:'Lunch is on cooldown ({0}s).',
+  pOkCrunchOn:'\uD83D\uDCA5 Crunch mode ON. Morale, forgive me.',pOkCrunchOff:'\u270C Crunch mode OFF.',
+  pOkPrice:'\uD83D\uDCC8 Pricing set to {0}.',pOkTour:'\uD83D\uDCDE Tour invited.',pOkMit:'\uD83D\uDEE0 Crisis mitigation paid.',
+  pErrNoCrisis:'No active crisis to mitigate.',pUnknown:'\u2753 Unrecognized command. Type \'help\'.',
+  pCompoundLocked:'\uD83D\uDD12 Compound commands (A and B) unlock at Context Lv 2.',
+  pTooLong:'\u2702 Command exceeds context window ({0} chars max).',
+  pNoTokens:'Not enough Tokens ({0} needed).',pNoFund:'Lab is broke \u2014 no funding to run commands.',
+  pHallu:'\uD83D\uDC34 HALLUCINATED: {0}',
+  pHalluSlack:'The CEO terminal just ordered {0}. Nobody questioned it.',
   uBarista:'Espresso Overclocking',
   uBaristaD:'+25% espresso buff duration per level',
   uSched:'Compute Scheduler',
@@ -544,6 +597,27 @@ pt:{
   uRagD:'-40% de chance de alucina\u00E7\u00E3o por n\u00EDvel',
   uTerms:'Term Sheets Agressivos',
   uTermsD:'+25% de verba de VC por n\u00EDvel',
+  uCtx:'Expans\u00E3o de Janela de Contexto',uCtxD:'+24 caracteres e \u221210% de custo em tokens por n\u00EDvel; +1 carga no Nv 2/4; recarga mais r\u00E1pida',
+  pBtn:'&gt;_ Prompt',pTitle:'&gt;_ TERMINAL DE PROMPT DO CEO',
+  ctxBadge:'CTX: {0}t \u00B7 Nv {1}',pQuota:'Charges: {0}/{1}',
+  p429:'429 LIMITE ATINGIDO \u2014 buffer de contexto esfriando ({0}s)',
+  pExec:'Executar',pChars:'{0} / {1} caracteres',pCost:'Custo: {0} Tokens',
+  pHint:'Expanda sua Janela de Contexto no painel \uD83E\uDDEA Pesquisa',
+  pEmpty:'Digite um comando ou toque num atalho. Tente \'help\'.',
+  pHelpText:'Comandos: buy N gpus \u00B7 order beans \u00B7 build FLOOR \u00B7 hire ROLE \u00B7 team lunch \u00B7 crunch on/off \u00B7 pricing X \u00B7 invite tour \u00B7 mitigate',
+  pOkGpu:'\uD83D\uDCE6 Pediu {0} GPUs por ${1}.',pErrGpuFull:'O armazenamento de GPUs j\u00E1 est\u00E1 cheio.',
+  pOkBean:'\u2615 Pedido de gr\u00E3os feito (${0}).',pErrNoBar:'Sem Espresso Bar no campus.',
+  pOkBuild:'\uD83C\uDFD7 {0} est\u00E1 subindo.',pErrBuild:'N\u00E3o d\u00E1 para construir agora (verba ou computo insuficientes).',
+  pOkHire:'\uD83D\uDC74 {0} contratado e chegando.',pErrCap:'Limite de funcion\u00E1rios atingido.',pErrDesk:'Sem mesas livres para pesquisador.',
+  pOkLunch:'\uD83C\uDF55 Almo\u00E7o de equipe pedido!',pErrLunchCd:'Almo\u00E7o em recarga ({0}s).',
+  pOkCrunchOn:'\uD83D\uDCA5 Crunch ativado. Moral, me perdoa.',pOkCrunchOff:'\u270C Crunch desativado.',
+  pOkPrice:'\uD83D\uDCC8 Pre\u00E7o definido: {0}.',pOkTour:'\uD83D\uDCDE Visita convidada.',pOkMit:'\uD83D\uDEE0 Mitiga\u00E7\u00E3o da crise paga.',
+  pErrNoCrisis:'Nenhuma crise ativa para mitigar.',pUnknown:'\u2753 Comando desconhecido. Digite \'help\'.',
+  pCompoundLocked:'\uD83D\uDD12 Comandos compostos (A and B) liberam no Nv 2 de Contexto.',
+  pTooLong:'\u2702 Comando excede a janela de contexto (m\u00E1x {0} caracteres).',
+  pNoTokens:'Tokens insuficientes ({0} necess\u00E1rios).',pNoFund:'O lab est\u00E1 sem verba para executar comandos.',
+  pHallu:'\uD83D\uDC34 ALUCINOU: {0}',
+  pHalluSlack:'O terminal do CEO acabou de pedir {0}. Ningu\u00E9m questionou.',
   uBarista:'Overclock de Expresso',
   uBaristaD:'+25% de dura\u00E7\u00E3o do buff por n\u00EDvel',
   uSched:'Escalonador de Compute',
@@ -770,6 +844,27 @@ es:{
   uRagD:'-40% de probabilidad de alucinaci\u00F3n por nivel',
   uTerms:'Hojas de T\u00E9rminos Agresivas',
   uTermsD:'+25% de capital de VC por nivel',
+  uCtx:'Expansi\u00F3n de Ventana de Contexto',uCtxD:'+24 caracteres y \u221210% de coste en tokens por nivel; +1 carga en Nv 2/4; recarga m\u00E1s r\u00E1pida',
+  pBtn:'&gt;_ Prompt',pTitle:'&gt;_ TERMINAL DE PROMPT DEL CEO',
+  ctxBadge:'CTX: {0}t \u00B7 Nv {1}',pQuota:'Cargas: {0}/{1}',
+  p429:'429 L\u00CDMITE ALCANZADO \u2014 b\u00FAfer de contexto enfri\u00E1ndose ({0}s)',
+  pExec:'Ejecutar',pChars:'{0} / {1} caracteres',pCost:'Coste: {0} Tokens',
+  pHint:'Ampl\u00EDa tu Ventana de Contexto en el panel \uD83E\uDDEA Investigaci\u00F3n',
+  pEmpty:'Escribe un comando o toca un atajo. Prueba \'help\'.',
+  pHelpText:'Comandos: buy N gpus \u00B7 order beans \u00B7 build FLOOR \u00B7 hire ROLE \u00B7 team lunch \u00B7 crunch on/off \u00B7 pricing X \u00B7 invite tour \u00B7 mitigate',
+  pOkGpu:'\uD83D\uDCE6 Pidi\u00F3 {0} GPUs por ${1}.',pErrGpuFull:'El almacenamiento de GPUs ya est\u00E1 lleno.',
+  pOkBean:'\u2615 Pedido de granos hecho (${0}).',pErrNoBar:'Sin Espresso Bar en el campus.',
+  pOkBuild:'\uD83C\uDFD7 {0} est\u00E1 subiendo.',pErrBuild:'No se puede construir ahora (fondo o c\u00F3mputo insuficientes).',
+  pOkHire:'\uD83D\uDC74 {0} contratado y en camino.',pErrCap:'L\u00EDmite de personal alcanzado.',pErrDesk:'Sin escritorios libres para investigador.',
+  pOkLunch:'\uD83C\uDF55 \u00A1Almuerzo de equipo pedido!',pErrLunchCd:'Almuerzo en recarga ({0}s).',
+  pOkCrunchOn:'\uD83D\uDCA5 Crunch activado. Moral, perd\u00F3name.',pOkCrunchOff:'\u270C Crunch desactivado.',
+  pOkPrice:'\uD83D\uDCC8 Precio fijado: {0}.',pOkTour:'\uD83D\uDCDE Visita invitada.',pOkMit:'\uD83D\uDEE0 Mitigaci\u00F3n de crisis pagada.',
+  pErrNoCrisis:'No hay crisis activa que mitigar.',pUnknown:'\u2753 Comando desconocido. Escribe \'help\'.',
+  pCompoundLocked:'\uD83D\uDD12 Los comandos compuestos (A and B) se desbloquean en Nv 2 de Contexto.',
+  pTooLong:'\u2702 El comando excede la ventana de contexto (m\u00E1x {0} caracteres).',
+  pNoTokens:'Tokens insuficientes (se necesitan {0}).',pNoFund:'El lab est\u00E1 sin fondos para ejecutar comandos.',
+  pHallu:'\uD83D\uDC34 ALCUCIN\u00D3: {0}',
+  pHalluSlack:'El terminal del CEO acaba de pedir {0}. Nadie lo cuestion\u00F3.',
   uBarista:'Overclock de Espresso',
   uBaristaD:'+25% de duraci\u00F3n del buff por nivel',
   uSched:'Planificador de C\u00F3mputo',
@@ -1082,7 +1177,8 @@ const UPGRADES=[
   {k:'terms',n:'uTerms',d:'uTermsD',max:5},
   {k:'barista',n:'uBarista',d:'uBaristaD',max:5},
   {k:'sched',n:'uSched',d:'uSchedD',max:5},
-  {k:'amb',n:'uAmb',d:'uAmbD',max:5}
+  {k:'amb',n:'uAmb',d:'uAmbD',max:5},
+  {k:'ctx',n:'uCtx',d:'uCtxD',max:5}
 ];
 function upLvl(k){return upgrades[k]||0;}
 function upCost(lvl){return 4+4*lvl;}
@@ -1124,7 +1220,9 @@ const ACHV=[
   {k:'decacorn',n:'Decacorn Rancher',npt:'Criador de Decacornios',nes:'Criador de Decacornios',d:'Reach a $1B valuation.',dpt:'Alcance uma avalia\u00E7\u00E3o de $1B.',des:'Alcanza una valoraci\u00F3n de $1B.',c:function(){return stats.maxVal>=1e9;}},
   {k:'exptok',n:'Exponential Growth Curves',npt:'Curvas de Crescimento Exponencial',nes:'Curvas de Crecimiento Exponencial',d:'Print 100M tokens.',dpt:'Imprima 100M de tokens.',des:'Imprime 100M de tokens.',c:function(){return stats.tokens>=100e6;}},
   {k:'serialfound',n:'Serial Founder',npt:'Fundador Serial',nes:'Fundador Serial',d:'Spin off 5 times.',dpt:'Crie 5 spin-offs.',des:'Haz 5 spin-offs.',c:function(){return stats.spins>=5;}},
-  {k:'ghost',n:'Ghost in the Racks',npt:'Fantasma nos Racks',nes:'Fantasma en los Racks',d:'Catch 10 rival spies.',dpt:'Pegue 10 espi\u00F5es rivais.',des:'Atrapa 10 esp\u00EDas rivales.',c:function(){return stats.spies>=10;}}
+  {k:'ghost',n:'Ghost in the Racks',npt:'Fantasma nos Racks',nes:'Fantasma en los Racks',d:'Catch 10 rival spies.',dpt:'Pegue 10 espi\u00F5es rivais.',des:'Atrapa 10 esp\u00EDas rivales.',c:function(){return stats.spies>=10;}},
+  {k:'prompteng',n:'Prompt Engineer',npt:'Engenheiro de Prompts',nes:'Ingeniero de Prompts',d:'Execute 50 commands via the CEO Prompt Terminal.',dpt:'Execute 50 comandos via Terminal de Prompt do CEO.',des:'Ejecuta 50 comandos con el Terminal de Prompt del CEO.',c:function(){return stats.prompts>=50;}},
+  {k:'halluvictim',n:'Hallucination Victim',npt:'V\u00EDtima de Alucina\u00E7\u00E3o',nes:'V\u00EDctima de la Alucinaci\u00F3n',d:'Have 5 CEO prompts misinterpreted by your agents.',dpt:'Tenha 5 prompts do CEO mal interpretados por seus agentes.',des:'Sufre 5 prompts del CEO malinterpretados por tus agentes.',c:function(){return stats.phallu>=5;}}
 ];
 function achvName(a){return lang==='pt'?a.npt:(lang==='es'&&a.nes)?a.nes:a.n;}
 function achvDesc(a){return lang==='pt'?a.dpt:(lang==='es'&&a.des)?a.des:a.d;}
@@ -1143,10 +1241,10 @@ function checkAchievements(){
   }
 }
 function statsSig(){
-  return stats.fired+'|'+stats.hires+'|'+stats.paperclips+'|'+stats.bt+'|'+Math.round(stats.tokens)+'|'+stats.spins+'|'+stats.spies+'|'+stats.incidents+'|'+Math.round(stats.maxVal)+'|'+stats.sings+'|'+lang;
+  return stats.fired+'|'+stats.hires+'|'+stats.paperclips+'|'+stats.bt+'|'+Math.round(stats.tokens)+'|'+stats.spins+'|'+stats.spies+'|'+stats.incidents+'|'+Math.round(stats.maxVal)+'|'+stats.sings+'|'+stats.prompts+'|'+stats.phallu+'|'+lang;
 }
 function resetStats(){
-  stats={fired:0,hires:0,paperclips:0,bt:0,tokens:0,spins:0,spies:0,incidents:0,maxVal:0,sings:0};
+  stats={fired:0,hires:0,paperclips:0,bt:0,tokens:0,spins:0,spies:0,incidents:0,maxVal:0,sings:0,prompts:0,phallu:0};
   achv={};achvSig='';
 }
 
@@ -1230,8 +1328,14 @@ const bridgeFloor=2;
 let hrCd=0, vcCd=0, incidentCd=20, globT=0, hudCd=0, saveCd=20, capWarned=false;
 let prestige=0, activeEvent=null, eventCd=30, nightF=0, lastIncome=0, lastTok=0;
 let rivals=[], rivalCd=45, spyCd=90, spies=[], raid=null;
-let upgrades={rag:0,terms:0,barista:0,sched:0,amb:0}, researchSig='';
-let stats={fired:0,hires:0,paperclips:0,bt:0,tokens:0,spins:0,spies:0,incidents:0,maxVal:0,sings:0}, achv={}, achvSig='';
+let upgrades={rag:0,terms:0,barista:0,sched:0,amb:0,ctx:0}, researchSig='';
+function ctxMax(){return 48+24*upLvl('ctx');}
+function ctxCharges(){return 2+(upLvl('ctx')>=2?1:0)+(upLvl('ctx')>=4?1:0);}
+function ctxRecharge(){return Math.max(40,90-10*upLvl('ctx'));}
+function ctxCostMul(){return Math.max(0.5,1-0.1*upLvl('ctx'));}
+function ctxCompound(){return upLvl('ctx')>=2;}
+function promptCost(s){return Math.round((400+Math.max(0,(s||'').length-10)*80)*ctxCostMul());}
+let stats={fired:0,hires:0,paperclips:0,bt:0,tokens:0,spins:0,spies:0,incidents:0,maxVal:0,sings:0,prompts:0,phallu:0}, achv={}, achvSig='';
 let gpuStock=120, gpuCap=400, shipCd=40, shipEta=0, gpuWarned=false, tour=null, tourCd=140;
 let exp=null, expCd=60, crisis=null, crisisCd=100, curEra=-1, expSig='', crisisSig='', eraSig='';
 let hotelF=0, daycareF=0, overlay=false, needsSig='', finSig='', singularity=false, incHist=[], histCd=0;
@@ -1939,6 +2043,9 @@ function pickW(arr){
 function econ(dt){
   seasonRefresh();
   chalTick(dt);
+  promptCd-=dt;
+  if(promptCharges<ctxCharges()&&promptCd<=0){promptCharges++;if(promptCharges<ctxCharges())promptCd=ctxRecharge();else promptCd=0;}
+  else if(promptCharges>=ctxCharges())promptCd=0;
   const racks=racksAll();
   let coolingF=0,penthouse=0,prF=0,legalF=0,boardF=0,dockF=0,whF=0,hotelN=0,daycareN=0,espN=0,solarN=0;
   for(let i=0;i<buildings.length;i++){const b=buildings[i];if(!b.unlocked)continue;
@@ -2272,6 +2379,9 @@ function applyLang(){
   document.getElementById('bGround').innerHTML=T('bGround');
   document.getElementById('bChal').innerHTML=T('chalBtn');
   document.getElementById('bComm').innerHTML=T('commBtn');
+  document.getElementById('bPrompt').innerHTML=T('pBtn');
+  document.getElementById('bExec').textContent=T('pExec');
+  if(promptOpen)renderPrompt();
   if(!resetArmed)document.getElementById('bReset').textContent=T('bReset');
   if(!presArmed)document.getElementById('bPrestige').textContent=T('prestigeBtn');
   document.getElementById('tickerText').textContent=started?'':T('booting');
@@ -3014,7 +3124,7 @@ function updateHUD(){
   }
   const rs=document.getElementById('research');
   if(rs.style.display==='block'&&started){
-    const sig=breakthroughs+'|'+upLvl('rag')+upLvl('terms')+upLvl('barista')+upLvl('sched')+upLvl('amb')+'|'+lang;
+    const sig=breakthroughs+'|'+upLvl('rag')+upLvl('terms')+upLvl('barista')+upLvl('sched')+upLvl('amb')+upLvl('ctx')+'|'+lang;
     if(sig!==researchSig){
       researchSig=sig;
       let h='<b style="color:#8df08d">'+T('researchTitle')+'</b> <span style="color:#ffd23e">\uD83D\uDCA1'+breakthroughs+'</span>';
@@ -3218,6 +3328,7 @@ function updateHUD(){
       if(im)im.onclick=function(){reassignBest(selected);};
     }
   }
+  if(promptOpen)renderPrompt();
 }
 function buildMenu(){
   const m=document.getElementById('buildmenu');
@@ -3321,7 +3432,8 @@ window.addEventListener('keydown',function(e){
   else if(e.key==='-')cam.z=clamp(cam.z/1.15,0.25,3);
   else if(e.key===' '){e.preventDefault();togglePause();}
   else if(e.key==='b'||e.key==='B')buildMenu();
-  else if(e.key==='Escape'){document.getElementById('buildmenu').style.display='none';document.getElementById('bBuild').classList.remove('active');hideInfo();}
+  else if(e.key==='/'||e.key==='p'||e.key==='P')openPrompt();
+  else if(e.key==='Escape'){closePrompt();document.getElementById('buildmenu').style.display='none';document.getElementById('bBuild').classList.remove('active');hideInfo();}
 });
 function clampCam(){
   cam.x=clamp(cam.x,-300,worldRight()+300);
@@ -3497,7 +3609,8 @@ function doPrestige(){
   for(let i=0;i<rivals.length;i++){rivals[i].val*=0.15;rivals[i].comp*=0.3;}
   spies=[];raid=null;
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
-  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;crunch=false;lunchCd=0;ops=false;autoSip=false;autoPrice=false;autoMit=false;priceCd=0;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;crunch=false;lunchCd=0;ops=false;autoSip=false;autoPrice=false;autoMit=false;priceCd=0;promptCharges=ctxCharges();promptCd=0;promptLog=[];
+  if(promptOpen)closePrompt();
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();
@@ -3718,6 +3831,7 @@ function saveGame(){
     bn:Math.round(beanStock),pr:price,mg:mgr?1:0,
     op:ops?1:0,cn:crunch?1:0,au:(autoSip?1:0)|(autoPrice?2:0)|(autoMit?4:0),
     ch:ch?{w:ch.w,k:ch.k,t:Math.round(ch.t),d:ch.done?1:0}:null,
+    pq:promptCharges,pcd:Math.round(promptCd),
     ex:exp?{k:exp.k,t:Math.round(exp.t),n:(exp.sqA||[]).length}:null,
     cr:crisis?{k:crisis.k,st:crisis.st,t:Math.round(crisis.t)}:null,
     miles:MILESTONES.map(function(m){return !!m.done;}),
@@ -3768,8 +3882,10 @@ function applySave(data){
     const ks=Object.keys(upgrades);
     for(let i=0;i<ks.length;i++)if(typeof data.up[ks[i]]==='number')upgrades[ks[i]]=clamp(Math.floor(data.up[ks[i]]),0,5);
   }
+  promptCharges=(typeof data.pq==='number'&&isFinite(data.pq))?clamp(Math.floor(data.pq),0,ctxCharges()):ctxCharges();
+  promptCd=(typeof data.pcd==='number'&&isFinite(data.pcd)&&data.pcd>=0)?data.pcd:0;
   if(data.st){
-    const sks=['fired','hires','paperclips','bt','tokens','spins','spies','incidents','maxVal','sings'];
+    const sks=['fired','hires','paperclips','bt','tokens','spins','spies','incidents','maxVal','sings','prompts','phallu'];
     for(let i=0;i<sks.length;i++)if(typeof data.st[sks[i]]==='number'&&isFinite(data.st[sks[i]]))stats[sks[i]]=Math.max(0,data.st[sks[i]]);
   }
   if(data.ach){
@@ -3852,6 +3968,223 @@ function applySave(data){
   return true;
 }
 
+// ---------- CEO prompt terminal ----------
+let promptOpen=false,promptCharges=2,promptCd=0,promptLog=[],phIdx=0;
+const PH_EX=['buy 200 gpus','build solar array','order beans','team lunch','hire researcher','pricing premium','invite tour','crunch on'];
+const CHIP_CMDS=['buy 200 gpus','build solar array','team lunch','pricing premium'];
+const FT_WORDS=[
+  ['solar array','solar'],['server farm','server'],['gpu warehouse','warehouse'],['espresso bar','espresso'],
+  ['cooling tower','cooling'],['prompt pit','pit'],['deep research','lab'],['server hotel','hotel'],
+  ['agent daycare','daycare'],['shipping dock','dock'],['legal','legal'],['compliance','legal'],
+  ['warehouse','warehouse'],['espresso','espresso'],['cooling','cooling'],['solar','solar'],
+  ['server','server'],['hotel','hotel'],['daycare','daycare'],['pit','pit'],['dock','dock'],['lab','lab']
+];
+function splitCompound(s){
+  const parts=s.split(/\s+and\s+|,\s*/i).map(function(x){return x.trim();}).filter(function(x){return x.length;});
+  return parts.length?parts.slice(0,2):[s];
+}
+function parseIntent(raw){
+  const t=String(raw).toLowerCase().replace(/[!?]/g,'').trim();
+  if(/\bhelp\b|^\?$/.test(t))return{a:'help'};
+  let m=t.match(/(?:buy|order|get)\s+(\d+)\s*gpus?/)||t.match(/(?:buy|order|get)\s+(?:more\s+)?gpus?/);
+  if(m)return{a:'gpu',n:m[1]?Math.max(1,Math.floor(+m[1])):100};
+  if(/(?:buy|order|get|restock)\s+(?:more\s+)?(?:espresso\s+)?beans?|order\s+espresso/.test(t))return{a:'bean'};
+  if(/\bcrunch\s+on\b/.test(t))return{a:'crunch',on:true};
+  if(/\bcrunch\s+off\b/.test(t))return{a:'crunch',on:false};
+  m=t.match(/(?:pricing|price)\s+(undercut|fair|premium)/);
+  if(m)return{a:'price',p:m[1]==='undercut'?0:(m[1]==='fair'?1:2)};
+  if(/\bteam\s+lunch\b|^\blunch\b/.test(t))return{a:'lunch'};
+  m=t.match(/(?:hire|recruit)\s+(?:a\s+|an\s+)?(researchers?|infra|hr|safety)/);
+  if(m)return{a:'hire',role:m[1].replace('researchers','researcher')};
+  if(/\btour\b/.test(t))return{a:'tour'};
+  if(/\bmitigate\b/.test(t))return{a:'mit'};
+  if(/\b(?:build|add|construct)\b/.test(t)){
+    for(let i=0;i<FT_WORDS.length;i++)if(t.indexOf(FT_WORDS[i][0])>=0)return{a:'build',t:FT_WORDS[i][1]};
+  }
+  return{a:'?'};
+}
+function wrongFor(it){
+  if(it.a==='gpu')return{a:'bean'};
+  if(it.a==='bean')return{a:'gpu',n:10};
+  if(it.a==='build')return{a:'build',t:'espresso'};
+  if(it.a==='hire')return{a:'hire',role:'hr'};
+  if(it.a==='crunch')return{a:'crunch',on:!it.on};
+  if(it.a==='price')return{a:'price',p:Math.floor(Math.random()*3)};
+  return{a:'bean'};
+}
+function execIntent(it){
+  if(it.a==='?')return{ok:false,msg:T('pUnknown')};
+  if(it.a==='help')return{ok:true,msg:T('pHelpText')};
+  if(it.a==='gpu'){
+    const room=gpuCap-gpuStock;
+    if(room<1)return{ok:false,msg:T('pErrGpuFull')};
+    const n=Math.min(it.n,Math.floor(room));
+    const unit=Math.round((60000+25000*prestige)/220);
+    const cost=n*unit;
+    if(funding<cost)return{ok:false,msg:T('pNoFund')};
+    funding-=cost;gpuStock=Math.min(gpuCap,gpuStock+n);
+    sfx('cash');
+    return{ok:true,msg:Tf('pOkGpu',Math.round(n),fmt(cost))};
+  }
+  if(it.a==='bean'){
+    if(countFloorType('espresso')<1)return{ok:false,msg:T('pErrNoBar')};
+    const bcost=8000+2000*prestige;
+    if(funding<bcost)return{ok:false,msg:T('pNoFund')};
+    funding-=bcost;beanEta=12;beanCd=Math.max(beanCd,50);
+    sfx('cash');
+    return{ok:true,msg:Tf('pOkBean',fmt(bcost))};
+  }
+  if(it.a==='build'){
+    if(buildFloor(it.t,false))return{ok:true,msg:Tf('pOkBuild',ftN(FT[it.t]))};
+    return{ok:false,msg:T('pErrBuild')};
+  }
+  if(it.a==='hire'){
+    if(agents.length>=MAX_AGENTS)return{ok:false,msg:T('pErrCap')};
+    if(funding<15000)return{ok:false,msg:T('pNoFund')};
+    if(it.role==='researcher'){
+      const d=freeDeskAny();
+      if(!d)return{ok:false,msg:T('pErrDesk')};
+      funding-=15000;hrCd=9;stats.hires++;
+      const f=deskFloorObj(d);
+      const a=spawnAgent('researcher',f.b.idx,f.idx,d);
+      if(a){a.x=buildings[f.b.idx].ex;slackMsg('hr',Tf('onboarded',a.name));}
+    }else{
+      funding-=15000;hrCd=9;stats.hires++;
+      const a=spawnAgent(it.role,0,0,null);
+      if(a)slackMsg('hr',Tf('onboarded',a.name));
+    }
+    sfx('hire');
+    return{ok:true,msg:Tf('pOkHire',roleLabel(it.role))};
+  }
+  if(it.a==='lunch'){
+    if(lunchCd>0)return{ok:false,msg:Tf('pErrLunchCd',Math.ceil(lunchCd))};
+    const cost=lunchCost();
+    if(funding<cost)return{ok:false,msg:T('pNoFund')};
+    funding-=cost;lunchCd=90;
+    for(let i=0;i<agents.length;i++)agents[i].morale=Math.min(100,(agents[i].morale||70)+14);
+    confetti(cam.x,cam.y);sfx('cash');hudCd=0;
+    return{ok:true,msg:T('pOkLunch')};
+  }
+  if(it.a==='crunch'){
+    crunch=it.on;syncButtons();sfx('blip');hudCd=0;
+    return{ok:true,msg:T(it.on?'pOkCrunchOn':'pOkCrunchOff')};
+  }
+  if(it.a==='price'){
+    price=it.p;syncButtons();sfx('blip');hudCd=0;
+    return{ok:true,msg:Tf('pOkPrice',T('price'+price))};
+  }
+  if(it.a==='tour'){
+    if(tour)return{ok:false,msg:T('tourBusy')};
+    if(totalFloors()<4)return{ok:false,msg:T('expLocked')};
+    inviteTour();
+    return{ok:true,msg:T('pOkTour')};
+  }
+  if(it.a==='mit'){
+    if(!crisis)return{ok:false,msg:T('pErrNoCrisis')};
+    mitigateCrisis();
+    return{ok:true,msg:T('pOkMit')};
+  }
+  return{ok:false,msg:T('pUnknown')};
+}
+function pushLog(st,msg){
+  promptLog.push({s:st,m:msg});
+  if(promptLog.length>5)promptLog.shift();
+}
+function executePrompt(){
+  if(!started||!promptOpen)return;
+  if(promptCharges<=0){renderPrompt();sfx('blip');return;}
+  const inp=document.getElementById('promptInput');
+  const raw=(inp.value||'').trim();
+  if(!raw)return;
+  const mx=ctxMax();
+  if(raw.length>mx){pushLog('ERR',Tf('pTooLong',mx));renderPrompt();sfx('blip');return;}
+  const cost=promptCost(raw);
+  if(tokens<cost){pushLog('ERR',Tf('pNoTokens',fmt(cost)));renderPrompt();sfx('blip');return;}
+  if(funding<100){pushLog('ERR',T('pNoFund'));renderPrompt();sfx('blip');return;}
+  tokens-=cost;
+  promptCharges--;
+  if(promptCharges<ctxCharges())promptCd=ctxRecharge();
+  const parts=splitCompound(raw);
+  if(parts.length>1&&!ctxCompound()){pushLog('ERR',T('pCompoundLocked'));renderPrompt();return;}
+  const hallucinate=alignment<50&&Math.random()<0.12*Math.pow(0.6,upLvl('rag'));
+  let anyOk=false;
+  for(let i=0;i<parts.length;i++){
+    stats.prompts++;
+    let it=parseIntent(parts[i]);
+    if(hallucinate&&it.a!=='?'){
+      const w=execIntent(wrongFor(it));
+      pushLog('HALLU',Tf('pHallu',w.msg));
+      slackMsg('SYS',Tf('pHalluSlack',w.msg));
+      stats.phallu++;
+    }else{
+      const r=execIntent(it);
+      if(r.ok)anyOk=true;
+      pushLog(r.ok?'OK':'ERR',r.msg);
+    }
+  }
+  checkAchievements();
+  inp.value='';
+  renderPrompt();
+  sfx('blip');
+  hudCd=0;
+}
+function renderPrompt(){
+  const mx=ctxMax(),lv=upLvl('ctx');
+  document.getElementById('ctxBadge').textContent=Tf('ctxBadge',mx,lv);
+  document.getElementById('ctxQuota').textContent=Tf('pQuota',promptCharges,ctxCharges())+(promptCd>0&&promptCharges<ctxCharges()?' \u00B7 '+Math.ceil(promptCd)+'s':'');
+  const banner=document.getElementById('ctxLimitBanner');
+  if(promptCharges<=0){banner.style.display='block';banner.textContent=Tf('p429',Math.ceil(promptCd));}
+  else banner.style.display='none';
+  const inp=document.getElementById('promptInput');
+  const len=(inp.value||'').length;
+  const cc=document.getElementById('charCount');
+  cc.textContent=Tf('pChars',len,mx);
+  if(len>mx)cc.classList.add('over');else cc.classList.remove('over');
+  const cost=promptCost(inp.value||'');
+  document.getElementById('costLbl').textContent=Tf('pCost',fmt(cost));
+  document.getElementById('bExec').disabled=!(len>0&&len<=mx&&tokens>=cost&&funding>=100&&promptCharges>0);
+  const lg=document.getElementById('promptLog');
+  if(!promptLog.length)lg.innerHTML='<span style="color:#5d688a">'+T('pEmpty')+'</span>';
+  else lg.innerHTML=promptLog.map(function(e){return '<div class="plog-'+e.s.toLowerCase()+'">['+e.s+'] '+esc(e.m)+'</div>';}).join('');
+}
+function openPrompt(){
+  if(!started||promptOpen)return;
+  promptOpen=true;
+  document.getElementById('promptModal').style.display='flex';
+  const inp=document.getElementById('promptInput');
+  phIdx++;
+  inp.placeholder=PH_EX[phIdx%PH_EX.length];
+  inp.value='';
+  const hint=document.getElementById('ctxHint');
+  hint.innerHTML=esc(T('pHint'))+' <span id="ctxHintGo">\u2192 '+esc(T('researchTitle'))+'</span>';
+  document.getElementById('ctxHintGo').onclick=function(){
+    closePrompt();
+    document.getElementById('research').style.display='block';
+    document.getElementById('bResearch').classList.add('active');
+  };
+  const ce=document.getElementById('pChips');
+  ce.innerHTML='';
+  for(let i=0;i<CHIP_CMDS.length;i++){
+    const c=document.createElement('button');
+    c.className='btn';c.textContent=CHIP_CMDS[i];
+    c.onclick=function(){inp.value=this.textContent;renderPrompt();inp.focus();};
+    ce.appendChild(c);
+  }
+  renderPrompt();
+  sfx('blip');
+  inp.focus();
+}
+function closePrompt(){
+  promptOpen=false;
+  document.getElementById('promptModal').style.display='none';
+}
+document.getElementById('bPrompt').onclick=openPrompt;
+document.getElementById('bPromptX').onclick=closePrompt;
+document.getElementById('bExec').onclick=executePrompt;
+document.getElementById('promptInput').addEventListener('input',renderPrompt);
+document.getElementById('promptInput').addEventListener('keydown',function(e){if(e.key==='Enter')executePrompt();});
+document.getElementById('promptModal').addEventListener('click',function(e){if(e.target===this)closePrompt();});
+
 // ---------- start screen ----------
 const nameInput=document.getElementById('cnameInput');
 function randomName(){nameInput.value=Math.random()<0.5?pick(COMPANY_PRESETS):pick(NAME_PRE)+pick(NAME_SUF);}
@@ -3886,7 +4219,8 @@ function startGame(){
   ch=null;chalM={inc:1,md:1};
   initRivals();spies=[];raid=null;resetUpgrades();resetStats();dedupeRivals();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
-  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;crunch=false;lunchCd=0;ops=false;autoSip=false;autoPrice=false;autoMit=false;priceCd=0;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;crunch=false;lunchCd=0;ops=false;autoSip=false;autoPrice=false;autoMit=false;priceCd=0;promptCharges=ctxCharges();promptCd=0;promptLog=[];
+  if(promptOpen)closePrompt();
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();
@@ -3929,7 +4263,8 @@ function resetGame(){
   ch=null;chalM={inc:1,md:1};
   initRivals();spies=[];raid=null;resetUpgrades();resetStats();dedupeRivals();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
-  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;crunch=false;lunchCd=0;ops=false;autoSip=false;autoPrice=false;autoMit=false;priceCd=0;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;crunch=false;lunchCd=0;ops=false;autoSip=false;autoPrice=false;autoMit=false;priceCd=0;promptCharges=ctxCharges();promptCd=0;promptLog=[];
+  if(promptOpen)closePrompt();
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();

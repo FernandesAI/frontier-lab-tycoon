@@ -63,7 +63,8 @@
   #startBtn{font-size:14px;padding:8px 22px;border-color:#8df08d;color:#8df08d;}
   #continueBtn{display:none;font-size:12px;padding:8px 16px;border-color:#ffd23e;color:#ffd23e;margin-left:8px;}
   #startTip{font-size:10px;color:#5d688a;margin-top:14px;line-height:1.6;}
-  #rivals,#research,#achv,#exp,#needs,#fin,#chal,#comm{max-height:52vh;overflow-y:auto;max-width:46vw;}
+  #rivals,#research,#achv,#exp,#needs,#fin,#chal,#comm,#news{max-height:52vh;overflow-y:auto;max-width:46vw;}
+  #news{position:fixed;left:10px;bottom:34px;display:none;z-index:6;pointer-events:auto;font-size:11px;line-height:1.6;min-width:260px;}
   @media (max-width:1699px){
     #company{font-size:14px;}
     #valuation{font-size:18px;}
@@ -103,7 +104,7 @@
   @media (max-height:770px){
     .res{line-height:1.3;}
     #buildmenu{top:150px;max-height:calc(100vh - 160px);}
-    #rivals,#research,#achv,#exp,#needs,#fin{max-height:46vh;}
+    #rivals,#research,#achv,#exp,#needs,#fin,#news{max-height:46vh;}
   }
 
     #promptModal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(5,7,14,.72);display:none;align-items:center;justify-content:center;z-index:60;}
@@ -179,6 +180,7 @@
       <button class="btn" id="bOverlay" title="Floor throughput & logistics overlay">&#128202; Overlay</button>
       <button class="btn" id="bInvite" title="Invite a visitor tour">&#128222; Invite Tour</button>
       <button class="btn" id="bChal" title="Weekly challenge: seeded scenario, best-time leaderboard">&#127919; Challenge</button>
+      <button class="btn" id="bNews" title="Lab news feed: persistent digest of milestones, eras, crises & expeditions">&#128240; News</button>
       <button class="btn" id="bComm" title="Community: lab card leaderboard & blueprint gallery">&#128101; Community</button>
       <button class="btn" id="bPrompt" title="CEO Prompt Terminal (shortcut: / or P)">&gt;_ Prompt</button>
       <button class="btn" id="bExport" title="Export save code">&#128228; Save</button>
@@ -200,6 +202,7 @@
 <div class="panel" id="fin"></div>
 <div class="panel" id="chal"></div>
 <div class="panel" id="comm"></div>
+<div class="panel" id="news"></div>
 <div id="promptModal">
   <div id="promptBox">
     <div id="promptHead"><b id="promptTitle">&gt;_ CEO PROMPT</b><span id="ctxBadge"></span><span id="ctxQuota"></span><button class="btn" id="bPromptX" title="Close (Esc)">&#10005;</button></div>
@@ -388,6 +391,9 @@ en:{
   bBpExp:'\uD83D\uDCD0 Export Layout',bBpImp:'\uD83D\uDCD0 Import Layout',
   chalBtn:'\uD83C\uDFAF Challenge',chalTitle:'\uD83C\uDFAF WEEKLY CHALLENGE',
   chalTarget:'Target: ${0}',chalBest:'Best: {0}',chalStart:'\u25B6 Start Challenge',
+  chalUpcoming:'Rotation:',chalThisWk:'this week',
+  newsBtn:'\uD83D\uDCF0 News',newsTitle:'\uD83D\uDCF0 FRONTIER WIRE',
+  newsEmpty:'No news yet \u2014 go do something reckless.',
   chalActive:'\u23F1 Running: {0}',chalDone:'\u2705 DONE',
   chalNewBest:'\uD83C\uDFC6 New weekly record: {0}!',
   chalDoneT:'\uD83C\uDFC6 Weekly challenge complete in {0}!',
@@ -643,6 +649,9 @@ pt:{
   bBpExp:'\uD83D\uDCD0 Exportar Layout',bBpImp:'\uD83D\uDCD0 Importar Layout',
   chalBtn:'\uD83C\uDFAF Desafio',chalTitle:'\uD83C\uDFAF DESAFIO SEMANAL',
   chalTarget:'Meta: ${0}',chalBest:'Recorde: {0}',chalStart:'\u25B6 Come\u00E7ar Desafio',
+  chalUpcoming:'Rota\u00E7\u00E3o:',chalThisWk:'esta semana',
+  newsBtn:'\uD83D\uDCF0 Not\u00EDcias',newsTitle:'\uD83D\uDCF0 FRONTIER WIRE',
+  newsEmpty:'Sem not\u00EDcias ainda \u2014 fa\u00E7a algo imprudente.',
   chalActive:'\u23F1 Em curso: {0}',chalDone:'\u2705 COMPLETO',
   chalNewBest:'\uD83C\uDFC6 Novo recorde semanal: {0}!',
   chalDoneT:'\uD83C\uDFC6 Desafio semanal completo em {0}!',
@@ -898,6 +907,9 @@ es:{
   bBpExp:'\uD83D\uDCD0 Exportar Dise\u00F1o',bBpImp:'\uD83D\uDCD0 Importar Dise\u00F1o',
   chalBtn:'\uD83C\uDFAF Desaf\u00EDo',chalTitle:'\uD83C\uDFAF DESAF\u00CDO SEMANAL',
   chalTarget:'Meta: ${0}',chalBest:'R\u00E9cord: {0}',chalStart:'\u25B6 Comenzar Desaf\u00EDo',
+  chalUpcoming:'Rotaci\u00F3n:',chalThisWk:'esta semana',
+  newsBtn:'\uD83D\uDCF0 Noticias',newsTitle:'\uD83D\uDCF0 FRONTIER WIRE',
+  newsEmpty:'Sin noticias todav\u00EDa \u2014 haz algo imprudente.',
   chalActive:'\u23F1 En curso: {0}',chalDone:'\u2705 COMPLETADO',
   chalNewBest:'\uD83C\uDFC6 \u00A1Nuevo r\u00E9cord semanal: {0}!',
   chalDoneT:'\uD83C\uDFC6 \u00A1Desaf\u00EDo semanal completo en {0}!',
@@ -1153,6 +1165,7 @@ function chalTick(dt){
       const rec=recordBest(ch.w,ch.t);
       toast(rec?Tf('chalNewBest',fmtDur(ch.t)):Tf('chalDoneT',fmtDur(ch.t)));
       slackMsg('SYS',Tf('chalDoneT',fmtDur(ch.t)));
+      newsPush(Tf('chalDoneT',fmtDur(ch.t)));
       confetti(cam.x,-FH*2);sfx('mile');hudCd=0;
     }
   }else chalM={inc:1,md:1};
@@ -1258,6 +1271,7 @@ function checkAchievements(){
       const nm=achvName(a);
       toast(Tf('achUnlocked',nm));
       slackMsg('SYS',Tf('achUnlocked',nm));
+      newsPush(Tf('achUnlocked',nm));
       confetti(cam.x,cam.y);
       sfx('mile');
       achvSig='';
@@ -1362,7 +1376,7 @@ function promptCost(s){return Math.round((400+Math.max(0,(s||'').length-10)*80)*
 let stats={fired:0,hires:0,paperclips:0,bt:0,tokens:0,spins:0,spies:0,incidents:0,maxVal:0,sings:0,prompts:0,phallu:0}, achv={}, achvSig='';
 let gpuStock=120, gpuCap=400, shipCd=40, shipEta=0, gpuWarned=false, tour=null, tourCd=140;
 let exp=null, expCd=60, crisis=null, crisisCd=100, curEra=-1, expSig='', crisisSig='', eraSig='';
-let hotelF=0, daycareF=0, overlay=false, needsSig='', finSig='', singularity=false, incHist=[], histCd=0;
+let hotelF=0, daycareF=0, overlay=false, needsSig='', finSig='', singularity=false, incHist=[], histCd=0, news=[], newsSig='';
 let beanStock=100, beanCap=200, beanCd=30, beanEta=0, beanWarned=false, price=1;
 let powerDraw=0, powerCap=100, powerWarned=false, mgr=false, inflT=0, crunch=false, lunchCd=0, ops=false, autoSip=false, autoPrice=false, autoMit=false, priceCd=0;
 let cam={x:120,y:-70,z:1.6};
@@ -2254,6 +2268,7 @@ function econ(dt){
     singularity=true;stats.sings++;
     toast(T('sgT'));
     slackMsg('SYS',T('sgS'));
+    newsPush(T('sgS'));
     slackMsg('SYS',T('sgReb'));
     confetti(worldRight()/2,-totalFloors()*FH);
     confetti(worldRight()/4,-totalFloors()*FH);
@@ -2287,6 +2302,7 @@ function econ(dt){
       m.done=true;funding+=m.cash;
       toast('\uD83C\uDF89 '+mName(m).toUpperCase()+'! +$'+fmt(m.cash));
       slackMsg('SYS',Tf('milestone',mName(m)));
+      newsPush(Tf('milestone',mName(m)));
       if(m.f===35)slackMsg('SYS',T('prestigeHint'));
       if(agents.length)bubble(agents[0],pick(LP('mile')),4);
       confetti(worldRight()/2,-(tf)*FH);
@@ -2360,6 +2376,11 @@ function updateParticles(dt){
 
 // ---------- slack ticker ----------
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function newsPush(text){
+  news.unshift({d:Math.floor(globT/180)+1,text:String(text)});
+  if(news.length>40)news.length=40;
+  newsSig='';
+}
 function slackMsg(who,text){
   slack.push({who:who,text:text});
   if(slack.length>40)slack.shift();
@@ -2405,6 +2426,7 @@ function applyLang(){
   document.getElementById('bGround').innerHTML=T('bGround');
   document.getElementById('bChal').innerHTML=T('chalBtn');
   document.getElementById('bComm').innerHTML=T('commBtn');
+  document.getElementById('bNews').innerHTML=T('newsBtn');
   document.getElementById('bPrompt').innerHTML=T('pBtn');
   document.getElementById('bExec').textContent=T('pExec');
   if(promptOpen)renderPrompt();
@@ -2901,6 +2923,7 @@ function updateEra(){
   if(first)return;
   toast(Tf('eraUpT',T('era'+e)));
   slackMsg('SYS',Tf('eraUpS',T('era'+e)));
+  newsPush(Tf('eraUpS',T('era'+e)));
   confetti(worldRight()/2,-totalFloors()*FH);
   sfx('mile');
 }
@@ -2966,6 +2989,7 @@ function resolveExp(){
     if(b)a.x=clamp(a.x,b.x0+8,b.x0+b.w-8);
   }
   toast(msg);slackMsg('SYS',msg);
+  newsPush(msg);
   confetti(worldRight()/2,-FH*3);
   exp=null;expCd=90+rnd(0,60);
   hudCd=0;
@@ -3011,6 +3035,7 @@ function startCrisis(ch){
   crisisSig='';
   toast('\uD83D\uDEA8 '+T('cr_'+ch.k+'_1T'));
   slackMsg('SYS',T('cr_'+ch.k+'_1S'));
+  newsPush('\uD83D\uDEA8 '+T('cr_'+ch.k+'_1S'));
   sfx('blip');
   hudCd=0;
 }
@@ -3274,6 +3299,11 @@ function updateHUD(){
         h+='<br/>'+(ch.done?T('chalDone'):Tf('chalActive',fmtDur(ch.t)))+' <span style="color:#8df08d">'+Math.min(100,Math.round(valuation()/tpl.target*100))+'%</span>';
       }
       h+='<br/><button class="btn" onclick="startChallenge(\''+tpl.k+'\')">'+T('chalStart')+'</button>';
+      h+='<br/><span style="color:#7d8bab">'+T('chalUpcoming')+'</span>';
+      for(let i=0;i<4;i++){
+        const wk=cw+i,up=challengeFor(wk),ub=bestFor(wk);
+        h+='<br/>'+(i===0?'<b style="color:#ffd23e">':'')+'W'+(wk%1000)+': '+esc(T(up.n))+' \u00B7 $'+fmt(up.target)+(ub!==null?' \u00B7 '+Tf('chalBest',fmtDur(ub)):'')+(i===0?' \u2190 '+T('chalThisWk')+'</b>':'');
+      }
       cp.innerHTML=h;
     }
   }
@@ -3309,6 +3339,17 @@ function updateHUD(){
         for(let i=0;i<wlb.hist.length&&i<4;i++)h+='W'+(wlb.hist[i].w%1000)+': <span style="color:#ffd23e">$'+fmt(wlb.hist[i].v)+'</span>'+((i<3&&i<wlb.hist.length-1)?' \u00B7 ':'');
       }
       cm.innerHTML=h;
+    }
+  }
+  const nw=document.getElementById('news');
+  if(nw.style.display==='block'&&started){
+    const nsig=lang+'|'+news.length+'|'+(news[0]?news[0].d+'|'+news[0].text:'');
+    if(nsig!==newsSig){
+      newsSig=nsig;
+      let nh='<b style="color:#8ad0ff">'+T('newsTitle')+'</b>';
+      if(!news.length)nh+='<br/><span style="color:#7d8bab">'+T('newsEmpty')+'</span>';
+      else for(let i=0;i<news.length;i++)nh+='<br/><span style="color:#5d688a">D'+news[i].d+'</span> '+esc(news[i].text);
+      nw.innerHTML=nh;
     }
   }
   document.getElementById('company').textContent=company.toUpperCase();
@@ -3532,7 +3573,7 @@ document.getElementById('bSound').onclick=function(){
   syncButtons();
   if(!muted)sfx('blip');
 };
-const PANEL_DEFS=[['rivals','bRivals'],['research','bResearch'],['achv','bAchv'],['exp','bExp'],['needs','bNeeds'],['fin','bFin'],['chal','bChal'],['comm','bComm']];
+const PANEL_DEFS=[['rivals','bRivals'],['research','bResearch'],['achv','bAchv'],['exp','bExp'],['needs','bNeeds'],['fin','bFin'],['chal','bChal'],['comm','bComm'],['news','bNews']];
 function closePanels(){
   for(let i=0;i<PANEL_DEFS.length;i++){
     document.getElementById(PANEL_DEFS[i][0]).style.display='none';
@@ -3661,6 +3702,7 @@ function doPrestige(){
   started=true;
   syncButtons();applyLang();refreshTicker();
   toast(Tf('prestigeDone',(1+0.25*prestige).toFixed(2)));
+  newsPush(Tf('prestigeDone',(1+0.25*prestige).toFixed(2)));
   slackMsg('SYS',T('prestigeSlack'));
   if(stats.sings>0)slackMsg('SYS',T('sgReb'));
   sfx('mile');
@@ -3778,7 +3820,7 @@ function wlbTick(){
     if(prevBest>0){hist.unshift({w:s.w,v:prevBest});if(hist.length>8)hist.length=8;}
     s={w:wk,mine:0,hist:hist,rows:[]};
     saveWlb(s);
-    if(started){toast(Tf('wlbNewWeek',wk,fmt(prevBest)));slackMsg('SYS',Tf('wlbNewWeek',wk,fmt(prevBest)));}
+    if(started){toast(Tf('wlbNewWeek',wk,fmt(prevBest)));slackMsg('SYS',Tf('wlbNewWeek',wk,fmt(prevBest)));newsPush(Tf('wlbNewWeek',wk,fmt(prevBest)));}
     commSig='';
   }
   const v=Math.round(valuation());
@@ -3930,6 +3972,7 @@ function saveGame(){
     op:ops?1:0,cn:crunch?1:0,au:(autoSip?1:0)|(autoPrice?2:0)|(autoMit?4:0),
     ch:ch?{w:ch.w,k:ch.k,t:Math.round(ch.t),d:ch.done?1:0}:null,
     pq:promptCharges,pcd:Math.round(promptCd),
+    nw:news.map(function(n){return[n.d,n.text];}),
     ex:exp?{k:exp.k,t:Math.round(exp.t),n:(exp.sqA||[]).length}:null,
     cr:crisis?{k:crisis.k,st:crisis.st,t:Math.round(crisis.t)}:null,
     miles:MILESTONES.map(function(m){return !!m.done;}),
@@ -3982,6 +4025,8 @@ function applySave(data){
   }
   promptCharges=(typeof data.pq==='number'&&isFinite(data.pq))?clamp(Math.floor(data.pq),0,ctxCharges()):ctxCharges();
   promptCd=(typeof data.pcd==='number'&&isFinite(data.pcd)&&data.pcd>=0)?data.pcd:0;
+  news=(Array.isArray(data.nw)?data.nw:[]).filter(function(x){return Array.isArray(x)&&typeof x[0]==='number'&&typeof x[1]==='string'&&x[1].length<300;}).map(function(x){return{d:x[0],text:x[1]};}).slice(0,40);
+  newsSig='';
   if(data.st){
     const sks=['fired','hires','paperclips','bt','tokens','spins','spies','incidents','maxVal','sings','prompts','phallu'];
     for(let i=0;i<sks.length;i++)if(typeof data.st[sks[i]]==='number'&&isFinite(data.st[sks[i]]))stats[sks[i]]=Math.max(0,data.st[sks[i]]);
@@ -4308,6 +4353,7 @@ function startChallenge(k){
 }
 function startGame(){
   company=(nameInput.value.trim()||'ClosedAI').slice(0,28);
+  news=[];newsSig='';
   document.getElementById('start').style.display='none';
   for(let i=0;i<MILESTONES.length;i++)MILESTONES[i].done=false;
   funding=25e3;compute=5;alignment=70;breakthroughs=0;tokens=0;
@@ -4353,6 +4399,7 @@ if(storeOK()){
 }
 function resetGame(){
   started=false;paused=false;speed=1;autoBuild=false;
+  news=[];newsSig='';
   agents=[];particles=[];slack=[];selected=null;hideInfo();
   funding=25e3;compute=5;alignment=70;breakthroughs=0;tokens=0;
   hrCd=0;vcCd=0;incidentCd=20;capWarned=false;saveCd=20;

@@ -84,6 +84,7 @@
       <button class="btn" id="bVC">&#128176; Inject VC Funding</button>
       <button class="btn" id="bHR">&#128680; Spawn HR Agent</button>
       <button class="btn" id="bPrice" title="Token pricing: affects income, rivals & reviews"></button>
+      <button class="btn" id="bMgr" title="Automates HR: auto counter-offers raids, fewer incidents"></button>
       <button class="btn" id="bPrestige" style="display:none"></button>
     </div>
     <div class="row">
@@ -345,6 +346,16 @@ en:{
   beanShipment:'\uD83D\uDC66 BEAN SHIPMENT ARRIVED: +{0} kg ({1} in stock).',
   beanLow:'\u2615 OUT OF BEANS! The espresso machine is decorative until resupplied.',
   noBeans:'no beans... drinking hot water',
+  powerLbl:'Power',
+  brownout:'\u26A1 BROWNOUT! Grid draw {0}/{1} \u2014 compute output -40%. Build Solar Arrays.',
+  mgrBtn:'\uD83D\uDC54 Hire Lab Manager ({0})',
+  mgrOn:'\uD83D\uDC54 Lab Manager: ON',
+  mgrNo:'Not enough funding to hire a Lab Manager.',
+  mgrRaid:'\uD83D\uDC54 Lab Manager counter-offered and kept {0} ({1}).',
+  trait:'Trait',tr_workaholic:'Workaholic',tr_caffeine:'Caffeine Addict',tr_diva:'Diva',tr_owl:'Night Owl',tr_lucky:'Lucky',
+  tourN_infl:'an influencer',
+  tourInflG:'\uD83D\uDCF1 INFLUENCER TOUR {0}\u2B50: the livestream goes viral! +${1} & income +20% for 60s.',
+  tourInflB:'\uD83D\uDCF1 INFLUENCER TOUR {0}\u2B50: they roast the campus on stream. Alignment -{1}%.',
   incidentToast:'\uD83D\uDEA8 ALIGNMENT INCIDENT! -$',
   saveLoaded:'Save loaded. The agents pretend to remember you.',
   saveToast:'Save loaded. Back to the grind.',
@@ -530,6 +541,16 @@ pt:{
   beanShipment:'\uD83D\uDC66 ENTREGA DE GR\u00C3OS: +{0} kg ({1} em estoque).',
   beanLow:'\u2615 SEM GR\u00C3OS! A m\u00E1quina de expresso est\u00E1 decorativa at\u00E9 reabastecer.',
   noBeans:'sem gr\u00E3os... bebendo \u00E1gua quente',
+  powerLbl:'Energia',
+  brownout:'\u26A1 APAG\u00C3O PARCIAL! Consumo {0}/{1} \u2014 computa\u00E7\u00E3o -40%. Construa Pain\u00E9is Solares.',
+  mgrBtn:'\uD83D\uDC54 Contratar Gerente ({0})',
+  mgrOn:'\uD83D\uDC54 Gerente: ATIVO',
+  mgrNo:'Verba insuficiente para contratar um Gerente.',
+  mgrRaid:'\uD83D\uDC54 O Gerente fez contra-oferta e manteve {0} ({1}).',
+  trait:'Tra\u00E7o',tr_workaholic:'Viciado em Trabalho',tr_caffeine:'Viciado em Caf\u00E9',tr_diva:'Diva',tr_owl:'Coruja',tr_lucky:'Sortudo',
+  tourN_infl:'um influenciador',
+  tourInflG:'\uD83D\uDCF1 TOUR DE INFLUENCIADOR {0}\u2B50: a live viralizou! +${1} e renda +20% por 60s.',
+  tourInflB:'\uD83D\uDCF1 TOUR DE INFLUENCIADOR {0}\u2B50: criticou o campus na live. Alinhamento -{1}%.',
   incidentToast:'\uD83D\uDEA8 INCIDENTE DE ALINHAMENTO! -$',
   saveLoaded:'Save carregado. Os agentes fingem lembrar de voc\u00EA.',
   saveToast:'Save carregado. De volta ao trampo.',
@@ -715,6 +736,16 @@ es:{
   beanShipment:'\uD83D\uDC66 ENTREGA DE GRANOS: +{0} kg ({1} en stock).',
   beanLow:'\u2615 \u00A1SIN GRANOS! La m\u00E1quina de espresso es decorativa hasta reabastecer.',
   noBeans:'sin granos... bebiendo agua caliente',
+  powerLbl:'Energ\u00EDa',
+  brownout:'\u26A1 \u00A1CA\u00CDA PARCIAL! Consumo {0}/{1} \u2014 computo -40%. Construye Paneles Solares.',
+  mgrBtn:'\uD83D\uDC54 Contratar Gerente ({0})',
+  mgrOn:'\uD83D\uDC54 Gerente: ACTIVO',
+  mgrNo:'Fondos insuficientes para contratar un Gerente.',
+  mgrRaid:'\uD83D\uDC54 El Gerente contraofert\u00F3 y retuvo a {0} ({1}).',
+  trait:'Rasgo',tr_workaholic:'Adicto al Trabajo',tr_caffeine:'Adicto a la Cafe\u00EDna',tr_diva:'Diva',tr_owl:'B\u00FAho',tr_lucky:'Afortunado',
+  tourN_infl:'un influenciador',
+  tourInflG:'\uD83D\uDCF1 TOUR DE INFLUENCIADOR {0}\u2B50: \u00A1el directo se hizo viral! +${1} e ingresos +20% por 60s.',
+  tourInflB:'\uD83D\uDCF1 TOUR DE INFLUENCIADOR {0}\u2B50: critic\u00F3 el campus en directo. Alineaci\u00F3n -{1}%.',
   incidentToast:'\uD83D\uDEA8 \u00A1INCIDENTE DE ALINEACI\u00D3N! -$',
   saveLoaded:'Save cargado. Los agentes fingen recordarte.',
   saveToast:'Save cargado. De vuelta al trabajo.',
@@ -744,6 +775,8 @@ const SKIN=['#e8b796','#c68863','#8a5a3b','#f0c8a0'];
 const HAIR=['#1b1b23','#4a2f1d','#7a4a22','#b58a3e','#3a3f52','#666666','#c8c8d0','#274a2d'];
 const ROLE_COLOR={researcher:'#3b6fd6',infra:'#d97a2b',hr:'#4a4257',safety:'#c9b02a'};
 const MAX_AGENTS=140;
+const TRAITS=['workaholic','caffeine','diva','owl','lucky'];
+function traitName(k){return k?T('tr_'+k):'';}
 
 const FT={
   garage:   {name:'Garage HQ',namept:'Garagem Sede',            wall:'#262a33',desks:3,racks:1,costM:0,   desc:'where it all began',descpt:'onde tudo come\u00E7ou'},
@@ -760,9 +793,10 @@ const FT={
   warehouse:{name:'GPU Warehouse',namept:'Armaz\u00E9m de GPUs',wall:'#26262a',desks:0,racks:0,costM:1.2, desc:'+300 GPU storage capacity',descpt:'+300 de capacidade de armazenamento de GPUs'},
   hotel:    {name:'Server Hotel',namept:'Hotel de Servidores',wall:'#20283a',desks:0,racks:2,costM:1.5, desc:'+2 racks; idle agents recover morale 2x faster',descpt:'+2 racks; agentes em descanso recuperam moral 2x mais r\u00E1pido'},
   daycare:  {name:'Agent Daycare',namept:'Creche de Agentes',wall:'#2a2233',desks:2,racks:0,costM:1.4, desc:'+2 desks; working agents lose 30% less morale',descpt:'+2 mesas; agentes trabalhando perdem 30% menos moral'},
-  penthouse:{name:'Executive Penthouse',namept:'Cobertura Executiva',wall:'#34302a',desks:1,racks:0,costM:2.2, desc:'+alignment, pure vibes',descpt:'+alinhamento, puro vibes'}
+  penthouse:{name:'Executive Penthouse',namept:'Cobertura Executiva',wall:'#34302a',desks:1,racks:0,costM:2.2, desc:'+alignment, pure vibes',descpt:'+alinhamento, puro vibes'},
+  solar:    {name:'Solar Array',namept:'Painel Solar',wall:'#2e3220',desks:0,racks:0,costM:1.15, desc:'+50 power: keeps the grid up',descpt:'+50 de energia: mantem a rede no ar'}
 };
-const BUILD_KEYS=['office','server','pit','lab','espresso','cooling','pr','legal','boardroom','dock','warehouse','hotel','daycare','penthouse'];
+const BUILD_KEYS=['office','server','pit','lab','espresso','cooling','pr','legal','boardroom','dock','warehouse','hotel','daycare','penthouse','solar'];
 function ftN(d){return lang==='pt'?d.namept:d.name;}
 function ftD(d){return lang==='pt'?d.descpt:d.desc;}
 
@@ -799,6 +833,7 @@ function initRivals(){
   });
   rivalCd=45+rnd(0,45);
 }
+function mgrCost(){return 250000+100000*prestige;}
 function dedupeRivals(){
   for(let i=0;i<rivals.length;i++){
     if(rivals[i].n.toLowerCase()===company.toLowerCase()){
@@ -974,6 +1009,7 @@ let gpuStock=120, gpuCap=400, shipCd=40, shipEta=0, gpuWarned=false, tour=null, 
 let exp=null, expCd=60, crisis=null, crisisCd=100, curEra=-1, expSig='', crisisSig='', eraSig='';
 let hotelF=0, daycareF=0, overlay=false, needsSig='', finSig='', singularity=false, incHist=[], histCd=0;
 let beanStock=100, beanCap=200, beanCd=30, beanEta=0, beanWarned=false, price=1;
+let powerDraw=0, powerCap=100, powerWarned=false, mgr=false, inflT=0;
 let cam={x:120,y:-70,z:1.6};
 let slack=[], nextSlackSwap=0;
 let racksCache=null;
@@ -1204,6 +1240,7 @@ function spawnAgent(role,b,fl,desk){
   };
   a.name=pick(AG_FIRST)+pick(AG_LAST);
   if(desk){desk.agent=a;a.mult=deskFloorObj(desk).def.mult||1;}
+  if(Math.random()<0.35)a.trait=pick(TRAITS);
   agents.push(a);
   return a;
 }
@@ -1290,6 +1327,14 @@ function startRaid(){
   if(!a||raid||!rivals.length)return false;
   const rival=pick(rivals);
   raid={a:a,r:rival,cost:Math.min(250000,Math.max(50000,funding*0.08)),t:10};
+  if(mgr&&funding>=raid.cost){
+    raid.cost=Math.round(raid.cost*0.8);
+    const kept=a.name,mcost=raid.cost;
+    resolveRaid(true);
+    toast(Tf('mgrRaid',kept,fmt(mcost)));
+    slackMsg('hr',Tf('mgrRaid',kept,fmt(mcost)));
+    return true;
+  }
   toast(Tf('evRaidT',a.name,rivalName(rival)));
   slackMsg('SYS',Tf('evRaidS',a.name,rivalName(rival)));
   sfx('blip');
@@ -1545,7 +1590,7 @@ function updateAgent(a,dt){
       }
       if(a.workT<=0){
         if(a.workKind==='sip'){
-          if(beanStock>0){a.buffT=30*(1+0.25*upLvl('barista'));a.morale=clamp(a.morale+35,0,100);bubble(a,T('espresso'));beanStock=Math.max(0,beanStock-1);}
+          if(beanStock>0){a.buffT=30*(1+0.25*upLvl('barista'))*(a.trait==='caffeine'?2:1);a.morale=clamp(a.morale+35,0,100);bubble(a,T('espresso'));beanStock=Math.max(0,beanStock-1);}
           else{a.morale=clamp(a.morale+10,0,100);bubble(a,T('noBeans'));}
         }
         a.state='idle';
@@ -1575,12 +1620,13 @@ function updateAgent(a,dt){
     const racks=myB.floors[myFloor].racks;
     for(let i=0;i<racks.length;i++)if(racks[i].heat>90)target-=0.3;
   }
-  if(a.state==='work')a.morale=clamp(a.morale-0.35*dt*(1-0.3*Math.min(1,daycareF)),0,100);
+  if(a.state==='work'){const wf=a.trait==='workaholic'?0.5:a.trait==='diva'?2:1;a.morale=clamp(a.morale-0.35*dt*wf*(1-0.3*Math.min(1,daycareF)),0,100);}
   else a.morale=clamp(a.morale+2*dt*(1+hotelF),0,100);
   if(a.morale<30&&!a.moodW){a.moodW=true;bubble(a,pick(LP('mood')));}
   else if(a.morale>50)a.moodW=false;
   target*=0.75+0.25*a.morale/100;
   if(a.rogue)target=0.05;
+  if(a.trait==='owl'&&nightF>0.5)target+=0.1;
   a.eff+=(target-a.eff)*0.25*dt;
   a.eff=clamp(a.eff,0.02,1.25);
   // rogue conversion
@@ -1662,7 +1708,7 @@ function pickW(arr){
 }
 function econ(dt){
   const racks=racksAll();
-  let coolingF=0,penthouse=0,prF=0,legalF=0,boardF=0,dockF=0,whF=0,hotelN=0,daycareN=0,espN=0;
+  let coolingF=0,penthouse=0,prF=0,legalF=0,boardF=0,dockF=0,whF=0,hotelN=0,daycareN=0,espN=0,solarN=0;
   for(let i=0;i<buildings.length;i++){const b=buildings[i];if(!b.unlocked)continue;
     for(let j=0;j<b.floors.length;j++){
       if(b.floors[j].type==='cooling')coolingF++;
@@ -1675,6 +1721,7 @@ function econ(dt){
       else if(b.floors[j].type==='hotel')hotelN++;
       else if(b.floors[j].type==='daycare')daycareN++;
       else if(b.floors[j].type==='espresso')espN++;
+      else if(b.floors[j].type==='solar')solarN++;
     }}
   hotelF=hotelN;daycareF=daycareN;
   const researchers=countRole('researcher');
@@ -1721,6 +1768,11 @@ function econ(dt){
   }
   if(beanStock<beanCap*0.15&&!beanWarned&&espN>0){beanWarned=true;toast(T('beanLow'));slackMsg('SYS',T('beanLow'));}
   else if(beanStock>beanCap*0.5)beanWarned=false;
+  // power grid: draw vs capacity
+  powerCap=100+solarN*50;
+  powerDraw=racks.length*3+espN*6+hotelF*5+daycareF*5+penthouse*8;
+  if(powerDraw>powerCap&&!powerWarned){powerWarned=true;toast(Tf('brownout',Math.round(powerDraw),Math.round(powerCap)));slackMsg('SYS',Tf('brownout',Math.round(powerDraw),Math.round(powerCap)));sfx('blip');}
+  else if(powerDraw<=powerCap)powerWarned=false;
   let compOut=0,hot=0;
   for(let i=0;i<racks.length;i++){
     const r=racks[i].r;
@@ -1734,6 +1786,7 @@ function econ(dt){
   }
   if(activeEvent&&activeEvent.k==='gpu')compOut*=0.5;
   if(gpuStock<=0)compOut*=0.25;
+  if(powerDraw>powerCap)compOut*=0.6;
   if(crisis){const cd=crisisDef(crisis.k);const sg=cd.stages[crisis.st];if(sg.comp)compOut*=sg.comp;}
   compOut*=1+0.1*Math.max(0,stats.sings);
   compute+=compOut*dt;
@@ -1746,10 +1799,11 @@ function econ(dt){
     const working=a.state==='work';
     const eff2=a.eff*(1+allBoost);
     const priceMul=price===0?0.8:price===2?1.25:1;
-    income+=(working?95:25)*eff2*(a.mult||1)*priceMul;
-    const tr=(working?6:1)*eff2*(a.mult||1)*priceMul*(activeEvent&&activeEvent.k==='leak'?0.7:1);
+    const tm=(a.mult||1)*(a.trait==='diva'?1.15:1);
+    income+=(working?95:25)*eff2*tm*priceMul;
+    const tr=(working?6:1)*eff2*tm*priceMul*(activeEvent&&activeEvent.k==='leak'?0.7:1);
     tokens+=tr*dt;stats.tokens+=tr*dt;tokR+=tr;
-    if(working&&Math.random()<0.005*dt*a.eff){
+    if(working&&Math.random()<0.005*dt*a.eff*(a.trait==='lucky'?2:1)){
       breakthroughs++;stats.bt++;
       const bonus=8000*(a.mult||1)*(1+totalFloors()*0.06);
       funding+=bonus;
@@ -1762,6 +1816,7 @@ function econ(dt){
   if(activeEvent&&activeEvent.k==='viral')income*=2;
   if(activeEvent&&activeEvent.k==='winter')income*=0.5;
   if(crisis){const cd=crisisDef(crisis.k);const sg=cd.stages[crisis.st];if(sg.inc)income*=sg.inc;}
+  if(inflT>0){income*=1.2;inflT-=dt;}
   lastIncome=income;lastTok=tokR;
   histCd-=dt;
   if(histCd<=0){histCd=2;incHist.push(income);if(incHist.length>40)incHist.shift();}
@@ -1775,7 +1830,7 @@ function econ(dt){
   // incidents
   incidentCd-=dt;
   if(alignment<15&&incidentCd<=0){
-    incidentCd=25;
+    incidentCd=mgr?40:25;
     const loss=funding*0.1*Math.pow(0.6,Math.min(legalF,4));funding-=loss;
     toast(T('incidentToast')+fmt(loss));
     const incIdx=Math.floor(Math.random()*TA('incidents').length);
@@ -2288,7 +2343,7 @@ function drawSpy(s,t){
 }
 // ---------- campus tours: investors, press, regulators, fans ----------
 function startTour(){
-  const role=pick(['vc','press','reg','fan']);
+  const role=pick(['vc','press','reg','fan','infl']);
   let best=0;
   for(let i=1;i<buildings.length;i++)if(buildings[i].unlocked&&buildings[i].floors.length>buildings[best].floors.length)best=i;
   const b=buildings[best];
@@ -2308,11 +2363,12 @@ function tourScore(){
   if(hotN>2)score--;
   if(tour.role==='vc')score+=price===2?1:price===0?-1:0;
   else if(tour.role==='fan')score+=price===0?1:price===2?-1:0;
+  else if(tour.role==='infl'){score+=price===2?1:0;if(countFloorType('penthouse')>0)score++;}
   return clamp(score,1,5);
 }
 function resolveTour(){
   const score=tourScore();
-  const k='tour_'+tour.role+(score>=3?'G':'B');
+  const k='tour'+tour.role.charAt(0).toUpperCase()+tour.role.slice(1)+(score>=3?'G':'B');
   let msg;
   if(tour.role==='vc'){
     if(score>=3){const g=(80000+totalFloors()*4000)*(score-2);funding+=g;msg=Tf(k,score,fmt(g));}
@@ -2323,6 +2379,9 @@ function resolveTour(){
   }else if(tour.role==='reg'){
     if(score>=3){alignment=clamp(alignment+6,0,100);msg=Tf(k,score,6);}
     else{alignment=clamp(alignment-6,0,100);msg=Tf(k,score,6);}
+  }else if(tour.role==='infl'){
+    if(score>=3){const g=30000*score;funding+=g;inflT=60;msg=Tf(k,score,fmt(g));}
+    else{alignment=Math.max(0,alignment-3);msg=Tf(k,score,3);}
   }else{
     const dm=score>=3?10:-5;
     for(let i=0;i<agents.length;i++)agents[i].morale=clamp(agents[i].morale+dm,0,100);
@@ -2360,7 +2419,7 @@ function drawVisitor(v,t){
   const g=ctx;
   const moving=v.st!=='inspect';
   const step=moving?Math.sin(t*10):0;
-  const suit={vc:'#3b3b52',press:'#a85423',reg:'#3a6b4f',fan:'#7a4a8a'}[v.role]||'#3b3b52';
+  const suit={vc:'#3b3b52',press:'#a85423',reg:'#3a6b4f',fan:'#7a4a8a',infl:'#ff8a3d'}[v.role]||'#3b3b52';
   g.save();
   g.translate(v.x,y);
   g.scale(2,2);
@@ -2377,7 +2436,7 @@ function drawVisitor(v,t){
   g.restore();
   const iy=y-46+Math.sin(t*4)*1.5;
   px(g,v.x-4,iy,8,5,'#3a4157');
-  px(g,v.x-2,iy+1,4,3,{vc:'#ffd23e',press:'#8ad0ff',reg:'#8df08d',fan:'#ff7ab8'}[v.role]||'#c9c9d4');
+  px(g,v.x-2,iy+1,4,3,{vc:'#ffd23e',press:'#8ad0ff',reg:'#8df08d',fan:'#ff7ab8',infl:'#ff5e5e'}[v.role]||'#c9c9d4');
 }
 function drawEraDecor(t){
   const e=Math.max(0,curEra);
@@ -2548,7 +2607,7 @@ const CRISIS_CHAINS=[
      {t:10,inc:0.4,comp:1,mit:{cost:100e3,type:'pr',n:1}},
      {t:10,inc:0.8,comp:1,mit:{cost:200e3,type:'pr',n:2}}
    ]},
-  {k:'blackout',minF:14,cond:function(c){return c.hot>=3||c.gpuPct<0.15;},
+  {k:'blackout',minF:14,cond:function(c){return c.hot>=3||c.gpuPct<0.15||c.pw>1;},
    stages:[
      {t:8, inc:1,  comp:0.4,mit:{cost:120e3,type:'cooling',n:2}},
      {t:12,inc:0.6,comp:0.3,mit:{cost:220e3,type:'cooling',n:3}}
@@ -2612,7 +2671,7 @@ function crisisTick(dt){
   if(crisisCd>0)return;
   crisisCd=120+rnd(0,120);
   if(Math.random()>=0.55)return;
-  const cc={alg:alignment,hot:crisisHot(),gpuPct:gpuCap>0?gpuStock/gpuCap:1};
+  const cc={alg:alignment,hot:crisisHot(),gpuPct:gpuCap>0?gpuStock/gpuCap:1,pw:powerCap>0?powerDraw/powerCap:0};
   const elig=CRISIS_CHAINS.filter(function(c){return totalFloors()>=c.minF&&c.cond(cc);});
   if(elig.length)startCrisis(pick(elig));
 }
@@ -2831,6 +2890,7 @@ function updateHUD(){
     (started?'<br/>\uD83D\uDDA5 '+T('gpuStockL')+': <b style="color:'+(gpuStock<gpuCap*0.15?'#ff5e5e':'#8df08d')+'">'+Math.round(gpuStock)+'</b>/'+Math.round(gpuCap):'')+
     (started?' &nbsp; \u2615 '+T('beanStockL')+': <b style="color:'+(beanStock<beanCap*0.15?'#ff5e5e':'#ffd23e')+'">'+Math.round(beanStock)+'</b>/'+Math.round(beanCap):'')+
     (started?' &nbsp; \uD83C\uDFEC '+T('priceLbl')+': <b>'+T('price'+price)+'</b>':'')+
+    (started?' &nbsp; \u26A1 '+T('powerLbl')+': <b style="color:'+(powerDraw>powerCap?'#ff5e5e':'#8df08d')+'">'+Math.round(powerDraw)+'</b>/'+Math.round(powerCap):'')+
     (started?' &nbsp; \uD83C\uDFDB '+T('era')+': <b>'+T('era'+Math.max(0,curEra))+'</b>':'')+
     (singularity?'<br/>\u2B50 <b style="color:#ffd23e">'+T('sgHud')+'</b>':'')+
     (started&&stats.sings>0?'<br/>\uD83E\uDDE0 '+T('synSing')+': <b>+'+(10*stats.sings)+'% '+T('compute')+'</b>':'')+
@@ -2862,6 +2922,7 @@ function updateHUD(){
         T('status')+': <b style="color:'+st[1]+'">'+st[0]+'</b><br/>'+
         T('eff')+': <b>'+(selected.eff*100).toFixed(0)+'%</b> &nbsp; '+T('halluc')+': <b>'+selected.hallu.toFixed(1)+'</b> &nbsp; '+T('morale')+': <b>'+Math.round(selected.morale)+'%</b>'+
         (selected.buffT>0?'<br/>'+Tf('buff',selected.buffT.toFixed(0)):'')+
+        (selected.trait?'<br/>'+T('trait')+': <b>'+traitName(selected.trait)+'</b>':'')+
         (selected.drone?'<br/>'+T('droneT'):'');
     }
   }
@@ -3059,6 +3120,12 @@ function inviteTour(){
 }
 document.getElementById('bInvite').onclick=inviteTour;
 document.getElementById('bPrice').onclick=function(){price=(price+1)%3;syncButtons();toast(T('priceLbl')+': '+T('price'+price));sfx('blip');hudCd=0;};
+document.getElementById('bMgr').onclick=function(){
+  if(mgr)return;
+  const c=mgrCost();
+  if(funding<c){toast(T('mgrNo'));sfx('blip');return;}
+  funding-=c;mgr=true;syncButtons();toast(T('mgrOn'));slackMsg('hr',T('mgrOn'));sfx('hire');hudCd=0;
+};
 document.getElementById('crisisMit').onclick=mitigateCrisis;
 document.getElementById('bExport').onclick=exportSave;
 document.getElementById('bImport').onclick=importSave;
@@ -3106,7 +3173,7 @@ function doPrestige(){
   for(let i=0;i<rivals.length;i++){rivals[i].val*=0.15;rivals[i].comp*=0.3;}
   spies=[];raid=null;
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
-  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();
@@ -3144,6 +3211,9 @@ function syncButtons(){
   document.getElementById('bOverlay').textContent=T('bOverlay');
   document.getElementById('bInvite').textContent=T('bInvite');
   document.getElementById('bPrice').textContent=T('priceLbl')+': '+T('price'+price);
+  const bm=document.getElementById('bMgr');
+  bm.textContent=mgr?T('mgrOn'):Tf('mgrBtn',fmt(mgrCost()));
+  bm.classList.toggle('active',mgr);
   document.getElementById('bOverlay').classList.toggle('active',overlay);
   document.getElementById('bExport').textContent=T('bExport');
   document.getElementById('bImport').textContent=T('bImport');
@@ -3207,14 +3277,14 @@ function saveGame(){
     st:JSON.parse(JSON.stringify(stats)),
     ach:JSON.parse(JSON.stringify(achv)),
     ts:Date.now(),li:Math.round(lastIncome),lt:Math.round(lastTok),gs:Math.round(gpuStock),sg:singularity?1:0,
-    bn:Math.round(beanStock),pr:price,
+    bn:Math.round(beanStock),pr:price,mg:mgr?1:0,
     ex:exp?{k:exp.k,t:Math.round(exp.t),n:(exp.sqA||[]).length}:null,
     cr:crisis?{k:crisis.k,st:crisis.st,t:Math.round(crisis.t)}:null,
     miles:MILESTONES.map(function(m){return !!m.done;}),
     bs:buildings.map(function(b){return{u:b.unlocked,fs:b.floors.map(function(f){
       return{t:f.type,rs:f.racks.map(function(r){return[r.heat,r.taped?1:0];})};})};}),
     ags:agents.map(function(a){return{r:a.role,b:a.b,ff:a.floorF,x:a.x,eff:a.eff,ha:a.hallu,n:a.name,
-      g:a.glowEyes?1:0,gl:a.glasses?1:0,d:a.drone?1:0,sk:a.skin,hh:a.hair,hm:a.home?deskKeyOf(a.home):null,m:Math.round(a.morale||70)};})
+      g:a.glowEyes?1:0,gl:a.glasses?1:0,d:a.drone?1:0,sk:a.skin,hh:a.hair,hm:a.home?deskKeyOf(a.home):null,m:Math.round(a.morale||70),tr:a.trait||null};})
   };
   try{localStorage.setItem(SAVE_KEY,JSON.stringify(data));}catch(e){}
 }
@@ -3232,6 +3302,7 @@ function applySave(data){
   beanStock=(typeof data.bn==='number'&&isFinite(data.bn))?clamp(data.bn,0,99999):100;
   beanCap=200;beanCd=30;beanEta=0;beanWarned=false;
   price=(data.pr===0||data.pr===1||data.pr===2)?data.pr:1;
+  mgr=!!data.mg;powerDraw=0;powerCap=100;powerWarned=false;inflT=0;
   shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
   exp=null;crisis=null;crisisCd=100;expCd=60;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=!!data.sg;incHist=[];histCd=0;needsSig='';finSig='';
@@ -3289,6 +3360,7 @@ function applySave(data){
     a.skin=s.sk||a.skin;a.hair=s.hh||a.hair;
     a.q=[];a.qi=0;a.state='idle';a.rogue=false;
     a.morale=typeof s.m==='number'?clamp(s.m,0,100):70;a.moodW=false;
+    if(s.tr&&TRAITS.indexOf(s.tr)>=0)a.trait=s.tr;
     const d=deskByKey(s.hm);
     if(d&&!d.agent){a.home=d;d.agent=a;a.mult=deskFloorObj(d).def.mult||1;}
   }
@@ -3353,7 +3425,7 @@ function startGame(){
   paused=false;autoBuild=false;prestige=0;activeEvent=null;
   initRivals();spies=[];raid=null;resetUpgrades();resetStats();dedupeRivals();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
-  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();
@@ -3394,7 +3466,7 @@ function resetGame(){
   prestige=0;activeEvent=null;
   initRivals();spies=[];raid=null;resetUpgrades();resetStats();dedupeRivals();
   gpuStock=120;shipCd=40;shipEta=0;gpuWarned=false;tour=null;tourCd=140;
-  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;
+  beanStock=100;beanCap=200;beanCd=30;beanEta=0;beanWarned=false;price=1;powerWarned=false;mgr=false;inflT=0;
   exp=null;crisis=null;expCd=60;crisisCd=100;curEra=-1;expSig='';crisisSig='';eraSig='';
   hotelF=0;daycareF=0;singularity=false;incHist=[];histCd=0;needsSig='';finSig='';
   initWorld();

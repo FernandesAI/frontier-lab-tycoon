@@ -47,6 +47,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 | **Crisis chains** | 3 multi-stage emergent crises with a red alert banner: **Rogue Model Containment** (alignment <35), **PR Blowup**, **Grid Blackout** (3+ hot racks, starved GPU stock, or an overloaded power grid). Each stage suppresses income/compute on a timer — pay a **🧯 Mitigate** cost backed by the right floors/staff (Safety, PR, Cooling) to suppress it early |
 | **Alignment incidents** | Below 15% alignment, incidents burn 10% of funding per hit—mitigated by Legal/Compliance floors |
 | **HUD** | Live funding, **income/s readout**, compute, **GPU stock / capacity**, **☕ bean stock / capacity**, **token pricing badge**, **⚡ power draw / capacity**, **era badge**, alignment bar, headcount, floors, breakthroughs, tokens, hype |
+| **Responsive UI (Phase 4)** | 💻 The whole HUD auto-adjusts to your resolution: the canvas backing store resizes with **devicePixelRatio** (capped at 2×) and 5 CSS media-query tiers re-scale type, buttons, panels, and topbar spacing for small viewports — verified across 15 common desktop resolutions from **1024×768 up to 1920×1080** (1920×1080, 1680×1050, 1600×1200, 1600×1024, 1600×900, 1440×1080, 1366×768, 1360×768, 1280×1024, 1280×960, 1280×800, 1280×768, 1280×720, 1152×864, 1024×768). Side panels are height-capped with clean scrollbars so nothing ever runs off-screen |
 | **Agent inspection** | Click any agent: status, efficiency %, **morale %**, hallucination count, espresso buff, personal drone |
 | **Localization** | Full **EN / PT-BR / ES** toggle (start screen + HUD flags), including agent chatter and achievement names |
 | **Audio** | Procedural WebAudio SFX (build, cash, milestone, blip), mute toggle |
@@ -108,12 +109,12 @@ A phased plan modeled on the proven retention loops of top tycoon/sim titles —
 | **UI/UX Priorities** | ✅ Expeditions panel (risk/duration/rewards per region), ✅ crisis alert banner with live timer + mitigate button, ✅ era badge in HUD · ✅ financial dashboard (income sparkline, valuation breakdown, synergy bonuses) |
 | **Retention Goals** | ✅ Push-your-luck expedition loop for veterans, ✅ crisis management keeps late-game labs alert · ✅ completion meta (achievement tier II, 16 total), 1.0 rebuild-from-knowledge run (Institutional Knowledge persists across spin-offs) |
 
-#### Phase 4 — Live-Ops & Community (Post-Launch) 🚀 **IN PROGRESS — two slices shipped in current build**
+#### Phase 4 — Live-Ops & Community (Post-Launch) 🚀 **IN PROGRESS — three slices shipped in current build**
 | | |
 |---|---|
-| **Core Mechanics** | ✅ **Blueprint Sharing**: 📐 Export Layout / Import Layout buttons encode the full campus (buildings + floor stacks) as a base64 blueprint code and rebuild missing floors at normal build cost on import — extends the save-code system. ⬜ **Async Social** (Roblox tycoons): visit friends’ lab snapshots, weekly valuation leaderboards. ⬜ **Seasonal Decks**: themed events (holiday GPU shortage) and rotating rival rosters |
-| **Content Deliverables** | ✅ micromanagement + automation pack (crunch mode, team lunch, best-desk reassign, Ops AI with 3 bots) · ⬜ quarterly content packs (building themes, rival packs), challenge seeds, workshop integration if greenlit to Steam |
-| **UI/UX Priorities** | ✅ one-tap layout export/import via prompt dialogs · ⬜ in-game news feed, challenge browser, blueprint gallery |
+| **Core Mechanics** | ✅ **Blueprint Sharing**: 📐 Export Layout / Import Layout buttons encode the full campus (buildings + floor stacks) as a base64 blueprint code and rebuild missing floors at normal build cost on import — extends the save-code system. ✅ **Responsive UI/HUD**: DPR-aware canvas scaling + 5 media-query tiers keep the HUD clean and auto-fitted on every desktop resolution from 1024×768 to 1920×1080. ⬜ **Async Social** (Roblox tycoons): visit friends’ lab snapshots, weekly valuation leaderboards. ⬜ **Seasonal Decks**: themed events (holiday GPU shortage) and rotating rival rosters |
+| **Content Deliverables** | ✅ micromanagement + automation pack (crunch mode, team lunch, best-desk reassign, Ops AI with 3 bots) · ✅ responsive UI layer (media-query tiers + panel constraints, tested at 15 resolutions) · ⬜ quarterly content packs (building themes, rival packs), challenge seeds, workshop integration if greenlit to Steam |
+| **UI/UX Priorities** | ✅ one-tap layout export/import via prompt dialogs · ✅ clean, auto-adjusting HUD for 15 supported resolutions (constrained scrollable panels, tiered typography, scrollbars) · ⬜ in-game news feed, challenge browser, blueprint gallery |
 | **Retention Goals** | ✅ creator loop (blueprint codes) for word-of-mouth growth · ⬜ appointment mechanics (weekly challenges) for long-tail UGC |
 
 ---

@@ -6,6 +6,10 @@
 <title>Frontier Lab Tycoon: Infinite Compute</title>
 <style>
   html,body{margin:0;padding:0;background:#07080f;overflow:hidden;font-family:'Courier New',monospace;color:#dfe3ee;}
+  *{box-sizing:border-box;}
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-track{background:#0d1020;}
+  ::-webkit-scrollbar-thumb{background:#3a4157;border:1px solid #0d1020;}
   #game{position:fixed;inset:0;display:block;cursor:grab;touch-action:none;}
   #game.dragging{cursor:grabbing;}
   .hud{position:fixed;pointer-events:none;user-select:none;z-index:5;}
@@ -17,16 +21,17 @@
   .res b{color:#fff;}
   .abar{width:110px;height:8px;background:#141826;border:1px solid #3a4157;margin-top:2px;}
   .abar>div{height:100%;}
-  #controls{display:flex;flex-direction:column;gap:5px;align-items:flex-end;pointer-events:none;}
+  #controls{display:flex;flex-direction:column;gap:5px;align-items:flex-end;pointer-events:none;max-width:62vw;}
+  #controls .row{align-items:center;max-width:100%;}
   #controls .btn,#controls select{pointer-events:auto;}
   .row{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
-  .btn{cursor:pointer;pointer-events:auto;background:#1a2033;border:2px solid #4a5470;color:#dfe3ee;font-family:inherit;font-size:11px;padding:4px 8px;box-shadow:2px 2px 0 rgba(0,0,0,.6);}
+  .btn{cursor:pointer;pointer-events:auto;background:#1a2033;border:2px solid #4a5470;color:#dfe3ee;font-family:inherit;font-size:11px;padding:4px 8px;box-shadow:2px 2px 0 rgba(0,0,0,.6);white-space:nowrap;line-height:1.4;}
   .btn:hover{background:#2a3350;border-color:#8df08d;}
   .btn:disabled{opacity:.45;cursor:default;}
   .btn.active{border-color:#ffd23e;color:#ffd23e;}
   .btn.flag{padding:3px 5px;line-height:0;}
   .btn.flag svg{display:block;width:24px;height:16px;}
-  #buildmenu{position:fixed;top:150px;right:10px;display:none;flex-direction:column;gap:4px;z-index:6;pointer-events:auto;}
+  #buildmenu{position:fixed;top:150px;right:10px;display:none;flex-direction:column;gap:4px;z-index:6;pointer-events:auto;max-height:calc(100vh - 170px);overflow-y:auto;}
   #buildmenu .btn{text-align:left;min-width:210px;}
   #buildmenu .cost{color:#ffd23e;float:right;}
   #ticker{bottom:0;left:0;right:0;background:rgba(11,14,26,.94);border-top:2px solid #3a4157;padding:5px 12px;font-size:12px;white-space:nowrap;overflow:hidden;pointer-events:auto;}
@@ -46,7 +51,7 @@
   #fin{position:fixed;left:10px;bottom:34px;display:none;z-index:6;pointer-events:auto;font-size:11px;line-height:1.6;min-width:250px;}
   #crisisbox{position:fixed;top:110px;left:50%;transform:translateX(-50%);display:none;z-index:8;text-align:center;max-width:86vw;font-size:12px;line-height:1.7;border-color:#ff5e5e;}
   #start{position:fixed;inset:0;background:rgba(7,8,15,.96);display:flex;align-items:center;justify-content:center;z-index:10;}
-  #startbox{background:#0d1020;border:3px solid #3a4157;box-shadow:6px 6px 0 rgba(0,0,0,.7);padding:26px 30px;max-width:540px;text-align:center;}
+  #startbox{background:#0d1020;border:3px solid #3a4157;box-shadow:6px 6px 0 rgba(0,0,0,.7);padding:26px 30px;max-width:540px;max-height:92vh;overflow-y:auto;text-align:center;}
   #startbox h1{font-size:20px;color:#8df08d;margin:0 0 4px;letter-spacing:1px;}
   #startbox h2{font-size:12px;color:#7d8bab;font-weight:normal;margin:0 0 12px;}
   #langRow{display:flex;gap:8px;justify-content:center;margin-bottom:14px;}
@@ -58,6 +63,48 @@
   #startBtn{font-size:14px;padding:8px 22px;border-color:#8df08d;color:#8df08d;}
   #continueBtn{display:none;font-size:12px;padding:8px 16px;border-color:#ffd23e;color:#ffd23e;margin-left:8px;}
   #startTip{font-size:10px;color:#5d688a;margin-top:14px;line-height:1.6;}
+  #rivals,#research,#achv,#exp,#needs,#fin{max-height:52vh;overflow-y:auto;max-width:46vw;}
+  @media (max-width:1699px){
+    #company{font-size:14px;}
+    #valuation{font-size:18px;}
+    .btn{font-size:10px;padding:3px 7px;}
+  }
+  @media (max-width:1439px){
+    #company{font-size:13px;}
+    #valuation{font-size:16px;}
+    .res{font-size:11px;line-height:1.45;}
+    .btn{font-size:10px;padding:3px 6px;}
+    #topbar{padding:6px 8px;gap:6px;}
+    .abar{width:96px;}
+    #ticker{font-size:11px;}
+    #buildmenu{top:170px;}
+    #agentinfo{top:140px;}
+  }
+  @media (max-width:1151px){
+    #company{font-size:12px;}
+    #valuation{font-size:15px;}
+    .res{font-size:10px;line-height:1.4;}
+    .btn{font-size:9px;padding:2px 5px;box-shadow:1px 1px 0 rgba(0,0,0,.6);}
+    #topbar{padding:4px 6px;gap:4px;}
+    .abar{width:84px;height:7px;}
+    #ticker{font-size:10px;padding:4px 8px;}
+    #buildmenu{top:180px;}
+    #agentinfo{top:150px;}
+    #toast{top:56px;font-size:12px;padding:6px 12px;}
+    #help{display:none;}
+  }
+  @media (max-height:820px){
+    #topbar{padding:5px 8px;}
+    .res{line-height:1.35;}
+    #toast{top:52px;}
+    #raidbox{top:56px;}
+    #crisisbox{top:96px;}
+  }
+  @media (max-height:770px){
+    .res{line-height:1.3;}
+    #buildmenu{top:150px;max-height:calc(100vh - 160px);}
+    #rivals,#research,#achv,#exp,#needs,#fin{max-height:46vh;}
+  }
 </style>
 </head>
 <body>

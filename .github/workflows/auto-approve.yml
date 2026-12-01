@@ -2,7 +2,7 @@ name: Auto Ready & Approve PR
 
 on:
   pull_request:
-    types: [opened, ready_for_review]
+    types: [opened, ready_for_review, synchronize]
 
 permissions:
   pull-requests: write
@@ -11,8 +11,7 @@ permissions:
 jobs:
   auto-approve:
     runs-on: ubuntu-latest
-    # Optional: restrict to specific branches or authors
-    if: startsWith(github.head_ref, 'vibe/')
+    if: github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - name: Mark PR as Ready
         if: github.event.pull_request.draft
@@ -22,13 +21,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Approve PR
-        run: gh pr review "$PR_URL" --approve
+        run: |
+          decision="$(gh pr view "$PR_URL" --json reviewDecision --jq .reviewDecision)"
+          if [ "$decision" != "APPROVED" ]; then
+            gh pr review "$PR_URL" --approve
+          fi
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Enable Auto-Merge
-        run: gh pr merge "$PR_URL" --auto --squash
+        run: gh pr merge "$PR_URL" --auto --squash || gh pr merge "$PR_URL" --squash
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

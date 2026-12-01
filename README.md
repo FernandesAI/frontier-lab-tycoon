@@ -51,6 +51,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 | **Localization** | Full **EN / PT-BR / ES** toggle (start screen + HUD flags), including agent chatter and achievement names |
 | **Audio** | Procedural WebAudio SFX (build, cash, milestone, blip), mute toggle |
 | **Saving** | Autosaves to `localStorage` every 20s; Continue button on the title screen; **⬆ Export / ⬇ Import base64 save codes** to back up or share runs with friends |
+| **Blueprint sharing (Phase 4)** | 📐 **Export Layout** copies your whole campus — every leased building and its floor stack — into a shareable base64 blueprint code; **Import Layout** pastes a friend’s code and rebuilds the missing floors at normal build cost (existing matching floors are kept free of charge, unaffordable plans are rejected whole, floors in buildings you haven’t leased yet are skipped with a notice). Share your Mega-Campus megabuild — the layout never leaks your funding, agents, or stats |
 | **Offline progress** | Agents keep grinding while the tab is closed: on load you earn **40% of your live income & token rates** for the time away, capped at **8 hours**. Catch-up toast + Slack report show exactly what your lab produced while you were gone (short absences <1 min earn nothing) |
 | **Agent cap** | 140 agents |
 
@@ -59,7 +60,7 @@ A zero-dependency, 2D pixel-art autonomous sandbox built in a single HTML file. 
 - **Scroll / pinch:** Zoom in / out
 - **Click agent:** Inspect
 - **Space:** Pause · **B:** Build menu
-- **HUD:** Simulation speed (`1x`–`10x`), auto-build toggle, VC funding injection, HR agent spawn, token pricing cycler, **lab-manager hire**, rivals widget, research panel, achievements panel, **expeditions panel**, **agent-needs panel**, **financial dashboard**, **throughput overlay**, **tour invitations**, save export/import, sound, language, reset, spin-off
+- **HUD:** Simulation speed (`1x`–`10x`), auto-build toggle, VC funding injection, HR agent spawn, token pricing cycler, **lab-manager hire**, rivals widget, research panel, achievements panel, **expeditions panel**, **agent-needs panel**, **financial dashboard**, **throughput overlay**, **tour invitations**, campus **layout export/import** (blueprint codes), save export/import, sound, language, reset, spin-off
 
 ### Stack
 `HTML5 Canvas` · `Vanilla JS` · `State-Machine AI` · `Vibes`
@@ -87,7 +88,7 @@ A phased plan modeled on the proven retention loops of top tycoon/sim titles —
 | **UI/UX Priorities** | Single-canvas HUD with toggleable panels (Rivals / Research / Achievements), one-click actions, live Slack ticker, agent inspection |
 | **Retention Goals** | Autosave + offline earnings = zero-friction return hook; lifetime achievements survive prestige for long-horizon goals |
 
-#### Phase 2 — Depth & Systems (Early Access) 🔨 **IN PROGRESS — first four slices shipped in current build**
+#### Phase 2 — Depth & Systems (Early Access) ✅ **COMPLETE**
 | | |
 |---|---|
 | **Core Mechanics** | ✅ **Agent Needs 2.0** (Planet Zoo/RCT Classic): agents now carry a live **morale meter** — decays while grinding, recovers on breaks, boosted by espresso — with mood bubbles below 30% and up to 25% productivity loss. ✅ **Supply Chain Lite** (Factorio/Retail Tycoon 2): shared **GPU stock** drained by racks/researchers, HUD readout with low-stock alert, starvation cuts output to 25%; the **Shipping Dock** auto-orders shipments (~$60K+) and each **GPU Warehouse** adds +300 capacity. ✅ **Espresso bean supply chain (slice 2)**: Espresso Bars drain shared bean stock, +80 capacity each, auto-ordered shipments with transit time, dry-machine fallback (hot water, no buff). ✅ **Token pricing feedback loop (slice 2)**: Undercut/Fair/Premium cycles income & token rates ±, shifts rival growth ±, and tilts tour reviews. ✅ **Power grid (slice 3)**: racks & amenities draw power vs a 100-unit base grid, **Solar Arrays** add +50 each, brownouts cut compute 40% and can spark the Grid Blackout crisis. ✅ **Lab Manager (slice 3)**: one-time hire that auto counter-offers raids at a discount and cuts incident frequency 40% — first rung of the automation ladder. ✅ **Investor & Press Tours**: 5 visitor archetypes (**VC**, journalist, regulator, superfan, influencer) walk your tallest building and rate alignment, tape discipline, hot racks, beans, and pricing 1–5 stars, with per-role rewards/penalties. ✅ **Agent Traits (slice 4)**: 35% of hires roll 1 of 5 traits (workaholic / caffeine fiend / diva / night owl / lucky) that tweak morale decay, espresso buffs, output, night efficiency, and breakthrough odds — visible in agent inspection and persisted per-agent |
@@ -95,7 +96,7 @@ A phased plan modeled on the proven retention loops of top tycoon/sim titles —
 | **UI/UX Priorities** | ✅ GPU stock readout in resources panel, ✅ morale % in agent inspection, ✅ post-tour review toasts/Slack reports · ✅ floor-level logistics overlay, ✅ agent needs panel, ✅ ☕ bean stock + pricing badge in HUD with one-click cycle, ✅ ⚡ power draw/cap readout, ✅ one-click manager hire, ✅ trait line in agent inspection panel, ✅ influencer badges on tour visitors |
 | **Retention Goals** | ✅ Second optimization layer for veterans (supply/stock balancing), ✅ tour cadence gives a reason to check in regularly · ✅ on-demand tour invitations, ✅ pricing dilemma (revenue vs. rival growth vs. reviews) as an ongoing micro-decision, ✅ automation purchase as a power milestone (Rags-to-Empire ladder), ✅ trait lottery makes every hire a tiny loot drop, ✅ influencer viral windows as shareable spike moments |
 
-#### Phase 3 — Polish & Endgame (1.0 Launch) 🔨 **IN PROGRESS — first slice shipped in current build**
+#### Phase 3 — Polish & Endgame (1.0 Launch) ✅ **COMPLETE**
 | | |
 |---|---|
 | **Core Mechanics** | ✅ **Expeditions** (Two Point Museum/JWE3): send your 3 best researchers on timed, risk-rolled missions (success / partial / failure with morale damage) to 6 parody regions, unlocked by campus size. ✅ **Crisis Chains**: 3 two-stage emergent crises (Rogue Model, PR Blowup, Grid Blackout) gated by real campus conditions, each stage suppressing income/compute on a timer with a paid **Mitigate** action backed by Safety/PR/Cooling resources. ✅ **Era Progression** (Big Ambitions/Game Dev Tycoon): Garage → Startup → Public Corp → Megacorp transitions with banners/confetti, plus era-weighted event decks |
@@ -103,13 +104,13 @@ A phased plan modeled on the proven retention loops of top tycoon/sim titles —
 | **UI/UX Priorities** | ✅ Expeditions panel (risk/duration/rewards per region), ✅ crisis alert banner with live timer + mitigate button, ✅ era badge in HUD · ✅ financial dashboard (income sparkline, valuation breakdown, synergy bonuses) |
 | **Retention Goals** | ✅ Push-your-luck expedition loop for veterans, ✅ crisis management keeps late-game labs alert · ✅ completion meta (achievement tier II, 16 total), 1.0 rebuild-from-knowledge run (Institutional Knowledge persists across spin-offs) |
 
-#### Phase 4 — Live-Ops & Community (Post-Launch)
+#### Phase 4 — Live-Ops & Community (Post-Launch) 🚀 **IN PROGRESS — first slice shipped in current build**
 | | |
 |---|---|
-| **Core Mechanics** | **Blueprint Sharing**: export/import floor & campus layouts as codes (extends the save-code system). **Async Social** (Roblox tycoons): visit friends' lab snapshots, weekly valuation leaderboards. **Seasonal Decks**: themed events (holiday GPU shortage) and rotating rival rosters |
+| **Core Mechanics** | ✅ **Blueprint Sharing**: 📐 Export Layout / Import Layout buttons encode the full campus (buildings + floor stacks) as a base64 blueprint code and rebuild missing floors at normal build cost on import — extends the save-code system. ⬜ **Async Social** (Roblox tycoons): visit friends’ lab snapshots, weekly valuation leaderboards. ⬜ **Seasonal Decks**: themed events (holiday GPU shortage) and rotating rival rosters |
 | **Content Deliverables** | Quarterly content packs (building themes, rival packs), challenge seeds, workshop integration if greenlit to Steam |
-| **UI/UX Priorities** | In-game news feed, challenge browser, blueprint gallery with one-tap import |
-| **Retention Goals** | Appointment mechanics (weekly challenges) + creator loop (blueprints) for long-tail UGC and word-of-mouth growth |
+| **UI/UX Priorities** | ✅ one-tap layout export/import via prompt dialogs · ⬜ in-game news feed, challenge browser, blueprint gallery |
+| **Retention Goals** | ✅ creator loop (blueprint codes) for word-of-mouth growth · ⬜ appointment mechanics (weekly challenges) for long-tail UGC |
 
 ---
 
